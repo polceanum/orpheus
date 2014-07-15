@@ -1,0 +1,60 @@
+#ifndef ORPHEUS_MODEL_H
+#define ORPHEUS_MODEL_H
+
+#include "Metamodel/perceptualImage.h"
+#include "Models/modelPermissions.h"
+
+#include "ValueSpecifications/valueBag.h"
+
+#include <boost/any.hpp>
+#include <string>
+
+namespace orpheus
+{
+namespace models
+{
+
+class Model
+{
+public:
+	Model();
+	virtual ~Model();
+	
+    virtual void learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    
+	virtual void initialize()=0;
+	virtual void erase()=0;
+    
+    void initFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    void step(float dt, boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> result);
+    void reset();
+    
+    void setPermissions(ModelPermissions);
+    ModelPermissions& accessPermissions();
+    
+    //std::map<std::string, boost::any>& accessParameters();
+    orpheus::value_specifications::ValueBag& accessParameters();
+    bool hasParameter(std::string);
+    virtual void applyParameters()=0;
+    
+    virtual boost::shared_ptr<Model> copy()=0;
+	
+protected:
+    virtual void step(float)=0;
+    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)=0;
+    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> output)=0;
+    long long _getVirtualTimeBeforeStep();
+    
+	
+private:
+    long long _virtualTimeBeforeStep;
+    ModelPermissions _permissions;
+    //std::map<std::string, boost::any> _parameters;
+    orpheus::value_specifications::ValueBag _parameters;
+	
+};
+
+}
+}
+
+#endif

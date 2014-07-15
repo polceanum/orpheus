@@ -1,0 +1,88 @@
+#include "SimulationEngine/simulation.h"
+
+namespace orpheus
+{
+namespace simulation_engine
+{
+
+Simulation::Simulation() : _simulationId(boost::uuids::random_generator()())
+{
+    
+}
+
+Simulation::~Simulation()
+{
+
+}
+
+void Simulation::addSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
+{
+    _subscriptionMutex.lock();
+        _subscribers.push_back(client);
+    _subscriptionMutex.unlock();
+}
+
+void Simulation::removeSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
+{
+    _subscriptionMutex.lock();
+        std::vector<boost::shared_ptr<orpheus::communication::tcp_client> >::iterator it;
+        it = std::find(_subscribers.begin(), _subscribers.end(), client);
+        if (it != _subscribers.end())
+        {
+            _subscribers.erase(it);
+        }
+    _subscriptionMutex.unlock();
+}
+
+void Simulation::transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim)
+{
+    _subscriptionMutex.lock();
+    sim->_subscriptionMutex.lock();
+            _subscribers = sim->_subscribers;
+    sim->_subscriptionMutex.unlock();
+    _subscriptionMutex.unlock();
+    
+    //std::cerr << "transferred " << _subscribers.size() << " clients" << std::endl;
+}
+
+void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+{
+    _subscriptionMutex.lock();
+    if (_subscribers.size() > 0)
+    {
+        std::string imgStr = img->toString()+"\n";
+        if (imgStr != "\n")
+        {
+            for (int i=0; i<_subscribers.size(); ++i)
+            {
+                if (!_subscribers[i]->is_connected())
+                {
+                    std::cerr << "Lost connection to " << _subscribers[i]->getHost() << ":" << _subscribers[i]->getPort() << " ... unsubscribing." << std::endl;
+                    _subscribers.erase(_subscribers.begin()+i);
+                    i--;
+                    continue;
+                }
+                _subscribers[i]->send(imgStr);
+            }
+        }
+    }
+    _subscriptionMutex.unlock();
+}
+
+bool Simulation::isFinished()
+{
+    return ((getMaxRunTime()-getTotalRunTime() <= 0.00001) && !isRunning());
+}
+
+void Simulation::setId(boost::uuids::uuid id)
+{
+    _simulationId = id;
+}
+
+boost::uuids::uuid Simulation::getId()
+{
+    return _simulationId;
+}
+
+}
+}

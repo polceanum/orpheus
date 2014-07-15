@@ -1,0 +1,86 @@
+#ifndef ORPHEUS_SIMULATION_LOCAL_H
+#define ORPHEUS_SIMULATION_LOCAL_H
+
+#include "SimulationEngine/simulation.h"
+#include "Models/model.h"
+#include "Metamodel/perceptualImage.h"
+
+#include <boost/thread/thread.hpp>
+#include <boost/enable_shared_from_this.hpp>
+#include <vector>
+
+namespace orpheus
+{
+namespace simulation_engine
+{
+
+class SimulationLocal : public boost::enable_shared_from_this<SimulationLocal>, public Simulation
+{
+public:
+    SimulationLocal(boost::shared_ptr<orpheus::metamodel::PerceptualImage>); //create from perceptual image
+	virtual ~SimulationLocal();
+	
+    //------------------------------------------------------------------//
+	virtual void start();
+	virtual void stop();
+	virtual void destroy();
+	
+    virtual void setMaxRunTime(float); //seconds
+    virtual float getMaxRunTime();
+    virtual void setZeroTime(boost::posix_time::ptime);
+    
+    virtual void setStepSize(float);
+    
+    virtual boost::shared_ptr<orpheus::metamodel::PerceptualImage> getPerceptualImage(); //provide the current perceptual image of this simulation
+    virtual float getTotalRunTime();
+    
+    virtual bool isRunning(); //whether or not the thread is working
+    
+    virtual void setSimulationController(boost::shared_ptr<SimulationController>);
+    virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory();
+    
+    virtual void setGoal(boost::shared_ptr<orpheus::goal_system::Goal>);
+    virtual boost::shared_ptr<orpheus::goal_system::Goal> accessGoal();
+    
+    boost::shared_ptr<orpheus::models::Model> getModelsFor(boost::uuids::uuid);
+    //------------------------------------------------------------------//
+    
+    void addModel(boost::shared_ptr<orpheus::models::Model>);
+    
+    virtual void setSubscriberFeedInterval(long long ms); //number of milliseconds between each frame sent to subscribers
+	
+protected:
+	virtual void worker(); //method that gets sent to the thread. all logic in here
+    
+    bool _actionsAllowed();
+    virtual float _getTimeBeforeActions();
+
+	//main-only variables
+	boost::shared_ptr<boost::thread> _thread;
+	
+	//cross-thread variables
+	bool _working;
+	boost::mutex _mutex;
+    float _stepSize;
+    float _totalRunTime;
+    float _maxRunTime;
+    boost::shared_ptr<orpheus::metamodel::PerceptualImage> _simulationImage;
+    long _subscriberFeedInterval;
+    boost::shared_ptr<SimulationController> _simulationController;
+    boost::shared_ptr<orpheus::goal_system::Goal> _goal;
+	
+	//thread-only variables
+	std::vector<boost::shared_ptr<orpheus::models::Model> > _models;
+    bool _modelsInitalized;
+    boost::posix_time::ptime _lastSubscriptionFeed;
+    float _controllerTime;
+    float lastTimeRatios[5];
+	
+private:
+	
+};
+
+}
+}
+
+#endif

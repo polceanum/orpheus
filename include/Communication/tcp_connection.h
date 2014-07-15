@@ -1,0 +1,67 @@
+#ifndef ORPHEUS_TCP_CONNECTION_H
+#define ORPHEUS_TCP_CONNECTION_H
+
+#include <string>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/thread/thread.hpp>
+#include <boost/thread/mutex.hpp>
+#include <boost/shared_ptr.hpp>
+#include <boost/enable_shared_from_this.hpp>
+#include <boost/asio.hpp>
+
+namespace orpheus
+{
+namespace communication
+{
+
+class tcp_server;
+
+#define BUFFER_SIZE 4096
+
+class tcp_connection : public boost::enable_shared_from_this<tcp_connection>
+{
+public:
+
+	virtual ~tcp_connection(void);
+
+	static boost::shared_ptr<tcp_connection> create(boost::asio::io_service& io_service);
+
+	boost::asio::ip::tcp::socket& socket();
+
+	void start();
+	
+	void start_write(std::string msg);
+	
+	void start_async_write(std::string msg);
+	
+	void start_read();
+    
+    bool is_open();
+	
+	void close();
+	
+	void establish(std::string host, std::string port);
+	
+	std::string getLastReceivedMessage(); //must be thread safe
+	
+	void setMessagePost(boost::weak_ptr<tcp_server>);
+
+private:
+	tcp_connection(boost::asio::io_service& io_service);
+	
+	void handle_read(const boost::system::error_code& error, size_t bytes_transferred);
+	void handle_write(const boost::system::error_code& error, size_t bytes_transferred);
+
+	boost::asio::ip::tcp::socket _socket;
+	boost::array<char, BUFFER_SIZE> _readBuffer;
+	std::stringstream _receivedBulk;
+	boost::mutex _mutex;
+	std::string _lastReceivedMessage;
+	boost::weak_ptr<tcp_server> _messagePost;
+};
+
+}
+}
+
+#endif
