@@ -2,6 +2,7 @@
 #define ORPHEUS_MODELASSIGNMENT
 
 #include <boost/shared_ptr.hpp>
+#include <boost/random.hpp>
 #include <vector>
 #include <map>
 
@@ -33,7 +34,12 @@ private:
     std::map<boost::uuids::uuid, boost::shared_ptr<orpheus::models::Model> > _idToModel;
     
     boost::mt19937 _generator;
-    boost::uniform_01<boost::mt19937> _dist;
+
+    float _dist()
+    {
+        boost::random::uniform_real_distribution<> dist(0.0f, 1.0f);
+        return dist(_generator);
+    }
     
 };
 

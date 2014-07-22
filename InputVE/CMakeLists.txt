@@ -8,6 +8,8 @@ cmake_minimum_required(VERSION 2.8)
 
 set(CMAKE_BUILD_TYPE Debug)
 
+set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
+
 SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
 SET(ODE_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/ode/ode-0.12")
 SET(IRRLICHT_DIR "/home/mihai/Work/libs/irrlicht-1.8")
@@ -35,7 +37,7 @@ INCLUDE_DIRECTORIES(
         ${IRRLICHT_DIR}/include
         #${OGRE_DIR}/include
         #${OGRE_DIR}/OgreMain/include
-        #${OGRE_DIR}/Samples/Common/include
+        #${OGRE_DIR}/Samples/Common/include -lX11 -lXxf86vm -lpthread
         #${OGRE_DIR}/Components/Overlay/include
         /usr/include/OIS
 
@@ -70,8 +72,10 @@ LINK_LIBRARIES(
 	GLU
 
         #-- BOOST --#
-	boost_system-mt
-	boost_thread-mt
+        #boost_system-mt
+        #boost_thread-mt
+        boost_system
+        boost_thread
         
         #-- ODE --#
         ode
@@ -87,7 +91,8 @@ LINK_LIBRARIES(
         #OIS
 
         #-- Python Module Wrapper --#
-	boost_python-mt-py27
+        #boost_python-mt-py27
+        boost_python-py27
         python2.7
 
         #-- dlib --#

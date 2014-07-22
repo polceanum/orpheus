@@ -6,10 +6,14 @@
 
 cmake_minimum_required(VERSION 2.8)
 
+set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
+
 SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
 
 # This is the variable for Windows.  I use this to define the root of my directory structure.
 SET(GLUT_ROOT ${BULLET_PHYSICS_SOURCE_DIR}/Glut)
+
+include("/home/mihai/Work/libs/dlib-18.7/dlib/cmake")
 
 # You shouldn't have to modify anything below this line 
 ########################################################
@@ -20,6 +24,7 @@ INCLUDE_DIRECTORIES(
 	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletWorldImporter
+        /usr/include/python2.7
 )
 
 LINK_DIRECTORIES(
@@ -46,8 +51,15 @@ LINK_LIBRARIES(
 	GLU
 
         #-- BOOST --#
-	boost_system-mt
-	boost_thread-mt
+        boost_system
+        boost_thread
+
+        #-- Python Module Wrapper --#
+        boost_python-py27
+        python2.7
+
+        #-- dlib --#
+        dlib
 )
 
 IF (WIN32)
@@ -65,13 +77,27 @@ IF (WIN32)
         
         #Models package
         ./src/Models/model.cpp
+        ./src/Models/modelPythonWrapper.cpp
         ./src/Models/modelPermissions.cpp
+        #
         ./src/Models/Physics/bulletSimulation.cpp
+        #
         ./src/Models/StateMachine/smController.cpp
+        #
         ./src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
+        #
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
+        #
+        ./src/Models/CLATemporal/claTemporal.cpp
+        #
+        ./src/Models/KRLS/krls.cpp
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp
@@ -143,13 +169,27 @@ ELSE()
         
         #Models package
         ./src/Models/model.cpp
+        ./src/Models/modelPythonWrapper.cpp
         ./src/Models/modelPermissions.cpp
+        #
         ./src/Models/Physics/bulletSimulation.cpp
+        #
         ./src/Models/StateMachine/smController.cpp
+        #
         ./src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
         ./src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
+        #
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
+        ./src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
+        #
+        ./src/Models/CLATemporal/claTemporal.cpp
+        #
+        ./src/Models/KRLS/krls.cpp
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp

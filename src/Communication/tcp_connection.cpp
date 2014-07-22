@@ -62,7 +62,7 @@ void tcp_connection::close()
 
 void tcp_connection::establish(std::string host, std::string port)
 {
-	boost::asio::ip::tcp::resolver resolver(_socket.io_service());
+    boost::asio::ip::tcp::resolver resolver(_socket.get_io_service());
 	boost::asio::ip::tcp::resolver::query query(host.c_str(), port.c_str());
 	boost::asio::ip::tcp::resolver::iterator endpoint_iterator = resolver.resolve(query);
 	boost::asio::ip::tcp::resolver::iterator end;

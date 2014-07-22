@@ -6,6 +6,10 @@
 
 cmake_minimum_required(VERSION 2.8)
 
+ADD_DEFINITIONS(-D_ORPHEUS_GUI_)
+
+set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
+
 SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
 
 # This is the variable for Windows.  I use this to define the root of my directory structure.
@@ -42,8 +46,8 @@ LINK_LIBRARIES(
 	glut
 	GL
 	GLU
-	boost_system-mt
-	boost_thread-mt
+        boost_system
+        boost_thread
 )
 
 IF (WIN32)
@@ -54,61 +58,18 @@ IF (WIN32)
         ../src/Communication/tcp_server.cpp
         ../src/Communication/tcp_client.cpp
         ../src/Communication/request.cpp
-        
-        #GoalSystem package
-        ../src/GoalSystem/goal.cpp
-        
-        #Models package
-        ../src/Models/model.cpp
-        ../src/Models/modelPermissions.cpp
-        ../src/Models/Physics/bulletSimulation.cpp
-        ../src/Models/StateMachine/smController.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
-        
-        #ModelAssignment package
-        ../src/ModelAssignment/modelAssignment.cpp
 
         #Metamodel package
         ../src/Metamodel/perceptualImage.cpp
         ../src/Metamodel/perceptualObject.cpp
 
-        #SimulationEngine package
-        ../src/SimulationEngine/simulationEngine.cpp
-        ../src/SimulationEngine/simulation.cpp
-        ../src/SimulationEngine/simulationLocal.cpp
-        ../src/SimulationEngine/simulationRemote.cpp
-        ../src/SimulationEngine/simulationLocalStrange.cpp
-        ../src/SimulationEngine/simulationController.cpp
-        
-        #Serialization package
-        #../src/Serialization/smartWorldImporter.cpp
-
         #Tools
         ../src/Tools/base64.cpp
-        #../src/Tools/floatPrecision.cpp
 
-        #ValueSpecifications package
-        ../src/ValueSpecifications/valueSpecification.cpp
-        ../src/ValueSpecifications/boolSpecification.cpp
-        ../src/ValueSpecifications/intSpecification.cpp
-        ../src/ValueSpecifications/longLongSpecification.cpp
-        ../src/ValueSpecifications/floatSpecification.cpp
-        ../src/ValueSpecifications/doubleSpecification.cpp
-        ../src/ValueSpecifications/stringSpecification.cpp
-        ../src/ValueSpecifications/valueBag.cpp
+        ./src/mainWindow.cpp
+        ./src/displayEngine.cpp
 		
-		./src/mainWindow.cpp
-                ./src/displayEngine.cpp
-		
-		${BULLET_PHYSICS_SOURCE_DIR}/build/bullet.rc
+        ${BULLET_PHYSICS_SOURCE_DIR}/build/bullet.rc
 	)
 	
 	IF (WIN32)
@@ -137,58 +98,15 @@ ELSE()
         ../src/Communication/tcp_server.cpp
         ../src/Communication/tcp_client.cpp
         ../src/Communication/request.cpp
-        
-        #GoalSystem package
-        ../src/GoalSystem/goal.cpp
-        
-        #Models package
-        ../src/Models/model.cpp
-        ../src/Models/modelPermissions.cpp
-        ../src/Models/Physics/bulletSimulation.cpp
-        ../src/Models/StateMachine/smController.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
-        ../src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
-        
-        #ModelAssignment package
-        ../src/ModelAssignment/modelAssignment.cpp
 
         #Metamodel package
         ../src/Metamodel/perceptualImage.cpp
         ../src/Metamodel/perceptualObject.cpp
 
-        #SimulationEngine package
-        ../src/SimulationEngine/simulationEngine.cpp
-        ../src/SimulationEngine/simulation.cpp
-        ../src/SimulationEngine/simulationLocal.cpp
-        ../src/SimulationEngine/simulationRemote.cpp
-        ../src/SimulationEngine/simulationLocalStrange.cpp
-        ../src/SimulationEngine/simulationController.cpp
-        
-        #Serialization package
-        #../src/Serialization/smartWorldImporter.cpp
-
         #Tools
         ../src/Tools/base64.cpp
-        #../src/Tools/floatPrecision.cpp
 
-        #ValueSpecifications package
-        ../src/ValueSpecifications/valueSpecification.cpp
-        ../src/ValueSpecifications/boolSpecification.cpp
-        ../src/ValueSpecifications/intSpecification.cpp
-        ../src/ValueSpecifications/longLongSpecification.cpp
-        ../src/ValueSpecifications/floatSpecification.cpp
-        ../src/ValueSpecifications/doubleSpecification.cpp
-        ../src/ValueSpecifications/stringSpecification.cpp
-        ../src/ValueSpecifications/valueBag.cpp
-		
-		./src/mainWindow.cpp
-                ./src/displayEngine.cpp
+        ./src/mainWindow.cpp
+        ./src/displayEngine.cpp
 	)
 ENDIF()

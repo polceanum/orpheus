@@ -219,7 +219,7 @@ std::vector<boost::uuids::uuid> ModelAssignment::adjustToCorrespondWith(boost::s
 }
 */
 
-ModelAssignment::ModelAssignment() : _generator(time(0)), _dist(_generator)
+ModelAssignment::ModelAssignment() : _generator(time(0))
 {
 	
 }

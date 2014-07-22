@@ -79,6 +79,7 @@ void tcp_server::setManager(boost::weak_ptr<CommunicationManager> mgr)
 
 void tcp_server::handle_request(boost::shared_ptr<request> req)
 {
+#ifndef _ORPHEUS_GUI_
 	//std::cerr << "Handling request:" << std::endl;
     
     std::size_t found = req->msg.find(".");
@@ -152,7 +153,7 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
         bool goalAchieved = boost::lexical_cast<bool>(msgParam.substr(paramFound0+1, paramFound1-(paramFound0+1)));
         std::string simParams = msgParam.substr(paramFound1+1);
         
-        boost::shared_ptr<orpheus::simulation_engine::SimulationRemote> rs = boost::shared_dynamic_cast<orpheus::simulation_engine::SimulationRemote>(orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(simId));
+        boost::shared_ptr<orpheus::simulation_engine::SimulationRemote> rs = boost::dynamic_pointer_cast<orpheus::simulation_engine::SimulationRemote>(orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(simId));
         rs->deserializeSimulationControllerHistory(simParams);
         rs->setGoalAchieved(goalAchieved);
         rs->setFinished();
@@ -163,6 +164,7 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
 	{
 		std::cerr << "-> Unknown request." << std::endl;
 	}
+#endif //_ORPHEUS-GUI_
 }
 
 void tcp_server::postMessage(std::string message)
@@ -212,7 +214,7 @@ std::string tcp_server::getLastMessage()
 
 void tcp_server::start_accept()
 {
-	boost::shared_ptr<tcp_connection> new_connection = tcp_connection::create(_acceptor.io_service());
+    boost::shared_ptr<tcp_connection> new_connection = tcp_connection::create(_acceptor.get_io_service());
 
 	_acceptor.async_accept(new_connection->socket(), boost::bind(&tcp_server::handle_accept, this, new_connection, boost::asio::placeholders::error));
 }
