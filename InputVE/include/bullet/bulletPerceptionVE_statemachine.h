@@ -13,6 +13,8 @@
 
 #include "LinearMath/btAlignedObjectArray.h"
 #include <string>
+#include <sstream>
+
 
 class btBroadphaseInterface;
 class btCollisionShape;

@@ -18,6 +18,9 @@
 #include "btBulletDynamicsCommon.h"
 //#include "Serialization/smartWorldImporter.h"
 
+#include "ValueSpecifications/valueSpecification.h"
+#include "Metamodel/perceptualImage.h"
+
 #include <stdio.h> //printf debugging
 #include "GLDebugDrawer.h"
 #include "LinearMath/btAabbUtil2.h"
@@ -25,7 +28,7 @@
 #include "Tools/base64.h"
 #include <iostream>
 
-#include "boost/date_time/posix_time/posix_time.hpp"
+#include <boost/date_time/posix_time/posix_time.hpp>
 
 #include <boost/uuid/uuid_io.hpp>
 

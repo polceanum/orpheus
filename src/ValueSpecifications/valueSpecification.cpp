@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "boost/lexical_cast.hpp"
+#include <boost/lexical_cast.hpp>
 #include "Tools/base64.h"
 
 #include "ValueSpecifications/boolSpecification.h"

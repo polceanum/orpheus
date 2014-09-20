@@ -1,6 +1,8 @@
 #include "Models/ReactiveBehavior/NonLearningBoids/bird.h"
 
-#include "boost/uuid/uuid_io.hpp"
+#include <boost/uuid/uuid_io.hpp>
+
+#include "Metamodel/perceptualImage.h"
 
 namespace orpheus
 {

@@ -5,6 +5,7 @@
 
 #include <boost/python.hpp>
 #include <string>
+#include <iostream>
 
 namespace orpheus
 {

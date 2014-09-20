@@ -6,12 +6,11 @@
 #include <map>
 #include "boost/shared_ptr.hpp"
 
-#include "ValueSpecifications/valueSpecification.h"
-
 namespace orpheus
 {
 namespace value_specifications
 {
+class ValueSpecification;
 
 class ValueBag
 {

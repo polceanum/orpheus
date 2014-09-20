@@ -1,8 +1,10 @@
 #include "Models/KRLS/krls.h"
 
-#include "boost/date_time/posix_time/posix_time.hpp"
+#include <boost/date_time/posix_time/posix_time.hpp>
+#include <boost/uuid/uuid_io.hpp>
 
-#include "boost/uuid/uuid_io.hpp"
+#include "Metamodel/perceptualImage.h"
+#include "ValueSpecifications/valueSpecification.h"
 
 namespace orpheus
 {

@@ -2,6 +2,8 @@
 
 #include "Communication/tcp_server.h"
 
+#include <iostream>
+
 namespace orpheus
 {
 namespace communication

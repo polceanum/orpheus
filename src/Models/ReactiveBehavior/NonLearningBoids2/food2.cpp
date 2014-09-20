@@ -1,6 +1,7 @@
 #include "Models/ReactiveBehavior/NonLearningBoids2/food2.h"
 
 #include "LinearMath/btDefaultMotionState.h"
+#include "Metamodel/perceptualImage.h"
 
 namespace orpheus
 {

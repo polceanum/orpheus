@@ -19,6 +19,8 @@
 #include "Models/Physics/bulletSimulation.h"
 #include "Models/CLATemporal/claTemporal.h"
 
+#include "ValueSpecifications/valueSpecification.h"
+
 #include "Tools/base64.h"
 #include <iostream>
 

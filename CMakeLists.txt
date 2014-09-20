@@ -63,7 +63,7 @@ LINK_LIBRARIES(
 )
 
 IF (WIN32)
-	ADD_EXECUTABLE(orpheus-main
+	ADD_LIBRARY(ORPHEUS SHARED
         
         #Communication package
         ./src/Communication/communicationManager.cpp
@@ -155,7 +155,7 @@ IF (WIN32)
 	ENDIF(WIN32)
 	
 ELSE()
-	ADD_EXECUTABLE(orpheus-main
+	ADD_LIBRARY(ORPHEUS SHARED
 	
         #Communication package
         ./src/Communication/communicationManager.cpp

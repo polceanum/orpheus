@@ -1,12 +1,18 @@
 #ifndef ORPHEUS_MODEL_PERMISSIONS_H
 #define ORPHEUS_MODEL_PERMISSIONS_H
 
-#include "Metamodel/perceptualImage.h"
-
+#include <vector>
 #include <string>
+#include <map>
+#include <boost/uuid/uuid.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace orpheus
 {
+namespace metamodel
+{
+class PerceptualImage;
+}
 namespace models
 {
 

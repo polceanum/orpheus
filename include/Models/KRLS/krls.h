@@ -4,6 +4,7 @@
 #include "Models/model.h"
 
 #include <dlib/svm.h>
+#include <btBulletDynamicsCommon.h>
 
 namespace orpheus
 {

@@ -1,6 +1,8 @@
 #include "Models/ReactiveBehavior/NonLearningBoids/orphyCat.h"
 
 #include "LinearMath/btDefaultMotionState.h"
+#include "ValueSpecifications/valueSpecification.h"
+#include "Metamodel/perceptualImage.h"
 
 namespace orpheus
 {

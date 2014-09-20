@@ -1,5 +1,7 @@
 #include "Models/model.h"
 
+#include "Metamodel/perceptualImage.h"
+
 namespace orpheus
 {
 namespace models

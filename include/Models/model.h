@@ -1,16 +1,23 @@
 #ifndef ORPHEUS_MODEL_H
 #define ORPHEUS_MODEL_H
 
-#include "Metamodel/perceptualImage.h"
-#include "Models/modelPermissions.h"
-
-#include "ValueSpecifications/valueBag.h"
-
 #include <boost/any.hpp>
 #include <string>
 
+#include "ValueSpecifications/valueBag.h"
+#include "Models/modelPermissions.h"
+
 namespace orpheus
 {
+namespace metamodel
+{
+class PerceptualImage;
+}
+namespace value_specifications
+{
+class ValueBag;
+}
+
 namespace models
 {
 

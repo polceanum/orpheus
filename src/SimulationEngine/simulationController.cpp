@@ -1,5 +1,7 @@
 #include "SimulationEngine/simulationController.h"
 
+#include "ValueSpecifications/valueSpecification.h"
+
 namespace orpheus
 {
 namespace simulation_engine
