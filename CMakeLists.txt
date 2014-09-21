@@ -35,9 +35,9 @@ LINK_DIRECTORIES(
 )
 
 LINK_LIBRARIES(
-        #-- BULLET --#
+    #-- BULLET --#
 	#OpenGLSupport
-        bulletopenglsupport
+    bulletopenglsupport
 	BulletDynamics
 	BulletSoftBody
 	BulletCollision
@@ -50,16 +50,16 @@ LINK_LIBRARIES(
 	GL
 	GLU
 
-        #-- BOOST --#
-        boost_system
-        boost_thread
+    #-- BOOST --#
+    boost_system
+    boost_thread
 
-        #-- Python Module Wrapper --#
-        boost_python-py27
-        python2.7
+    #-- Python Module Wrapper --#
+    boost_python-py27
+    python2.7
 
-        #-- dlib --#
-        dlib
+    #-- dlib --#
+    dlib
 )
 
 IF (WIN32)
@@ -101,6 +101,10 @@ IF (WIN32)
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp
+        
+        #ModelTraining package
+        ./src/ModelTraining/modelTrainer.cpp
+        ./src/ModelTraining/trainingSession.cpp
 
         #Metamodel package
         ./src/Metamodel/perceptualImage.cpp
@@ -193,6 +197,10 @@ ELSE()
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp
+        
+        #ModelTraining package
+        ./src/ModelTraining/modelTrainer.cpp
+        ./src/ModelTraining/trainingSession.cpp
 
         #Metamodel package
         ./src/Metamodel/perceptualImage.cpp
