@@ -3,9 +3,10 @@
 #include <boost/uuid/uuid_io.hpp>
 
 #include "ValueSpecifications/valueSpecification.h"
-#include "Models/Physics/bulletSimulation.h"
-#include "Models/CLATemporal/claTemporal.h"
-#include "Models/KRLS/krls.h"
+//#include "Models/Physics/bulletSimulation.h"
+//#include "Models/CLATemporal/claTemporal.h"
+//#include "Models/KRLS/krls.h"
+#include "ModelTraining/modelFactory.h"
 
 namespace orpheus
 {
@@ -19,7 +20,7 @@ ModelTrainer::ModelTrainer() //private
     //testing
     boost::shared_ptr<TrainingSession> sess = boost::shared_ptr<TrainingSession>(new TrainingSession());
     
-    boost::shared_ptr<orpheus::models::BulletSimulation> physics = boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
+    boost::shared_ptr<orpheus::models::Model> physics = ModelFactory::getInstance()->createModel("BulletPhysics"); //boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
     sess->addModel(physics);
     /*
     boost::shared_ptr<orpheus::models::CLATemporal> claTemporalx = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
@@ -35,15 +36,15 @@ ModelTrainer::ModelTrainer() //private
     sess->addModel(claTemporalz);
     */
     
-    boost::shared_ptr<orpheus::models::KRLSController> krlsX = boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    boost::shared_ptr<orpheus::models::Model> krlsX = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     krlsX->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vx");
     sess->addModel(krlsX);
     
-    boost::shared_ptr<orpheus::models::KRLSController> krlsY = boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    boost::shared_ptr<orpheus::models::Model> krlsY = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     krlsY->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vy");
     sess->addModel(krlsY);
     
-    boost::shared_ptr<orpheus::models::KRLSController> krlsZ = boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    boost::shared_ptr<orpheus::models::Model> krlsZ = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     krlsZ->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vz");
     sess->addModel(krlsZ);
     

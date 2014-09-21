@@ -105,6 +105,7 @@ IF (WIN32)
         #ModelTraining package
         ./src/ModelTraining/modelTrainer.cpp
         ./src/ModelTraining/trainingSession.cpp
+        ./src/ModelTraining/modelFactory.cpp
 
         #Metamodel package
         ./src/Metamodel/perceptualImage.cpp
@@ -201,6 +202,7 @@ ELSE()
         #ModelTraining package
         ./src/ModelTraining/modelTrainer.cpp
         ./src/ModelTraining/trainingSession.cpp
+        ./src/ModelTraining/modelFactory.cpp
 
         #Metamodel package
         ./src/Metamodel/perceptualImage.cpp
