@@ -10,6 +10,7 @@ TrainingSession::TrainingSession() : _sessionId(boost::uuids::random_generator()
     _working = false;
     //_stepSize = 0.01f;
     _stepSize = 0.1f;
+    _currentError = std::numeric_limits<float>::max();
     _modelsInitalized = false;
 }
 
@@ -100,6 +101,15 @@ void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::Perceptu
     _mutex.unlock();
 }
 
+float TrainingSession::getCurrentError()
+{
+    float err = 0.0f;
+    _mutex.lock();
+        err = _currentError;
+    _mutex.unlock();
+    return err;
+}
+
 void TrainingSession::setId(boost::uuids::uuid id)
 {
     _sessionId = id;
@@ -147,6 +157,9 @@ void TrainingSession::worker()
             
             //-----------------------------------------------------------------------------------------------------------------------------//
             //TESTING !!!!!!!!!!!!!!!!!
+            
+            float cError = 0.0f;
+            
             if (imgBegin && imgEnd)
             {
                 boost::posix_time::time_duration msdiff = imgEnd->getZeroTime() - imgBegin->getZeroTime();
@@ -168,7 +181,15 @@ void TrainingSession::worker()
                 {
                     _models[i]->learn(imgBegin, remainingImg);
                     //_models[i]->learn(imgBegin, imgEnd);
+
+                    //evaluate
+                    cError += _models[i]->getPredictionError();
                 }
+                
+                _mutex.lock();
+                    _currentError = cError;
+                _mutex.unlock();
+                std::cerr << "Session error: " << cError << std::endl;
             }
             //-----------------------------------------------------------------------------------------------------------------------------//
 		}

@@ -94,6 +94,36 @@ namespace perception
 namespace bullet_orphy3
 {
 
+class MyEventReceiver : public IEventReceiver
+{
+public:
+    // This is the one method that we have to implement
+    virtual bool OnEvent(const SEvent& event)
+    {
+        // Remember whether each key is down or up
+        if (event.EventType == irr::EET_KEY_INPUT_EVENT)
+            KeyIsDown[event.KeyInput.Key] = event.KeyInput.PressedDown;
+
+        return false;
+    }
+
+    // This is used to check whether a key is being held down
+    virtual bool IsKeyDown(EKEY_CODE keyCode) const
+    {
+        return KeyIsDown[keyCode];
+    }
+    
+    MyEventReceiver()
+    {
+        for (u32 i=0; i<KEY_KEY_CODES_COUNT; ++i)
+            KeyIsDown[i] = false;
+    }
+
+private:
+    // We use this array to store the current state of each key
+    bool KeyIsDown[KEY_KEY_CODES_COUNT];
+};
+
 OrphyRenderer::OrphyRenderer()
 {
     
@@ -142,7 +172,10 @@ int OrphyRenderer::run()
 	Always check the return value to cope with unsupported drivers,
 	dimensions, etc.
 	*/
-	IrrlichtDevice *device = createDevice( video::EDT_OPENGL, dimension2d<u32>(640, 480), 16, false, true, false, 0);
+    
+    // create device
+    MyEventReceiver receiver;
+	IrrlichtDevice *device = createDevice( video::EDT_OPENGL, dimension2d<u32>(640, 480), 16, false, true, false, &receiver);
 
 	if (!device)
 		return 1;
@@ -217,13 +250,13 @@ int OrphyRenderer::run()
 	(or whatever keycode closes a window).
 	*/
     
-    BulletPerceptionVE ccdDemo(0.5f); //perception delay
+    BulletPerceptionVE ccdDemo(0.0f); //perception delay
     ccdDemo.initialize();
     ccdDemo.createScene();
     
-    int nrOfBirds = 10;
+    int nrOfBirds = 1;
     int nrOfFood = 0;
-    int nrOfObstacles = 4;
+    int nrOfObstacles = 0;
     
     std::vector<IMeshSceneNode*> objects;
     
@@ -335,9 +368,24 @@ int OrphyRenderer::run()
     }
     //------------------------------------------------------------------------------------//
     
+    int viewType = 1;
     
 	while(device->run())
 	{
+        if (receiver.IsKeyDown(KEY_F1))
+        {
+            viewType = 1;
+        }
+        else if (receiver.IsKeyDown(KEY_F2))
+        {
+            viewType = 2;
+        }
+        else if (receiver.IsKeyDown(KEY_F3))
+        {
+            viewType = 3;
+        }
+            
+        
         ccdDemo.step(0.0f, false);
         
         for (int i=1; i<objects.size(); ++i)
@@ -346,6 +394,7 @@ int OrphyRenderer::run()
 			btRigidBody* body = btRigidBody::upcast(obj);
             
             btVector3 pos = body->getWorldTransform().getOrigin();
+            pos.setX(-pos.x());
             //std::cerr << "sh=" << body->getCollisionShape()->getName() << " pos: " << pos.x() << " " << pos.y() << " " << pos.z() << std::endl;
             btQuaternion rot = body->getWorldTransform().getRotation();
             
@@ -355,6 +404,7 @@ int OrphyRenderer::run()
             q.normalize();
             vector3df vrot;
             q.toEuler(vrot);
+            double origRot = vrot.Y+1.57;
             vrot = vrot * 180.0f/3.1415f;
             if (i >= 2 && i<2+nrOfBirds)
             {
@@ -363,6 +413,36 @@ int OrphyRenderer::run()
             
             node->setRotation(vrot);
             node->setPosition(vector3df(pos.x(), pos.y(), pos.z()));
+            
+            if (viewType == 1)
+            {
+                camera->setPosition( vector3df(40, 30, 0) );
+                camera->setRotation( vector3df(30, 270, 0) );
+            }
+            else if (viewType == 2)
+            {
+                if (i == 1)
+                {
+                    //vector3df diff(20*cos(-origRot), 2, 20*sin(-origRot));
+                    //std::cerr << "[" << origRot << "] " << diff.X << " " << diff.Y << " " << diff.Z << std::endl;
+                    //camera->setPosition(vector3df(pos.x()+diff.X, pos.y()+diff.Y, pos.z()+diff.Z));
+                    //vrot.Y = 180.0f;
+                    //camera->setRotation(vrot);
+                    
+                    vector3df npos = node->getPosition();
+                    npos.Z = npos.Z - 20;
+                    npos.Y += 2;
+                    camera->setRotation( vector3df(0,0,0) );
+                    camera->setPosition( npos );
+                    
+                    // cos x   -sin x
+                    // sin x    cos x
+                }
+            }
+            else if (viewType == 3)
+            {
+                //free nav
+            }
         }
 
         driver->beginScene(true, true, SColor(255,240,240,240));

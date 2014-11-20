@@ -20,6 +20,7 @@ public:
     //------Model interface implementation ------//
 public:
     virtual void learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    virtual float getPredictionError();
     
 	virtual void initialize();
 	virtual void erase();
@@ -37,6 +38,10 @@ protected:
 private:
     dlib::krls<dlib::radial_basis_kernel<dlib::matrix<double,3,1> > > _krlsObject;
     btVector3 _state;
+    
+    //experimental, should be higher in the class hierarchy
+    std::vector<float> _realHistory;
+    std::vector<float> _predictionHistory;
 };
 
 }

@@ -28,6 +28,7 @@ public:
 	virtual ~Model();
 	
     virtual void learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    virtual float getPredictionError();
     
 	virtual void initialize()=0;
 	virtual void erase()=0;

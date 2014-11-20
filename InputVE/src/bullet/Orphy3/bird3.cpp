@@ -35,7 +35,7 @@ Bird::Bird(btDynamicsWorld* world) : Agent(world)
     if (isDynamic)
         colShape->calculateLocalInertia(mass,localInertia);
     
-    startTransform.setOrigin(btVector3(btScalar(1.0f), btScalar(10.0f), btScalar(0.0f)));
+    startTransform.setOrigin(btVector3(btScalar(-10.0f), btScalar(10.0f), btScalar(0.0f)));
     
     //using motionstate is recommended, it provides interpolation capabilities, and only synchronizes 'active' objects
     btDefaultMotionState* myMotionState = new btDefaultMotionState(startTransform);

@@ -36,19 +36,19 @@ LINK_DIRECTORIES(
 
 LINK_LIBRARIES(
     #-- BULLET --#
-	#OpenGLSupport
+    #OpenGLSupport
     bulletopenglsupport
-	BulletDynamics
-	BulletSoftBody
-	BulletCollision
-	BulletWorldImporter
-	BulletFileLoader
-	LinearMath
+    BulletDynamics
+    BulletSoftBody
+    BulletCollision
+    BulletWorldImporter
+    BulletFileLoader
+    LinearMath
 
-        #-- OpenGL --#
-	glut
-	GL
-	GLU
+    #-- OpenGL --#
+    glut
+    GL
+    GLU
 
     #-- BOOST --#
     boost_system
@@ -83,19 +83,6 @@ IF (WIN32)
         ./src/Models/Physics/bulletSimulation.cpp
         #
         ./src/Models/StateMachine/smController.cpp
-        #
-        ./src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
-        #
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
-        #
-        ./src/Models/CLATemporal/claTemporal.cpp
         #
         ./src/Models/KRLS/krls.cpp
         
@@ -180,19 +167,6 @@ ELSE()
         ./src/Models/Physics/bulletSimulation.cpp
         #
         ./src/Models/StateMachine/smController.cpp
-        #
-        ./src/Models/ReactiveBehavior/NonLearningBoids/agent.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/bird.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/food.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids/orphyCat.cpp
-        #
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/agent2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/bird2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/food2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.cpp
-        ./src/Models/ReactiveBehavior/NonLearningBoids2/visionTest2.cpp
-        #
-        ./src/Models/CLATemporal/claTemporal.cpp
         #
         ./src/Models/KRLS/krls.cpp
         

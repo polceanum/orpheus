@@ -23,6 +23,14 @@ void Model::learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, 
     std::cerr << "Model: called learn on a model which is not able to learn." << std::endl;
 }
 
+float Model::getPredictionError()
+{
+    //dummy
+    std::cerr << "Model: called getPredictionError on a model which does not provide this." << std::endl;
+
+    return 0.0f;
+}
+
 void Model::reset()
 {
     erase();

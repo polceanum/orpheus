@@ -57,8 +57,14 @@ void KRLSController::learn(boost::shared_ptr<const orpheus::metamodel::Perceptua
     
     _krlsObject.train(dIn, resultField);
     
+    //experimental error estimation
+    _realHistory.push_back(resultField);
+    _predictionHistory.push_back((float)pred);
+    if (_realHistory.size() > 200) _realHistory.erase(_realHistory.begin());
+    if (_predictionHistory.size() > 200) _predictionHistory.erase(_predictionHistory.begin());
     
     //test
+    /*
     if (params.content()["resultField"]->asString() == "vy")
     {
         static int bla = 0;
@@ -71,6 +77,48 @@ void KRLSController::learn(boost::shared_ptr<const orpheus::metamodel::Perceptua
         
         bla++;
     }
+    */
+}
+
+/*
+float KRLSController::getPredictionError() //Experimental !
+{
+    //Implementation of Mean Absolute Scaled Error (MASE) to evaluate prediction error
+    
+    float sum_e = 0.0f;
+    float sum_y = 0.0f;
+    
+    for (int t=0; t<_realHistory.size(); ++t)
+    {
+        sum_e += fabs(_realHistory[t] - _predictionHistory[t]);
+        
+        if (t > 0)
+        {
+            sum_y += fabs(_realHistory[t] - _realHistory[t-1]);
+        }
+    }
+    
+    return ((_realHistory.size()-1)*sum_e)/(_realHistory.size()*sum_y);
+}
+*/
+
+float KRLSController::getPredictionError() //Experimental !
+{
+    //Implementation of Mean Absolute Deviation (MAD) to evaluate prediction error
+    
+    if (_realHistory.size() <= 1)
+    {
+        return std::numeric_limits<float>::max();
+    }
+    
+    float sum_e = 0.0f;
+    
+    for (int t=0; t<_realHistory.size(); ++t)
+    {
+        sum_e += fabs(_realHistory[t] - _predictionHistory[t]);
+    }
+    
+    return (sum_e / _realHistory.size());
 }
 
 void KRLSController::applyParameters()

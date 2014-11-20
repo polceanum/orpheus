@@ -32,6 +32,8 @@ public:
     
     virtual bool isRunning(); //whether or not the thread is working
     
+    float getCurrentError();
+    
     void setId(boost::uuids::uuid);
     boost::uuids::uuid getId();
     
@@ -49,6 +51,7 @@ protected:
 	boost::mutex _mutex;
     float _stepSize;
     std::vector<boost::shared_ptr<orpheus::metamodel::PerceptualImage> > _evidenceQueue;
+    float _currentError;
 	
 	//thread-only variables
 	std::vector<boost::shared_ptr<orpheus::models::Model> > _models;
