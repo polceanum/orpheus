@@ -8,9 +8,9 @@
 #include "GLDebugDrawer.h"
 #include "LinearMath/btAabbUtil2.h"
 
-#include "SimulationEngine/simulationEngine.h"
-#include "SimulationEngine/simulationLocal.h"
-#include "Communication/communicationManager.h"
+#include <SimulationEngine/simulationEngine.h>
+#include <SimulationEngine/simulationLocal.h>
+#include <Communication/communicationManager.h>
 
 #include "Tools/base64.h"
 #include <iostream>

@@ -22,7 +22,7 @@ ADD_DEFINITIONS(-DdSINGLE)
 # This is the variable for Windows.  I use this to define the root of my directory structure.
 SET(GLUT_ROOT ${BULLET_PHYSICS_SOURCE_DIR}/Glut)
 
-include("/home/mihai/Work/libs/dlib-18.7/dlib/cmake")
+#include("/home/mihai/Work/libs/dlib-18.7/dlib/cmake")
 
 # You shouldn't have to modify anything below this line 
 ########################################################
@@ -101,33 +101,33 @@ LINK_LIBRARIES(
     python2.7
 
     #-- dlib --#
-    dlib
+    #dlib
 )
 
 IF (WIN32)
 	ADD_EXECUTABLE(orpheus-perception
         
         ################# test environments #################
-        ./src/bullet/bulletPerceptionVE_simple.cpp
+        #./src/bullet/bulletPerceptionVE_simple.cpp
         
-        ./src/bullet/bulletPerceptionVE_statemachine.cpp
+        #./src/bullet/bulletPerceptionVE_statemachine.cpp
         
-        ./src/bullet/Orphy/bulletPerceptionVE_orphy.cpp
-        ./src/bullet/Orphy/agent.cpp
-        ./src/bullet/Orphy/orphyCat.cpp
-        ./src/bullet/Orphy/bird.cpp
-        ./src/bullet/Orphy/food.cpp
+        #./src/bullet/Orphy/bulletPerceptionVE_orphy.cpp
+        #./src/bullet/Orphy/agent.cpp
+        #./src/bullet/Orphy/orphyCat.cpp
+        #./src/bullet/Orphy/bird.cpp
+        #./src/bullet/Orphy/food.cpp
 
         #./src/bullet/Orphy2/BaseApplication.cpp
         #./src/bullet/Orphy2/TutorialApplication.cpp
-        ./src/bullet/Orphy2/orphyRenderer.cpp
-        ./src/bullet/Orphy2/bulletPerceptionVE_orphy2.cpp
-        ./src/bullet/Orphy2/agent2.cpp
-        ./src/bullet/Orphy2/orphyCat2.cpp
-        ./src/bullet/Orphy2/bird2.cpp
-        ./src/bullet/Orphy2/food2.cpp
+        #./src/bullet/Orphy2/orphyRenderer.cpp
+        #./src/bullet/Orphy2/bulletPerceptionVE_orphy2.cpp
+        #./src/bullet/Orphy2/agent2.cpp
+        #./src/bullet/Orphy2/orphyCat2.cpp
+        #./src/bullet/Orphy2/bird2.cpp
+        #./src/bullet/Orphy2/food2.cpp
         
-        ./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
+        #./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
 
         ./src/bullet/Orphy3/orphyRenderer.cpp
         ./src/bullet/Orphy3/bulletPerceptionVE_orphy3.cpp
@@ -136,7 +136,7 @@ IF (WIN32)
         ./src/bullet/Orphy3/bird3.cpp
         ./src/bullet/Orphy3/food3.cpp
 
-        ./src/ode/odePerceptionVE.cpp
+        #./src/ode/odePerceptionVE.cpp
 
         ./src/bullet/bulletPerceptionVE_testKRLS.cpp
         #####################################################
@@ -168,26 +168,26 @@ ELSE()
 	ADD_EXECUTABLE(orpheus-perception
         
         ################# test environments #################
-        ./src/bullet/bulletPerceptionVE_simple.cpp
+        #./src/bullet/bulletPerceptionVE_simple.cpp
         
-        ./src/bullet/bulletPerceptionVE_statemachine.cpp
+        #./src/bullet/bulletPerceptionVE_statemachine.cpp
         
-        ./src/bullet/Orphy/bulletPerceptionVE_orphy.cpp
-        ./src/bullet/Orphy/agent.cpp
-        ./src/bullet/Orphy/orphyCat.cpp
-        ./src/bullet/Orphy/bird.cpp
-        ./src/bullet/Orphy/food.cpp
+        #./src/bullet/Orphy/bulletPerceptionVE_orphy.cpp
+        #./src/bullet/Orphy/agent.cpp
+        #./src/bullet/Orphy/orphyCat.cpp
+        #./src/bullet/Orphy/bird.cpp
+        #./src/bullet/Orphy/food.cpp
 
         #./src/bullet/Orphy2/BaseApplication.cpp
         #./src/bullet/Orphy2/TutorialApplication.cpp
-        ./src/bullet/Orphy2/orphyRenderer.cpp
-        ./src/bullet/Orphy2/bulletPerceptionVE_orphy2.cpp
-        ./src/bullet/Orphy2/agent2.cpp
-        ./src/bullet/Orphy2/orphyCat2.cpp
-        ./src/bullet/Orphy2/bird2.cpp
-        ./src/bullet/Orphy2/food2.cpp
-
-        ./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
+        #./src/bullet/Orphy2/orphyRenderer.cpp
+        #./src/bullet/Orphy2/bulletPerceptionVE_orphy2.cpp
+        #./src/bullet/Orphy2/agent2.cpp
+        #./src/bullet/Orphy2/orphyCat2.cpp
+        #./src/bullet/Orphy2/bird2.cpp
+        #./src/bullet/Orphy2/food2.cpp
+        
+        #./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
 
         ./src/bullet/Orphy3/orphyRenderer.cpp
         ./src/bullet/Orphy3/bulletPerceptionVE_orphy3.cpp
@@ -195,8 +195,8 @@ ELSE()
         ./src/bullet/Orphy3/orphyCat3.cpp
         ./src/bullet/Orphy3/bird3.cpp
         ./src/bullet/Orphy3/food3.cpp
-        
-        ./src/ode/odePerceptionVE.cpp
+
+        #./src/ode/odePerceptionVE.cpp
 
         ./src/bullet/bulletPerceptionVE_testKRLS.cpp
         #####################################################

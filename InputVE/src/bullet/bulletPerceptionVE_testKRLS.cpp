@@ -17,7 +17,6 @@
 #include "ModelTraining/modelTrainer.h"
 
 #include "Models/Physics/bulletSimulation.h"
-#include "Models/CLATemporal/claTemporal.h"
 
 #include "Tools/base64.h"
 #include <iostream>

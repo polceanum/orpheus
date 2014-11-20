@@ -13,8 +13,6 @@ SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
 # This is the variable for Windows.  I use this to define the root of my directory structure.
 SET(GLUT_ROOT ${BULLET_PHYSICS_SOURCE_DIR}/Glut)
 
-include("/home/mihai/Work/libs/dlib-18.7/dlib/cmake")
-
 # You shouldn't have to modify anything below this line 
 ########################################################
 
@@ -24,7 +22,7 @@ INCLUDE_DIRECTORIES(
 	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletWorldImporter
-        /usr/include/python2.7
+    /usr/include/python2.7
 )
 
 LINK_DIRECTORIES(
@@ -57,9 +55,6 @@ LINK_LIBRARIES(
     #-- Python Module Wrapper --#
     boost_python-py27
     python2.7
-
-    #-- dlib --#
-    dlib
 )
 
 IF (WIN32)
@@ -81,10 +76,6 @@ IF (WIN32)
         ./src/Models/modelPermissions.cpp
         #
         ./src/Models/Physics/bulletSimulation.cpp
-        #
-        ./src/Models/StateMachine/smController.cpp
-        #
-        ./src/Models/KRLS/krls.cpp
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp
@@ -165,10 +156,6 @@ ELSE()
         ./src/Models/modelPermissions.cpp
         #
         ./src/Models/Physics/bulletSimulation.cpp
-        #
-        ./src/Models/StateMachine/smController.cpp
-        #
-        ./src/Models/KRLS/krls.cpp
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp

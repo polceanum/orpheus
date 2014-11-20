@@ -2,7 +2,6 @@
 
 //test
 #include "Models/Physics/bulletSimulation.h"
-#include "Models/StateMachine/smController.h"
 
 #include <boost/uuid/uuid_io.hpp>
 

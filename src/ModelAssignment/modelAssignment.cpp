@@ -1,10 +1,6 @@
 #include "ModelAssignment/modelAssignment.h"
 
-#include "Models/Physics/bulletSimulation.h"
-//#include "Models/ReactiveBehavior/NonLearningBoids/bird.h"
-//#include "Models/ReactiveBehavior/NonLearningBoids/orphyCat.h"
-#include "Models/ReactiveBehavior/NonLearningBoids2/bird2.h"
-#include "Models/ReactiveBehavior/NonLearningBoids2/orphyCat2.h"
+//#include "Models/Physics/bulletSimulation.h"
 
 namespace orpheus
 {
@@ -48,96 +44,16 @@ void ModelAssignment::learnObjectModelAssociations(std::vector<boost::uuids::uui
 void ModelAssignment::assignModelsToSimulation(boost::shared_ptr<orpheus::simulation_engine::SimulationLocal> sim) //TODO: to be changed to generic Simulation
 {
     boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = sim->getPerceptualImage();
-    
+    /*
     //create physics model
     boost::shared_ptr<orpheus::models::BulletSimulation> physics = boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
     physics->accessPermissions().grantAll(img);
     //physics->accessParameters()["gravity"] = -10+((float)rand()/RAND_MAX)*20;
     physics->applyParameters();
     sim->addModel(physics);
+    */
     
-    for (size_t i=1; i<img->size(); ++i)
-    {
-        //test for the cat
-        if (/*i>0 &&*/ img->getObject(i).sh == "SPHERE")
-        {
-            //boost::shared_ptr<orpheus::models::Model> orphy = boost::shared_ptr<orpheus::models::reactive_behaviors::OrphyCat>(new orpheus::models::reactive_behaviors::OrphyCat());
-            boost::shared_ptr<orpheus::models::Model> orphy = boost::shared_ptr<orpheus::models::reactive_behaviors2::OrphyCat>(new orpheus::models::reactive_behaviors2::OrphyCat());
-            orphy->accessPermissions().grantPermission(img->getObject(i).id);
-            sim->addModel(orphy);
-            continue;
-        }
-        
-        if (/*i>0 &&*/ img->getObject(i).sh == "BOX")
-        {
-            continue;
-        }
-        
-        if (img->getObject(i).sh == "CYLINDERY")
-        {
-            continue;
-        }
-        
-        if (/*i>0 &&*/ img->getObject(i).sh == "CAPSULEZ")
-        {
-            //boost::shared_ptr<orpheus::models::Model> bird = boost::shared_ptr<orpheus::models::reactive_behaviors::Bird>(new orpheus::models::reactive_behaviors::Bird());
-            boost::shared_ptr<orpheus::models::Model> bird = boost::shared_ptr<orpheus::models::reactive_behaviors2::Bird>(new orpheus::models::reactive_behaviors2::Bird());
-            bird->accessPermissions().grantPermission(img->getObject(i).id);
-            sim->addModel(bird);
-            continue;
-        }
-        
-        if (/*i>0 &&*/ img->getObject(i).sh == "CONE")
-        {
-            
-            continue;
-        }
-        
-        std::cerr << "unknown shape ?? " << img->getObject(i).sh  << std::endl;
-        
-        std::map<boost::uuids::uuid, boost::shared_ptr<orpheus::models::Model> >::iterator it = _idToModel.find(img->getObject(i).id);
-        
-        if (it != _idToModel.end())
-        {
-            boost::shared_ptr<orpheus::models::Model> model = (it->second);
-            if (model)
-            {
-                model = model->copy();
-                model->accessPermissions().grantPermission(img->getObject(i).id);
-                sim->addModel(model);
-                //std::cerr << "Transfered model !" << std::endl;
-            }
-            else
-            {
-                //std::cerr << "Transfered null model !" << std::endl;
-            }
-        }
-        else
-        {
-            //
-            //std::cerr << "Put random model... ";
-            
-            
-            float rnd = _dist();
-            
-            if (rnd < 0.5f)
-            {
-                //put no model
-                //std::cerr << "Choice: none" << std::endl;
-            }
-            else
-            {
-                //bird test
-                //boost::shared_ptr<orpheus::models::reactive_behaviors::Bird> bird = boost::shared_ptr<orpheus::models::reactive_behaviors::Bird>(new orpheus::models::reactive_behaviors::Bird());
-                /*
-                boost::shared_ptr<orpheus::models::reactive_behaviors2::Bird> bird = boost::shared_ptr<orpheus::models::reactive_behaviors2::Bird>(new orpheus::models::reactive_behaviors2::Bird());
-                bird->accessPermissions().grantPermission(img->getObject(i).id);
-                sim->addModel(bird);
-                */
-                //std::cerr << "Choice: Bird" << std::endl;
-            }
-        }
-    }
+    //not used for now
 }
 
 /*

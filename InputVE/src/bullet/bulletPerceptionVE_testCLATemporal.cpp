@@ -17,7 +17,7 @@
 #include "ModelTraining/modelTrainer.h"
 
 #include "Models/Physics/bulletSimulation.h"
-#include "Models/CLATemporal/claTemporal.h"
+#include "ModelTraining/modelFactory.h"
 
 #include "ValueSpecifications/valueSpecification.h"
 
@@ -704,7 +704,8 @@ void BulletPerceptionVE::buildPerception(float dt)
         sim->addModel(physics);
         
         //create state machine model
-        boost::shared_ptr<orpheus::models::CLATemporal> claTemporal = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
+        //boost::shared_ptr<orpheus::models::CLATemporal> claTemporal = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
+        boost::shared_ptr<orpheus::models::Model> claTemporal = orpheus::model_training::ModelFactory::getInstance()->createModel("CLATemporal");
         claTemporal->accessPermissions().grantPermission(img->getObject(img->size()-1).id);
         sim->addModel(claTemporal);
         

@@ -3,10 +3,10 @@
 #include "btBulletDynamicsCommon.h"
 #include "LinearMath/btHashMap.h"
 
-#include "Communication/communicationManager.h"
+#include <Communication/communicationManager.h>
 
 //test
-#include "SimulationEngine/simulationLocal.h"
+#include <SimulationEngine/simulationLocal.h>
 
 #include <unistd.h>
 

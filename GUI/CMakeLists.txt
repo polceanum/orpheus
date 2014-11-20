@@ -10,6 +10,7 @@ ADD_DEFINITIONS(-D_ORPHEUS_GUI_)
 
 set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
 
+SET(ORPHEUS_DIR "/home/mihai/Work/ORPHEUS/ORPHEUS")
 SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
 
 # This is the variable for Windows.  I use this to define the root of my directory structure.
@@ -19,8 +20,8 @@ SET(GLUT_ROOT ${BULLET_PHYSICS_SOURCE_DIR}/Glut)
 ########################################################
 
 INCLUDE_DIRECTORIES(
-        ./include
-	../include
+    ./include
+    ${ORPHEUS_DIR}/include
 	${BULLET_PHYSICS_SOURCE_DIR}/src
 	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
@@ -28,6 +29,7 @@ INCLUDE_DIRECTORIES(
 )
 
 LINK_DIRECTORIES(
+    ${ORPHEUS_DIR}/../qtcreator-main-build
 	${BULLET_PHYSICS_SOURCE_DIR}/src/.libs
 	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
 	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
@@ -36,7 +38,7 @@ LINK_DIRECTORIES(
 
 LINK_LIBRARIES(
 	#OpenGLSupport
-        bulletopenglsupport
+    bulletopenglsupport
 	BulletDynamics
 	BulletSoftBody
 	BulletCollision
@@ -46,26 +48,15 @@ LINK_LIBRARIES(
 	glut
 	GL
 	GLU
-        boost_system
-        boost_thread
+    boost_system
+    boost_thread
+    
+    ORPHEUS
 )
 
 IF (WIN32)
 	ADD_EXECUTABLE(orpheusGUI
-        #Communication package
-        ../src/Communication/communicationManager.cpp
-        ../src/Communication/tcp_connection.cpp
-        ../src/Communication/tcp_server.cpp
-        ../src/Communication/tcp_client.cpp
-        ../src/Communication/request.cpp
-
-        #Metamodel package
-        ../src/Metamodel/perceptualImage.cpp
-        ../src/Metamodel/perceptualObject.cpp
-
-        #Tools
-        ../src/Tools/base64.cpp
-
+        
         ./src/mainWindow.cpp
         ./src/displayEngine.cpp
 		
@@ -92,20 +83,7 @@ IF (WIN32)
 	
 ELSE()
 	ADD_EXECUTABLE(orpheusGUI
-        #Communication package
-        ../src/Communication/communicationManager.cpp
-        ../src/Communication/tcp_connection.cpp
-        ../src/Communication/tcp_server.cpp
-        ../src/Communication/tcp_client.cpp
-        ../src/Communication/request.cpp
-
-        #Metamodel package
-        ../src/Metamodel/perceptualImage.cpp
-        ../src/Metamodel/perceptualObject.cpp
-
-        #Tools
-        ../src/Tools/base64.cpp
-
+        
         ./src/mainWindow.cpp
         ./src/displayEngine.cpp
 	)
