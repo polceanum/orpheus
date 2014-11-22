@@ -27,7 +27,7 @@ long long LongLongSpecification::asLongLong()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> LongLongSpecification::copy()
+boost::shared_ptr<ValueSpecification> LongLongSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<LongLongSpecification>(new LongLongSpecification(_value));
     return c;

@@ -67,11 +67,11 @@ std::map<std::string, boost::shared_ptr<ValueSpecification> >& ValueBag::content
     return _contents;
 }
 
-ValueBag ValueBag::copy()
+ValueBag ValueBag::copy() const
 {
     ValueBag bag;
     
-    std::map<std::string, boost::shared_ptr<ValueSpecification> >::iterator it;
+    std::map<std::string, boost::shared_ptr<ValueSpecification> >::const_iterator it;
     for (it = _contents.begin(); it != _contents.end(); ++it)
     {
         std::string vs = base64_encode(it->first)+":"+((it->second)->toString());

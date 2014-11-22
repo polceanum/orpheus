@@ -23,7 +23,7 @@ public:
     virtual double asDouble();
     //etc...
     
-    virtual boost::shared_ptr<ValueSpecification> copy() = 0;
+    virtual boost::shared_ptr<ValueSpecification> copy() const = 0;
     
     static boost::shared_ptr<ValueSpecification> Bool(bool);
     static boost::shared_ptr<ValueSpecification> Int(int);

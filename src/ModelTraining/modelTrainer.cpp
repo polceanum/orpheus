@@ -36,6 +36,7 @@ ModelTrainer::ModelTrainer() //private
     sess->addModel(claTemporalz);
     */
     
+    /*
     boost::shared_ptr<orpheus::models::Model> krlsX = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     krlsX->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vx");
     sess->addModel(krlsX);
@@ -47,6 +48,13 @@ ModelTrainer::ModelTrainer() //private
     boost::shared_ptr<orpheus::models::Model> krlsZ = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     krlsZ->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vz");
     sess->addModel(krlsZ);
+    */
+    
+    boost::shared_ptr<orpheus::models::Model> fann = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    sess->addModel(fann);
+    
+    //boost::shared_ptr<orpheus::models::Model> fann2 = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    //sess->addModel(fann2);
     
     sess->start();
     addSession(sess);

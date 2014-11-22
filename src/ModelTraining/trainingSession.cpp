@@ -176,20 +176,26 @@ void TrainingSession::worker()
                 _models[0]->step(dt, imgBegin, modifiedImg);
                 
                 boost::shared_ptr<orpheus::metamodel::PerceptualImage> remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
+                //boost::shared_ptr<orpheus::metamodel::PerceptualImage> remainingImg = imgEnd->copy();
                 
                 for (int i=1; i<_models.size(); ++i)
                 {
+                    //while (!_mutex.try_lock()); //removed for continuity, but it's not thread safe, so it should be fixed somehow
                     _models[i]->learn(imgBegin, remainingImg);
                     //_models[i]->learn(imgBegin, imgEnd);
 
                     //evaluate
                     cError += _models[i]->getPredictionError();
+                    
+                    _models[i]->step(dt, imgBegin, modifiedImg);
+                    remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
+                    //_mutex.unlock();
                 }
                 
                 _mutex.lock();
                     _currentError = cError;
                 _mutex.unlock();
-                std::cerr << "Session error: " << cError << std::endl;
+                //std::cerr << "Session error: " << cError << std::endl;
             }
             //-----------------------------------------------------------------------------------------------------------------------------//
 		}

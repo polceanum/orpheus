@@ -27,7 +27,7 @@ double DoubleSpecification::asDouble()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> DoubleSpecification::copy()
+boost::shared_ptr<ValueSpecification> DoubleSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<DoubleSpecification>(new DoubleSpecification(_value));
     return c;

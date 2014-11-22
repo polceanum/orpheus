@@ -27,7 +27,7 @@ bool BoolSpecification::asBool()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> BoolSpecification::copy()
+boost::shared_ptr<ValueSpecification> BoolSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<BoolSpecification>(new BoolSpecification(_value));
     return c;

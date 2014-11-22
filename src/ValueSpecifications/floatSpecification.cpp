@@ -27,7 +27,7 @@ float FloatSpecification::asFloat()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> FloatSpecification::copy()
+boost::shared_ptr<ValueSpecification> FloatSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<FloatSpecification>(new FloatSpecification(_value));
     return c;

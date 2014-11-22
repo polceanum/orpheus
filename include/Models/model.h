@@ -42,10 +42,11 @@ public:
     
     //std::map<std::string, boost::any>& accessParameters();
     orpheus::value_specifications::ValueBag& accessParameters();
+    const orpheus::value_specifications::ValueBag& getParameters() const;
     bool hasParameter(std::string);
     virtual void applyParameters()=0;
     
-    virtual boost::shared_ptr<Model> copy()=0;
+    virtual boost::shared_ptr<Model> copy() const=0;
 	
 protected:
     virtual void step(float)=0;

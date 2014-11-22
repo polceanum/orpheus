@@ -22,7 +22,7 @@ std::string StringSpecification::asString()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> StringSpecification::copy()
+boost::shared_ptr<ValueSpecification> StringSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<StringSpecification>(new StringSpecification(_value));
     return c;

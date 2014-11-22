@@ -128,10 +128,10 @@ void BulletSimulation::applyParameters()
     }
 }
 
-boost::shared_ptr<Model> BulletSimulation::copy()
+boost::shared_ptr<Model> BulletSimulation::copy() const
 {
     boost::shared_ptr<Model> copy = boost::shared_ptr<Model>(new BulletSimulation());
-    copy->accessParameters() = accessParameters().copy();
+    copy->accessParameters() = getParameters().copy();
     return copy;
 }
 

@@ -73,6 +73,11 @@ orpheus::value_specifications::ValueBag& Model::accessParameters()
     return _parameters;
 }
 
+const orpheus::value_specifications::ValueBag& Model::getParameters() const
+{
+    return _parameters;
+}
+
 bool Model::hasParameter(std::string param)
 {
     return (_parameters.content().find(param) != _parameters.content().end());

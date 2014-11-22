@@ -19,7 +19,7 @@ public:
     virtual ~ValueBag();
     
     std::map<std::string, boost::shared_ptr<ValueSpecification> >& content();
-    ValueBag copy();
+    ValueBag copy() const;
     
     //serialization purpose
     std::string toString();

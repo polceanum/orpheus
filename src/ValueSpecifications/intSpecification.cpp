@@ -27,7 +27,7 @@ int IntSpecification::asInt()
     return _value;
 }
 
-boost::shared_ptr<ValueSpecification> IntSpecification::copy()
+boost::shared_ptr<ValueSpecification> IntSpecification::copy() const
 {
     boost::shared_ptr<ValueSpecification> c = boost::shared_ptr<IntSpecification>(new IntSpecification(_value));
     return c;

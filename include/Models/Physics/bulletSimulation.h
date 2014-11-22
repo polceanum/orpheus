@@ -43,7 +43,7 @@ public:
     
     virtual void applyParameters();
     
-    virtual boost::shared_ptr<Model> copy();
+    virtual boost::shared_ptr<Model> copy() const;
     
 protected:
     virtual void step(float dt);

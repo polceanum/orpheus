@@ -20,7 +20,7 @@ public:
     virtual std::string asString();
     virtual double asDouble(); //direct method
     
-    virtual boost::shared_ptr<ValueSpecification> copy();
+    virtual boost::shared_ptr<ValueSpecification> copy() const;
     
 protected:
     

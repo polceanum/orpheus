@@ -19,7 +19,7 @@ public:
     
     virtual std::string asString();
     
-    virtual boost::shared_ptr<ValueSpecification> copy();
+    virtual boost::shared_ptr<ValueSpecification> copy() const;
     
 protected:
     
