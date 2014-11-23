@@ -27,8 +27,8 @@ public:
 	
 protected:
     virtual void step(float)=0;
-    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)=0;
-    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> output)=0;
+    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)=0;
+    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> output)=0;
     
     //--------------------------------------------------------------//
     void py_call(std::string);

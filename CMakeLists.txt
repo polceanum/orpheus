@@ -141,57 +141,88 @@ ELSE()
 	ADD_LIBRARY(ORPHEUS SHARED
 	
         #Communication package
+        ./include/Communication/communicationManager.h
         ./src/Communication/communicationManager.cpp
+        ./include/Communication/tcp_connection.h
         ./src/Communication/tcp_connection.cpp
+        ./include/Communication/tcp_server.h
         ./src/Communication/tcp_server.cpp
+        ./include/Communication/tcp_client.h
         ./src/Communication/tcp_client.cpp
+        ./include/Communication/request.h
         ./src/Communication/request.cpp
         
         #GoalSystem package
+        ./include/GoalSystem/goal.h
         ./src/GoalSystem/goal.cpp
         
         #Models package
+        ./include/Models/model.h
         ./src/Models/model.cpp
+        ./include/Models/modelPythonWrapper.h
         ./src/Models/modelPythonWrapper.cpp
+        ./include/Models/modelPermissions.h
         ./src/Models/modelPermissions.cpp
         #
+        ./include/Models/Physics/bulletSimulation.h
         ./src/Models/Physics/bulletSimulation.cpp
         
         #ModelAssignment package
+        ./include/ModelAssignment/modelAssignment.h
         ./src/ModelAssignment/modelAssignment.cpp
         
         #ModelTraining package
+        ./include/ModelTraining/modelTrainer.h
         ./src/ModelTraining/modelTrainer.cpp
+        ./include/ModelTraining/trainingSession.h
         ./src/ModelTraining/trainingSession.cpp
+        ./include/ModelTraining/modelFactory.h
         ./src/ModelTraining/modelFactory.cpp
 
         #Metamodel package
-        ./src/Metamodel/perceptualImage.cpp
-        ./src/Metamodel/perceptualObject.cpp
+        ./include/Metamodel/mentalImage.h
+        ./src/Metamodel/mentalImage.cpp
+        ./include/Metamodel/mentalEntity.h
+        ./src/Metamodel/mentalEntity.cpp
 
         #SimulationEngine package
+        ./include/SimulationEngine/simulationEngine.h
         ./src/SimulationEngine/simulationEngine.cpp
+        ./include/SimulationEngine/simulation.h
         ./src/SimulationEngine/simulation.cpp
+        ./include/SimulationEngine/simulationLocal.h
         ./src/SimulationEngine/simulationLocal.cpp
+        ./include/SimulationEngine/simulationRemote.h
         ./src/SimulationEngine/simulationRemote.cpp
+        ./include/SimulationEngine/simulationLocalStrange.h
         ./src/SimulationEngine/simulationLocalStrange.cpp
+        ./include/SimulationEngine/simulationController.h
         ./src/SimulationEngine/simulationController.cpp
         
         #Serialization package
         #./src/Serialization/smartWorldImporter.cpp
 
         #Tools
+        ./include/Tools/base64.h
         ./src/Tools/base64.cpp
         #./src/Tools/floatPrecision.cpp
 
         #ValueSpecifications package
+        ./include/ValueSpecifications/valueSpecification.h
         ./src/ValueSpecifications/valueSpecification.cpp
+        ./include/ValueSpecifications/boolSpecification.h
         ./src/ValueSpecifications/boolSpecification.cpp
+        ./include/ValueSpecifications/intSpecification.h
         ./src/ValueSpecifications/intSpecification.cpp
+        ./include/ValueSpecifications/longLongSpecification.h
         ./src/ValueSpecifications/longLongSpecification.cpp
+        ./include/ValueSpecifications/floatSpecification.h
         ./src/ValueSpecifications/floatSpecification.cpp
+        ./include/ValueSpecifications/doubleSpecification.h
         ./src/ValueSpecifications/doubleSpecification.cpp
+        ./include/ValueSpecifications/stringSpecification.h
         ./src/ValueSpecifications/stringSpecification.cpp
+        ./include/ValueSpecifications/valueBag.h
         ./src/ValueSpecifications/valueBag.cpp
         
         ./src/main.cpp

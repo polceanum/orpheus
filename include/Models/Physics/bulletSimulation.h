@@ -47,8 +47,8 @@ public:
     
 protected:
     virtual void step(float dt);
-    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img);
-    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> output);
+    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img);
+    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> output);
 	//-------------------------------------------//
 	
 public:

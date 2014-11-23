@@ -55,7 +55,7 @@ public:
     void takeDecision();
     
     virtual void buildPerception();
-    virtual void runORPHEUS(boost::shared_ptr<orpheus::metamodel::PerceptualImage>);
+    virtual void runORPHEUS(boost::shared_ptr<orpheus::metamodel::MentalImage>);
 	
 	virtual void step(float dt, bool display);
 	

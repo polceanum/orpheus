@@ -11,7 +11,7 @@ namespace orpheus
 {
 namespace metamodel
 {
-class PerceptualImage;
+class MentalImage;
 }
 namespace value_specifications
 {
@@ -27,14 +27,14 @@ public:
 	Model();
 	virtual ~Model();
 	
-    virtual void learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    virtual void learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>);
     virtual float getPredictionError();
     
 	virtual void initialize()=0;
 	virtual void erase()=0;
     
-    void initFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
-    void step(float dt, boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> result);
+    void initFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage>);
+    void step(float dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result);
     void reset();
     
     void setPermissions(ModelPermissions);
@@ -50,8 +50,8 @@ public:
 	
 protected:
     virtual void step(float)=0;
-    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)=0;
-    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> output)=0;
+    virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)=0;
+    virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> output)=0;
     long long _getVirtualTimeBeforeStep();
     
 	

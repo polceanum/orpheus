@@ -3,7 +3,7 @@
 
 #include "SimulationEngine/simulationLocal.h"
 #include "Models/model.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 #include <boost/thread/thread.hpp>
 #include <boost/enable_shared_from_this.hpp>
@@ -17,7 +17,7 @@ namespace simulation_engine
 class SimulationLocalStrange : public SimulationLocal
 {
 public:
-    SimulationLocalStrange(boost::uuids::uuid, boost::shared_ptr<orpheus::metamodel::PerceptualImage>, boost::shared_ptr<orpheus::communication::tcp_client>); //create from perceptual image
+    SimulationLocalStrange(boost::uuids::uuid, boost::shared_ptr<orpheus::metamodel::MentalImage>, boost::shared_ptr<orpheus::communication::tcp_client>); //create from perceptual image
 	virtual ~SimulationLocalStrange();
     
     //------------------------------------------------------------------//

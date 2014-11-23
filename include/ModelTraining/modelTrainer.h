@@ -6,7 +6,7 @@
 #include <map>
 
 #include "Models/model.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 #include "ModelTraining/trainingSession.h"
 #include <boost/thread.hpp>
 
@@ -29,7 +29,7 @@ public:
     boost::shared_ptr<TrainingSession> accessSession(boost::uuids::uuid);
 	std::size_t size();
     
-    void addEvidence(boost::shared_ptr<orpheus::metamodel::PerceptualImage>);
+    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
     std::vector<boost::shared_ptr<orpheus::models::Model> > getBestTrainedModelSet();
     
@@ -47,7 +47,7 @@ private:
     //evidence management
     boost::shared_ptr<boost::thread> _evidenceMan;
     boost::mutex _evidenceMutex;
-    std::vector<boost::shared_ptr<orpheus::metamodel::PerceptualImage> > _evidence;
+    std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidence;
     void _manageEvidence();
     
     //garbage collection

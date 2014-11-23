@@ -12,7 +12,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-SimulationRemote::SimulationRemote(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img, std::string ip, std::string port) : Simulation(), _host(ip), _port(port)
+SimulationRemote::SimulationRemote(boost::shared_ptr<orpheus::metamodel::MentalImage> img, std::string ip, std::string port) : Simulation(), _host(ip), _port(port)
 {
     _slaveClient = orpheus::communication::CommunicationManager::getInstance(_host+":"+_port)->getClient(ip, port);
     _simulationImage = img->copy();
@@ -76,9 +76,9 @@ void SimulationRemote::setStepSize(float s)
     
 }
 
-boost::shared_ptr<orpheus::metamodel::PerceptualImage> SimulationRemote::getPerceptualImage()
+boost::shared_ptr<orpheus::metamodel::MentalImage> SimulationRemote::getMentalImage()
 {
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = _simulationImage->copy();
+    boost::shared_ptr<orpheus::metamodel::MentalImage> img = _simulationImage->copy();
     
     return img;
 }

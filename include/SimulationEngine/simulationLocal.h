@@ -3,7 +3,7 @@
 
 #include "SimulationEngine/simulation.h"
 #include "Models/model.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 #include <boost/thread/thread.hpp>
 #include <boost/enable_shared_from_this.hpp>
@@ -17,7 +17,7 @@ namespace simulation_engine
 class SimulationLocal : public boost::enable_shared_from_this<SimulationLocal>, public Simulation
 {
 public:
-    SimulationLocal(boost::shared_ptr<orpheus::metamodel::PerceptualImage>); //create from perceptual image
+    SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalImage>); //create from perceptual image
 	virtual ~SimulationLocal();
 	
     //------------------------------------------------------------------//
@@ -31,7 +31,7 @@ public:
     
     virtual void setStepSize(float);
     
-    virtual boost::shared_ptr<orpheus::metamodel::PerceptualImage> getPerceptualImage(); //provide the current perceptual image of this simulation
+    virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage(); //provide the current perceptual image of this simulation
     virtual float getTotalRunTime();
     
     virtual bool isRunning(); //whether or not the thread is working
@@ -64,7 +64,7 @@ protected:
     float _stepSize;
     float _totalRunTime;
     float _maxRunTime;
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> _simulationImage;
+    boost::shared_ptr<orpheus::metamodel::MentalImage> _simulationImage;
     long _subscriberFeedInterval;
     boost::shared_ptr<SimulationController> _simulationController;
     boost::shared_ptr<orpheus::goal_system::Goal> _goal;

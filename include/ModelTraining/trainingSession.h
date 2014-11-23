@@ -1,7 +1,7 @@
 #ifndef ORPHEUS_TRAINING_SESSION_H
 #define ORPHEUS_TRAINING_SESSION_H
 
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 #include "Models/model.h"
 #include <string>
 #include <boost/thread.hpp>
@@ -26,7 +26,7 @@ public:
     
     std::vector<boost::shared_ptr<orpheus::models::Model> > getModelSet();
     
-    void addEvidence(boost::shared_ptr<orpheus::metamodel::PerceptualImage>);
+    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
     virtual void setStepSize(float);
     
@@ -50,7 +50,7 @@ protected:
 	bool _working;
 	boost::mutex _mutex;
     float _stepSize;
-    std::vector<boost::shared_ptr<orpheus::metamodel::PerceptualImage> > _evidenceQueue;
+    std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidenceQueue;
     float _currentError;
 	
 	//thread-only variables

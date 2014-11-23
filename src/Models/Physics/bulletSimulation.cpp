@@ -19,7 +19,7 @@
 //#include "Serialization/smartWorldImporter.h"
 
 #include "ValueSpecifications/valueSpecification.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 #include <stdio.h> //printf debugging
 #include "GLDebugDrawer.h"
@@ -135,13 +135,13 @@ boost::shared_ptr<Model> BulletSimulation::copy() const
     return copy;
 }
 
-void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)
+void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)
 {
     std::map<boost::uuids::uuid, bool> updated;
     
     for (std::size_t i=1; i<img->size(); ++i) //skip the first, the ground!
     {
-        const orpheus::metamodel::PerceptualObject &pobj = img->getObject(i);
+        const orpheus::metamodel::MentalEntity &pobj = img->getObject(i);
         btTransform btt;
         btt.setIdentity();
         btt.setOrigin(pobj.pos);
@@ -217,7 +217,7 @@ void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamode
     
 }
 
-void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> output)
+void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> output)
 {
     if (m_dynamicsWorld)
 	{
@@ -244,8 +244,8 @@ void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamod
             
             if (output->contains(objId))
             {
-                const orpheus::metamodel::PerceptualObject &pin = input->getObject(objId);
-                orpheus::metamodel::PerceptualObject &pout = output->accessObject(objId);
+                const orpheus::metamodel::MentalEntity &pin = input->getObject(objId);
+                orpheus::metamodel::MentalEntity &pout = output->accessObject(objId);
                 pout.pos += (loc.getOrigin()-pin.pos);
                 
                 btQuaternion quat = loc.getRotation().normalized();
@@ -267,7 +267,7 @@ void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamod
             }
             else
             {
-                orpheus::metamodel::PerceptualObject pout;
+                orpheus::metamodel::MentalEntity pout;
                 pout.id = objId;
                 pout.pos = loc.getOrigin();
                 pout.rot = loc.getRotation();
@@ -278,7 +278,7 @@ void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamod
             }
             
             /*
-            orpheus::metamodel::PerceptualObject pobj;
+            orpheus::metamodel::MentalEntity pobj;
             pobj.pos = loc.getOrigin();
             pobj.rot = loc.getRotation();
             pobj.lvel = body->getLinearVelocity();

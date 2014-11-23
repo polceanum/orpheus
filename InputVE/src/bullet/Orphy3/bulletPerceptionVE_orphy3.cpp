@@ -8,7 +8,7 @@
 #include "GLDebugDrawer.h"
 #include "LinearMath/btAabbUtil2.h"
 
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 #include "SimulationEngine/simulationEngine.h"
 #include "SimulationEngine/simulationLocal.h"
 #include "SimulationEngine/simulationRemote.h"
@@ -511,7 +511,7 @@ void BulletPerceptionVE::takeDecision()
 
 void BulletPerceptionVE::buildPerception()
 {
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = boost::shared_ptr<orpheus::metamodel::PerceptualImage>(new orpheus::metamodel::PerceptualImage());
+    boost::shared_ptr<orpheus::metamodel::MentalImage> img = boost::shared_ptr<orpheus::metamodel::MentalImage>(new orpheus::metamodel::MentalImage());
     
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
     boost::posix_time::ptime epoch(boost::gregorian::date(1970,1,1));
@@ -532,7 +532,7 @@ void BulletPerceptionVE::buildPerception()
 				btTransform loc;
                 loc.setIdentity();
                 body->getMotionState()->getWorldTransform(loc);
-                orpheus::metamodel::PerceptualObject pobj;
+                orpheus::metamodel::MentalEntity pobj;
                 if (colShape)
                 {
                     std::string shName = colShape->getName();
@@ -615,7 +615,7 @@ void BulletPerceptionVE::buildPerception()
     runORPHEUS(img);
 }
 
-void BulletPerceptionVE::runORPHEUS(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+void BulletPerceptionVE::runORPHEUS(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
 {
     int nrPerceptionSims = 0;
     int nrDecisionSims = 1; //30 is a good number for this machine
@@ -627,7 +627,7 @@ void BulletPerceptionVE::runORPHEUS(boost::shared_ptr<orpheus::metamodel::Percep
     //image adjustment
     for (int i=0; i<_perceptionSims.size(); ++i)
     {
-        boost::shared_ptr<orpheus::metamodel::PerceptualImage> simImage = _perceptionSims[i]->getPerceptualImage();
+        boost::shared_ptr<orpheus::metamodel::MentalImage> simImage = _perceptionSims[i]->getMentalImage();
         std::vector<boost::uuids::uuid> transferred = img->adjustToCorrespondWith(simImage);
         
         orpheus::model_assignment::ModelAssignment::getInstance()->learnObjectModelAssociations(transferred, _perceptionSims[i]);

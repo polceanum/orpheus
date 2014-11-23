@@ -21,7 +21,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-SimulationLocalStrange::SimulationLocalStrange(boost::uuids::uuid id, boost::shared_ptr<orpheus::metamodel::PerceptualImage> img, boost::shared_ptr<orpheus::communication::tcp_client> master)
+SimulationLocalStrange::SimulationLocalStrange(boost::uuids::uuid id, boost::shared_ptr<orpheus::metamodel::MentalImage> img, boost::shared_ptr<orpheus::communication::tcp_client> master)
     : SimulationLocal(img), _masterClient(master), _requestTransferTime(0ll)
 {
 	_simulationId = id;

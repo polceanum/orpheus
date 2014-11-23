@@ -2,7 +2,7 @@
 #define ORPHEUS_SIMULATION_CONTROLLER_H
 
 #include "Models/model.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 #include "ValueSpecifications/valueBag.h"
 
 #include <vector>

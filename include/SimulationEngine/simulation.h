@@ -1,7 +1,7 @@
 #ifndef ORPHEUS_SIMULATION_H
 #define ORPHEUS_SIMULATION_H
 
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 #include "SimulationEngine/simulationController.h"
 #include "Communication/tcp_client.h"
 #include "Models/model.h"
@@ -31,7 +31,7 @@ public:
 	
     virtual void setStepSize(float) = 0;
     
-    virtual boost::shared_ptr<orpheus::metamodel::PerceptualImage> getPerceptualImage()=0; //provide the current perceptual image of this simulation
+    virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage()=0; //provide the current perceptual image of this simulation
     virtual float getTotalRunTime()=0; //get how many seconds the simulation has advanced since its creation
     
     virtual bool isRunning()=0; //whether or not the thread is working
@@ -56,7 +56,7 @@ public:
     void transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim);
 	
 protected:
-    void _feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::PerceptualImage>);
+    void _feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
     boost::uuids::uuid _simulationId; //unique simulation identifier
     

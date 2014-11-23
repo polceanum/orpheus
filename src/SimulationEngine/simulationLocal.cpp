@@ -12,7 +12,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img) : Simulation()
+SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalImage> img) : Simulation()
 {
 	_working = false;
     //_stepSize = 0.01f;
@@ -95,9 +95,9 @@ void SimulationLocal::setStepSize(float s)
     _mutex.unlock();
 }
 
-boost::shared_ptr<orpheus::metamodel::PerceptualImage> SimulationLocal::getPerceptualImage()
+boost::shared_ptr<orpheus::metamodel::MentalImage> SimulationLocal::getMentalImage()
 {
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> img;
+    boost::shared_ptr<orpheus::metamodel::MentalImage> img;
     _mutex.lock();
         img = _simulationImage->copy();
     _mutex.unlock();
@@ -212,7 +212,7 @@ void SimulationLocal::worker()
         
         if(_working && ((_maxRunTime == 0.0f) || (_maxRunTime-_totalRunTime > 0.00001)) && (!_goal || !_goal->isSatisfied()))
 		{
-            boost::shared_ptr<orpheus::metamodel::PerceptualImage> backupSim = _simulationImage->copy();
+            boost::shared_ptr<orpheus::metamodel::MentalImage> backupSim = _simulationImage->copy();
             
             float correctStepSize = _stepSize;
             

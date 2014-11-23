@@ -1,6 +1,6 @@
 #include "Models/model.h"
 
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 namespace orpheus
 {
@@ -17,7 +17,7 @@ Model::~Model()
 	
 }
 
-void Model::learn(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>, boost::shared_ptr<const orpheus::metamodel::PerceptualImage>)
+void Model::learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>)
 {
     //dummy
     std::cerr << "Model: called learn on a model which is not able to learn." << std::endl;
@@ -37,7 +37,7 @@ void Model::reset()
 	initialize();
 }
 
-void Model::step(float dt, boost::shared_ptr<const orpheus::metamodel::PerceptualImage> input, boost::shared_ptr<orpheus::metamodel::PerceptualImage> result)
+void Model::step(float dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result)
 {
     _virtualTimeBeforeStep = result->getCurrentVirtualTime();
     updateFromImage(input);
@@ -45,7 +45,7 @@ void Model::step(float dt, boost::shared_ptr<const orpheus::metamodel::Perceptua
     applyStepToImage(input, result);
 }
 
-void Model::initFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)
+void Model::initFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)
 {
     _virtualTimeBeforeStep = img->getCurrentVirtualTime();
     updateFromImage(img);

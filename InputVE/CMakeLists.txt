@@ -188,17 +188,23 @@ ELSE()
         #./src/bullet/Orphy2/food2.cpp
         
         #./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
-
+        
+        ./include/bullet/Orphy3/orphyRenderer.h
         ./src/bullet/Orphy3/orphyRenderer.cpp
+        ./include/bullet/Orphy3/bulletPerceptionVE_orphy3.h
         ./src/bullet/Orphy3/bulletPerceptionVE_orphy3.cpp
+        ./include/bullet/Orphy3/agent3.h
         ./src/bullet/Orphy3/agent3.cpp
+        ./include/bullet/Orphy3/orphyCat3.h
         ./src/bullet/Orphy3/orphyCat3.cpp
+        ./include/bullet/Orphy3/bird3.h
         ./src/bullet/Orphy3/bird3.cpp
+        ./include/bullet/Orphy3/food3.h
         ./src/bullet/Orphy3/food3.cpp
 
         #./src/ode/odePerceptionVE.cpp
 
-        ./src/bullet/bulletPerceptionVE_testKRLS.cpp
+        #./src/bullet/bulletPerceptionVE_testKRLS.cpp
         #####################################################
         
         ./src/mainWindow.cpp

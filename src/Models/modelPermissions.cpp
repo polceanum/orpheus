@@ -1,6 +1,6 @@
 #include "Models/modelPermissions.h"
 
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 namespace orpheus
 {
@@ -17,7 +17,7 @@ ModelPermissions::~ModelPermissions()
 	
 }
 
-void ModelPermissions::grantAll(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+void ModelPermissions::grantAll(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
 {
     for (size_t i=0; i<img->size(); ++i)
     {

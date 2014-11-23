@@ -45,7 +45,7 @@ void Simulation::transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim)
     //std::cerr << "transferred " << _subscribers.size() << " clients" << std::endl;
 }
 
-void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
 {
     _subscriptionMutex.lock();
     if (_subscribers.size() > 0)

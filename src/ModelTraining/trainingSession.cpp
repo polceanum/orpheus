@@ -94,7 +94,7 @@ std::vector<boost::shared_ptr<orpheus::models::Model> > TrainingSession::getMode
     return result;
 }
 
-void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
 {
     _mutex.lock();
         _evidenceQueue.push_back(img->copy());
@@ -140,8 +140,8 @@ void TrainingSession::worker()
         
 		if(working)
 		{
-            boost::shared_ptr<orpheus::metamodel::PerceptualImage> imgBegin;
-            boost::shared_ptr<orpheus::metamodel::PerceptualImage> imgEnd;
+            boost::shared_ptr<orpheus::metamodel::MentalImage> imgBegin;
+            boost::shared_ptr<orpheus::metamodel::MentalImage> imgEnd;
             
             _mutex.lock();
             
@@ -165,7 +165,7 @@ void TrainingSession::worker()
                 boost::posix_time::time_duration msdiff = imgEnd->getZeroTime() - imgBegin->getZeroTime();
                 float dt = msdiff.total_milliseconds()/1000.0f;
                 
-                boost::shared_ptr<orpheus::metamodel::PerceptualImage> modifiedImg = imgBegin->copy();
+                boost::shared_ptr<orpheus::metamodel::MentalImage> modifiedImg = imgBegin->copy();
                 
                 //std::cerr << "imgBegin: " << boost::lexical_cast<std::string>(imgBegin->getZeroTime()) << " imgEnd: " << boost::lexical_cast<std::string>(imgEnd->getZeroTime()) << std::endl;
                 dt = 0.1f;
@@ -175,8 +175,8 @@ void TrainingSession::worker()
                 _models[0]->accessPermissions().grantAll(modifiedImg);
                 _models[0]->step(dt, imgBegin, modifiedImg);
                 
-                boost::shared_ptr<orpheus::metamodel::PerceptualImage> remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
-                //boost::shared_ptr<orpheus::metamodel::PerceptualImage> remainingImg = imgEnd->copy();
+                boost::shared_ptr<orpheus::metamodel::MentalImage> remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
+                //boost::shared_ptr<orpheus::metamodel::MentalImage> remainingImg = imgEnd->copy();
                 
                 for (int i=1; i<_models.size(); ++i)
                 {

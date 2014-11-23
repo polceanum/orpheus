@@ -43,7 +43,7 @@ void ModelAssignment::learnObjectModelAssociations(std::vector<boost::uuids::uui
 
 void ModelAssignment::assignModelsToSimulation(boost::shared_ptr<orpheus::simulation_engine::SimulationLocal> sim) //TODO: to be changed to generic Simulation
 {
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = sim->getPerceptualImage();
+    boost::shared_ptr<orpheus::metamodel::MentalImage> img = sim->getMentalImage();
     /*
     //create physics model
     boost::shared_ptr<orpheus::models::BulletSimulation> physics = boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());

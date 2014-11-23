@@ -11,7 +11,7 @@ namespace simulation_engine
 class SimulationRemote : public Simulation
 {
 public:
-	SimulationRemote(boost::shared_ptr<orpheus::metamodel::PerceptualImage>, std::string, std::string);
+	SimulationRemote(boost::shared_ptr<orpheus::metamodel::MentalImage>, std::string, std::string);
 	virtual ~SimulationRemote();
     
     //------------------------------------------------------------------//
@@ -25,7 +25,7 @@ public:
     
     virtual void setStepSize(float);
     
-    virtual boost::shared_ptr<orpheus::metamodel::PerceptualImage> getPerceptualImage(); //provide the current perceptual image of this simulation
+    virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage(); //provide the current perceptual image of this simulation
     virtual float getTotalRunTime();
     
     virtual bool isRunning(); //whether or not the thread is working
@@ -47,7 +47,7 @@ protected:
     boost::shared_ptr<orpheus::goal_system::Goal> _goal;
     
     boost::shared_ptr<orpheus::communication::tcp_client> _slaveClient;
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> _simulationImage;
+    boost::shared_ptr<orpheus::metamodel::MentalImage> _simulationImage;
     std::vector<orpheus::value_specifications::ValueBag> _parameterHistory;
     bool _goalAchieved;
     bool _working;

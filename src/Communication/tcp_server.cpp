@@ -130,7 +130,7 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
         boost::shared_ptr<CommunicationManager> mgr = _manager.lock();
         if (mgr)
         {
-            boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = orpheus::metamodel::PerceptualImage::fromString(imgString);
+            boost::shared_ptr<orpheus::metamodel::MentalImage> img = orpheus::metamodel::MentalImage::fromString(imgString);
             boost::shared_ptr<orpheus::simulation_engine::SimulationLocalStrange> sim = boost::shared_ptr<orpheus::simulation_engine::SimulationLocalStrange>(new orpheus::simulation_engine::SimulationLocalStrange(simId, img, mgr->getClient(req->ip, req->port)));
             
             orpheus::simulation_engine::SimulationEngine::getInstance()->addSimulation(sim);

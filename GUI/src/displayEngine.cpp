@@ -114,7 +114,7 @@ void DisplayEngine::step(float /*dt*/, bool display)
         if (msg != "")
         {
             //std::cerr << "msg = [" << msg << "]" << std::endl;
-            boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = orpheus::metamodel::PerceptualImage::fromString(msg);
+            boost::shared_ptr<orpheus::metamodel::MentalImage> img = orpheus::metamodel::MentalImage::fromString(msg);
             
             updateFromImage(img);
         }
@@ -144,7 +144,7 @@ void DisplayEngine::step(float /*dt*/, bool display)
 	}
 }
 
-void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage> img)
+void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)
 {
     std::map<boost::uuids::uuid, bool> updated;
     
@@ -154,7 +154,7 @@ void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::
     
     for (std::size_t i=1; i<img->size(); ++i) //skip the first, the ground!
     {
-        const orpheus::metamodel::PerceptualObject &pobj = img->getObject(i);
+        const orpheus::metamodel::MentalEntity &pobj = img->getObject(i);
         btTransform btt;
         btt.setIdentity();
         btt.setOrigin(pobj.pos);
@@ -496,7 +496,7 @@ void DisplayEngine::buildPerception()
     std::cerr << _outputString.str() << std::endl;
     _outputString.str(std::string());
     
-    boost::shared_ptr<orpheus::metamodel::PerceptualImage> img = boost::shared_ptr<orpheus::metamodel::PerceptualImage>(new orpheus::metamodel::PerceptualImage());
+    boost::shared_ptr<orpheus::metamodel::MentalImage> img = boost::shared_ptr<orpheus::metamodel::MentalImage>(new orpheus::metamodel::MentalImage());
     int i;
 	if (m_dynamicsWorld)
 	{
@@ -510,7 +510,7 @@ void DisplayEngine::buildPerception()
 				btTransform loc;
                 loc.setIdentity();
                 body->getMotionState()->getWorldTransform(loc);
-                orpheus::metamodel::PerceptualObject pobj;
+                orpheus::metamodel::MentalEntity pobj;
                 pobj.pos = loc.getOrigin();
                 pobj.rot = loc.getRotation();
                 pobj.lvel = body->getLinearVelocity();
@@ -531,7 +531,7 @@ void DisplayEngine::buildPerception()
     if (orpheus::simulation_engine::SimulationEngine::getInstance()->size() > 0)
     {
         //when making the difference, you could advance the simulation a little, to match the actual time to the current perception !!
-        orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(0)->buildPerceptualImage()->printDiffTo(img);
+        orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(0)->buildMentalImage()->printDiffTo(img);
         
         orpheus::simulation_engine::SimulationEngine::getInstance()->removeSimulation(0);
     }

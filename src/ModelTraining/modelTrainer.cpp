@@ -53,8 +53,8 @@ ModelTrainer::ModelTrainer() //private
     boost::shared_ptr<orpheus::models::Model> fann = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     sess->addModel(fann);
     
-    //boost::shared_ptr<orpheus::models::Model> fann2 = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    //sess->addModel(fann2);
+    //boost::shared_ptr<orpheus::models::Model> otl = ModelFactory::getInstance()->createModel("OOTL"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    //sess->addModel(otl);
     
     sess->start();
     addSession(sess);
@@ -70,7 +70,7 @@ std::vector<boost::shared_ptr<orpheus::models::Model> > ModelTrainer::getBestTra
     return _sessions[0]->getModelSet(); // :)
 }
 
-void ModelTrainer::addEvidence(boost::shared_ptr<orpheus::metamodel::PerceptualImage> img)
+void ModelTrainer::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
 {
     _evidenceMutex.lock();
         _evidence.push_back(img);

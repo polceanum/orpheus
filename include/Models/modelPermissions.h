@@ -11,7 +11,7 @@ namespace orpheus
 {
 namespace metamodel
 {
-class PerceptualImage;
+class MentalImage;
 }
 namespace models
 {
@@ -22,7 +22,7 @@ public:
 	ModelPermissions();
 	virtual ~ModelPermissions();
 	
-    void grantAll(boost::shared_ptr<orpheus::metamodel::PerceptualImage>);
+    void grantAll(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     void grantPermission(boost::uuids::uuid);
     void denyPermission(boost::uuids::uuid);
     void clearAll();

@@ -7,7 +7,7 @@
 #include <map>
 
 #include "SimulationEngine/simulationLocal.h"
-#include "Metamodel/perceptualImage.h"
+#include "Metamodel/mentalImage.h"
 
 namespace orpheus
 {

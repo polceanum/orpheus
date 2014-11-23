@@ -55,7 +55,7 @@ public:
 	void load(std::string);
     
     btRigidBody* createRigidBody(btTransform, std::string, btVector3, float);
-    void updateFromImage(boost::shared_ptr<const orpheus::metamodel::PerceptualImage>);
+    void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage>);
     
 protected:
 	
