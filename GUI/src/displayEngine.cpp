@@ -157,7 +157,7 @@ void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::
         const orpheus::metamodel::MentalEntity &pobj = img->getObject(i);
         btTransform btt;
         btt.setIdentity();
-        btt.setOrigin(pobj.pos);
+        btt.setOrigin(btVector3(-pobj.pos.x(), pobj.pos.z(), pobj.pos.y())); //HACK
         btt.setRotation(pobj.rot);
         
         //std::cerr << "from backup image, before bullet: " << pobj.pos.x() << " " << pobj.pos.y() << " " << pobj.pos.z() << std::endl;
@@ -383,7 +383,8 @@ btRigidBody* DisplayEngine::createRigidBody(btTransform transform, std::string s
     btCollisionShape* colShape;
     if (shapeType == "BOX")
     {
-        colShape = new btBoxShape(btVector3(shSize.getX(),shSize.getY(),shSize.getZ()));
+        //colShape = new btBoxShape(btVector3(shSize.getX(),shSize.getY(),shSize.getZ()));
+        colShape = new btBoxShape(btVector3(shSize.getX(),shSize.getZ(),shSize.getY())); //HACK
     }
     else if (shapeType == "SPHERE")
     {
@@ -391,23 +392,28 @@ btRigidBody* DisplayEngine::createRigidBody(btTransform transform, std::string s
     }
     else if (shapeType == "CONE")
     {
-        colShape = new btConeShape(shSize.getX(), shSize.getY());
+        //colShape = new btConeShape(shSize.getX(), shSize.getY());
+        colShape = new btConeShape(shSize.getX(), shSize.getZ()); //hack
     }
     else if (shapeType == "CAPSULESHAPE")
     {
-        colShape = new btCapsuleShape(shSize.getX(), shSize.getY());
+        //colShape = new btCapsuleShape(shSize.getX(), shSize.getY());
+        colShape = new btCapsuleShape(shSize.getX(), shSize.getZ()); //hack
     }
     else if (shapeType == "CAPSULEX")
     {
-        colShape = new btCapsuleShapeX(shSize.getX(), shSize.getY());
+        //colShape = new btCapsuleShapeX(shSize.getX(), shSize.getY());
+        colShape = new btCapsuleShapeX(shSize.getX(), shSize.getZ()); //hack
     }
     else if (shapeType == "CAPSULEZ")
     {
-        colShape = new btCapsuleShapeZ(shSize.getX(), shSize.getY());
+        //colShape = new btCapsuleShapeZ(shSize.getX(), shSize.getY());
+        colShape = new btCapsuleShapeZ(shSize.getX(), shSize.getZ()); //hack
     }
     else if (shapeType == "CYLINDERY")
     {
-        colShape = new btCylinderShape(btVector3(shSize.getX(), shSize.getY(), shSize.getZ()));
+        //colShape = new btCylinderShape(btVector3(shSize.getX(), shSize.getY(), shSize.getZ()));
+        colShape = new btCylinderShape(btVector3(shSize.getX(), shSize.getZ(), shSize.getY()));
     }
     else
     {

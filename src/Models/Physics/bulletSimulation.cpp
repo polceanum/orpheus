@@ -73,7 +73,11 @@ BulletSimulation::BulletSimulation()
     
     //create parameters
     orpheus::value_specifications::ValueBag &params = accessParameters();
-    params.content()["gravity"] = orpheus::value_specifications::ValueSpecification::Float(-10.0f);
+    params.content()["gravityX"] = orpheus::value_specifications::ValueSpecification::Float(0.0f);
+    params.content()["gravityY"] = orpheus::value_specifications::ValueSpecification::Float(-10.0f);
+    params.content()["gravityZ"] = orpheus::value_specifications::ValueSpecification::Float(0.0f);
+    params.content()["linearDamping"] = orpheus::value_specifications::ValueSpecification::Float(0.0f);
+    params.content()["angularDamping"] = orpheus::value_specifications::ValueSpecification::Float(0.0f);
 }
 
 BulletSimulation::~BulletSimulation()
@@ -114,7 +118,7 @@ void BulletSimulation::initialize()
     
     orpheus::value_specifications::ValueBag &params = accessParameters();
     
-    m_dynamicsWorld->setGravity(btVector3(0,params.content()["gravity"]->asFloat(),0));
+    m_dynamicsWorld->setGravity(btVector3(params.content()["gravityX"]->asFloat(),params.content()["gravityY"]->asFloat(),params.content()["gravityZ"]->asFloat()));
     
     createGround();
 }
@@ -124,7 +128,7 @@ void BulletSimulation::applyParameters()
     if (m_dynamicsWorld)
     {
         orpheus::value_specifications::ValueBag &params = accessParameters();
-        m_dynamicsWorld->setGravity(btVector3(0,params.content()["gravity"]->asFloat(),0));
+        m_dynamicsWorld->setGravity(btVector3(params.content()["gravityX"]->asFloat(),params.content()["gravityY"]->asFloat(),params.content()["gravityZ"]->asFloat()));
     }
 }
 
@@ -178,6 +182,10 @@ void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamode
         }
         body->setLinearVelocity(pobj.lvel);
         body->setAngularVelocity(pobj.avel);
+        
+        orpheus::value_specifications::ValueBag &params = accessParameters();
+        body->setDamping(params.content()["linearDamping"]->asFloat(), params.content()["angularDamping"]->asFloat());
+        
         body->activate(true);
         
         m_dynamicsWorld->addRigidBody(body);
@@ -393,7 +401,8 @@ void BulletSimulation::createScene()
 void BulletSimulation::createGround()
 {
     ///create a few basic rigid bodies
-	btBoxShape* groundShape = new btBoxShape(btVector3(btScalar(500.),btScalar(50.),btScalar(500.)));
+	//btBoxShape* groundShape = new btBoxShape(btVector3(btScalar(500.),btScalar(50.),btScalar(500.)));
+    btBoxShape* groundShape = new btBoxShape(btVector3(btScalar(500.),btScalar(500.),btScalar(50.)));
 	//groundShape->initializePolyhedralFeatures();
 //	btCollisionShape* groundShape = new btStaticPlaneShape(btVector3(0,1,0),50);
 	
@@ -401,7 +410,8 @@ void BulletSimulation::createGround()
 
 	btTransform groundTransform;
 	groundTransform.setIdentity();
-	groundTransform.setOrigin(btVector3(0,-50,0));
+	//groundTransform.setOrigin(btVector3(0,-50,0));
+    groundTransform.setOrigin(btVector3(0,0,-50));
 	
 	//We can also use DemoApplication::localCreateRigidBody, but for clarity it is provided here:
 	{

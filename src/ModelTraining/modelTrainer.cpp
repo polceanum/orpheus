@@ -18,10 +18,10 @@ boost::shared_ptr<ModelTrainer> ModelTrainer::_instance;
 ModelTrainer::ModelTrainer() //private
 {
     //testing
-    boost::shared_ptr<TrainingSession> sess = boost::shared_ptr<TrainingSession>(new TrainingSession());
+    //boost::shared_ptr<TrainingSession> sess = boost::shared_ptr<TrainingSession>(new TrainingSession());
     
-    boost::shared_ptr<orpheus::models::Model> physics = ModelFactory::getInstance()->createModel("BulletPhysics"); //boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
-    sess->addModel(physics);
+    //boost::shared_ptr<orpheus::models::Model> physics = ModelFactory::getInstance()->createModel("BulletPhysics"); //boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
+    //sess->addModel(physics);
     /*
     boost::shared_ptr<orpheus::models::CLATemporal> claTemporalx = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
     claTemporalx->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vx");
@@ -50,14 +50,14 @@ ModelTrainer::ModelTrainer() //private
     sess->addModel(krlsZ);
     */
     
-    boost::shared_ptr<orpheus::models::Model> fann = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    sess->addModel(fann);
+    //boost::shared_ptr<orpheus::models::Model> fann = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
+    //sess->addModel(fann);
     
     //boost::shared_ptr<orpheus::models::Model> otl = ModelFactory::getInstance()->createModel("OOTL"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
     //sess->addModel(otl);
     
-    sess->start();
-    addSession(sess);
+    //sess->start();
+    //addSession(sess);
 }
 
 ModelTrainer::~ModelTrainer()
