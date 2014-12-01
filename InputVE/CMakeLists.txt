@@ -135,6 +135,7 @@ IF (WIN32)
         ./src/bullet/Orphy3/orphyCat3.cpp
         ./src/bullet/Orphy3/bird3.cpp
         ./src/bullet/Orphy3/food3.cpp
+        ./src/bullet/Orphy3/catchGoal.cpp
 
         #./src/ode/odePerceptionVE.cpp
 
@@ -201,6 +202,8 @@ ELSE()
         ./src/bullet/Orphy3/bird3.cpp
         ./include/bullet/Orphy3/food3.h
         ./src/bullet/Orphy3/food3.cpp
+        ./include/bullet/Orphy3/catchGoal.h
+        ./src/bullet/Orphy3/catchGoal.cpp
 
         #./src/ode/odePerceptionVE.cpp
 

@@ -58,8 +58,8 @@ void SimulationLocalStrange::start()
     setSimulationController(ctrl);
     
     //add goal
-    boost::shared_ptr<orpheus::goal_system::Goal> goal = boost::shared_ptr<orpheus::goal_system::Goal>(new orpheus::goal_system::Goal());
-    setGoal(goal);
+    //boost::shared_ptr<orpheus::goal_system::Goal> goal = boost::shared_ptr<orpheus::goal_system::Goal>(new orpheus::goal_system::Goal());
+    //setGoal(goal);
     
     SimulationLocal::start();
 }

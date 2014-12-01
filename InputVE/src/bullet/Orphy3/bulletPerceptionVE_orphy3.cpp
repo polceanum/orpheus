@@ -23,6 +23,8 @@
 #include "ValueSpecifications/valueBag.h"
 #include "ValueSpecifications/intSpecification.h"
 
+#include "bullet/Orphy3/catchGoal.h"
+
 #include "Tools/base64.h"
 #include <iostream>
 #include <time.h>
@@ -718,7 +720,7 @@ void BulletPerceptionVE::runORPHEUS(boost::shared_ptr<orpheus::metamodel::Mental
         sim = boost::shared_ptr<orpheus::simulation_engine::SimulationRemote>(new orpheus::simulation_engine::SimulationRemote(img, "192.168.41.64", "8090"));
         
         //add goal
-        boost::shared_ptr<orpheus::goal_system::Goal> goal = boost::shared_ptr<orpheus::goal_system::Goal>(new orpheus::goal_system::Goal());
+        boost::shared_ptr<orpheus::goal_system::CatchGoal> goal = boost::shared_ptr<orpheus::goal_system::CatchGoal>(new orpheus::goal_system::CatchGoal());
         sim->setGoal(goal);
         
         if (_remoteDecisionSims64.size() > i)
@@ -768,7 +770,7 @@ void BulletPerceptionVE::runORPHEUS(boost::shared_ptr<orpheus::metamodel::Mental
         sim = boost::shared_ptr<orpheus::simulation_engine::SimulationRemote>(new orpheus::simulation_engine::SimulationRemote(img, "192.168.41.65", "8090"));
         
         //add goal
-        boost::shared_ptr<orpheus::goal_system::Goal> goal = boost::shared_ptr<orpheus::goal_system::Goal>(new orpheus::goal_system::Goal());
+        boost::shared_ptr<orpheus::goal_system::CatchGoal> goal = boost::shared_ptr<orpheus::goal_system::CatchGoal>(new orpheus::goal_system::CatchGoal());
         sim->setGoal(goal);
         
         if (_remoteDecisionSims65.size() > i)
