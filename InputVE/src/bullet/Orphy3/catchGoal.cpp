@@ -15,7 +15,7 @@ CatchGoal::~CatchGoal()
     
 }
 
-void CatchGoal::update(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
+void CatchGoal::update(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)
 {
     //Cat test: test if bird is eaten !
     //std::cerr << img->size() << std::endl;

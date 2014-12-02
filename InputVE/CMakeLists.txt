@@ -187,6 +187,7 @@ ELSE()
         #./src/bullet/Orphy2/orphyCat2.cpp
         #./src/bullet/Orphy2/bird2.cpp
         #./src/bullet/Orphy2/food2.cpp
+        #./src/bullet/Orphy2/catController.cpp
         
         #./src/bullet/bulletPerceptionVE_testCLATemporal.cpp
         

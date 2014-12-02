@@ -17,14 +17,17 @@ public:
 	virtual ~Goal();
 	
     //----------------------------------------------------------------------//
-    virtual void update(boost::shared_ptr<orpheus::metamodel::MentalImage>) = 0;
+    virtual void update(boost::shared_ptr<const orpheus::metamodel::MentalImage>) = 0;
     //----------------------------------------------------------------------//
     
     virtual bool isSatisfied();
     virtual void setSatisfied(bool);
+    virtual bool stopSimulationIfSatisfied();
+    virtual void setStopSimulationIfSatisfied(bool);
 	
 protected:
     bool _satisfied;
+    bool _stopIfSatisfied;
     
 private:
 	

@@ -18,7 +18,7 @@ public:
 	virtual ~CatchGoal();
 	
     //----------------------------------------------------------------------//
-    virtual void update(boost::shared_ptr<orpheus::metamodel::MentalImage>);
+    virtual void update(boost::shared_ptr<const orpheus::metamodel::MentalImage>);
     //----------------------------------------------------------------------//
     
 };

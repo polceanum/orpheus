@@ -257,6 +257,13 @@ void SimulationLocal::worker()
             if (_goal)
             {
                 _goal->update(_simulationImage);
+                
+                if (_goal->stopSimulationIfSatisfied() && _goal->isSatisfied())
+                {
+                    _working = false;
+                    _mutex.unlock(); //don't forget to leave the door open !
+                    break; //stops thread
+                }
             }
 		}
 		else
@@ -275,6 +282,10 @@ void SimulationLocal::worker()
 	
 		_mutex.unlock();
 	}
+    
+    boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
+    boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
+    _totalProcessingTime = diff.total_milliseconds()/1000.0f;
     
     /*
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();

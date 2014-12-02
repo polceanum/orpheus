@@ -54,8 +54,8 @@ void SimulationLocalStrange::start()
     orpheus::model_assignment::ModelAssignment::getInstance()->assignModelsToSimulation(shared_from_this());
     
     //add controller
-    boost::shared_ptr<orpheus::simulation_engine::SimulationController> ctrl = boost::shared_ptr<orpheus::simulation_engine::SimulationController>(new orpheus::simulation_engine::SimulationController());
-    setSimulationController(ctrl);
+    //boost::shared_ptr<orpheus::simulation_engine::SimulationController> ctrl = boost::shared_ptr<orpheus::simulation_engine::SimulationController>(new orpheus::simulation_engine::SimulationController());
+    //setSimulationController(ctrl);
     
     //add goal
     //boost::shared_ptr<orpheus::goal_system::Goal> goal = boost::shared_ptr<orpheus::goal_system::Goal>(new orpheus::goal_system::Goal());

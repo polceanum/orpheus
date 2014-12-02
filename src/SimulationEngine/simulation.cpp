@@ -5,7 +5,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-Simulation::Simulation() : _simulationId(boost::uuids::random_generator()())
+Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0)
 {
     
 }
@@ -43,6 +43,11 @@ void Simulation::transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim)
     _subscriptionMutex.unlock();
     
     //std::cerr << "transferred " << _subscribers.size() << " clients" << std::endl;
+}
+
+float Simulation::getTotalProcessingTime() const //how much time did it really take to simulate ?
+{
+    return _totalProcessingTime;
 }
 
 void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage> img)

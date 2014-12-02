@@ -54,11 +54,16 @@ public:
     void addSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
     void removeSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
     void transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim);
+    
+    //report
+    float getTotalProcessingTime() const; //how much time did it really take to simulate ?
 	
 protected:
     void _feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
     boost::uuids::uuid _simulationId; //unique simulation identifier
+    
+    float _totalProcessingTime;
     
 private:
     std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _subscribers;

@@ -5,7 +5,7 @@ namespace orpheus
 namespace goal_system
 {
 
-Goal::Goal() : _satisfied(false)
+Goal::Goal() : _satisfied(false), _stopIfSatisfied(false)
 {
 	
 }
@@ -23,6 +23,16 @@ bool Goal::isSatisfied()
 void Goal::setSatisfied(bool s)
 {
     _satisfied = s;
+}
+
+bool Goal::stopSimulationIfSatisfied()
+{
+    return _stopIfSatisfied;
+}
+
+void Goal::setStopSimulationIfSatisfied(bool s)
+{
+    _stopIfSatisfied = s;
 }
 
 }
