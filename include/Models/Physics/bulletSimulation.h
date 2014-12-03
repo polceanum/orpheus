@@ -3,14 +3,8 @@
 
 #include "Models/model.h"
 
-#ifdef _WINDOWS
-#include "Win32DemoApplication.h"
-#define PlatformDemoApplication Win32DemoApplication
-#else
-#include "GlutDemoApplication.h"
-#define PlatformDemoApplication GlutDemoApplication
-#endif
-
+#include <BulletDynamics/Dynamics/btRigidBody.h>
+#include <BulletDynamics/Dynamics/btDiscreteDynamicsWorld.h>
 #include "LinearMath/btAlignedObjectArray.h"
 #include <string>
 #include <map>
@@ -30,7 +24,7 @@ namespace models
 
 //-----------------------------------------------------------------//
 
-class BulletSimulation : public PlatformDemoApplication, public Model
+class BulletSimulation : public Model
 {
 public:
 	BulletSimulation();
@@ -52,25 +46,8 @@ protected:
 	//-------------------------------------------//
 	
 public:
-    
-	virtual void step(float dt, bool display);
-	
-	virtual void initPhysics();
-	
-	void createScene();
     void createGround();
     btRigidBody* createRigidBody(btTransform, std::string, btVector3, float);
-	virtual void clientMoveAndDisplay();
-
-	virtual void displayCallback();
-	
-	static DemoApplication* Create()
-	{
-		BulletSimulation* demo = new BulletSimulation;
-		demo->myinit();
-		demo->initPhysics();
-		return demo;
-	}
 
 protected:
 	float _simSpeedMultiplier;
@@ -80,6 +57,8 @@ protected:
 
 private:
 	//keep the collision shapes, for deletion/cleanup
+    btDiscreteDynamicsWorld* m_dynamicsWorld;
+    
 	btAlignedObjectArray<btCollisionShape*>	m_collisionShapes;
 
 	btBroadphaseInterface*	m_broadphase;

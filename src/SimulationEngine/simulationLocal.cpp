@@ -278,13 +278,13 @@ void SimulationLocal::worker()
         std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << " at " << _simulationImage->getPassedMillis()/1000.0f << std::endl;
         std::cerr << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << " vs " << (_simulationImage->getPassedMillis()/1000.0f) << std::endl;
         */
-        boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
-	
+        //boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
+        
 		_mutex.unlock();
 	}
     
-    boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
-    boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
+    boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationImage->getZeroTime());
     _totalProcessingTime = diff.total_milliseconds()/1000.0f;
     
     /*

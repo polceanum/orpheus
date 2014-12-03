@@ -204,7 +204,8 @@ void TrainingSession::worker()
 			break; //stops thread
 		}
         
-        boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
+        //boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
 	}
 }
 

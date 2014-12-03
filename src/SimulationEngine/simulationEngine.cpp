@@ -46,6 +46,7 @@ void SimulationEngine::addSimulation(boost::shared_ptr<Simulation> sim)
 	_simulations.push_back(sim);
 }
 
+//hidious memory leak happens sometimes due to the garbage collection strategy. TODO: FIX IT !!
 void SimulationEngine::removeSimulation(std::size_t index)
 {
     if (_simulations.size()==0) std::cerr << "Requested simulation removal, but no simulations exist. Crashing..." << std::endl;
@@ -88,6 +89,20 @@ void SimulationEngine::removeSimulation(boost::uuids::uuid id)
     }
 }
 
+//synchronous deletion (bypass garbage collector) to avoid escalation of memory leaks
+void SimulationEngine::removeSimulationNow(boost::uuids::uuid id)
+{
+    for (int i=0; i<_simulations.size(); ++i)
+    {
+        if (_simulations[i]->getId() == id)
+        {
+            _simulations[i]->destroy();
+            _simulations.erase(_simulations.begin()+i);
+            return;
+        }
+    }
+}
+
 boost::shared_ptr<Simulation> SimulationEngine::accessSimulation(std::size_t index)
 {
     return _simulations[index];
@@ -124,7 +139,8 @@ void SimulationEngine::_collectGarbage()
             }
             _mutex.unlock();
         }
-        boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        //boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
     }
 }
 

@@ -192,7 +192,8 @@ void ModelTrainer::_manageEvidence()
             }
             _evidenceMutex.unlock();
         }
-        boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        //boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(10));
     }
 }
 
@@ -209,7 +210,8 @@ void ModelTrainer::_collectGarbage()
             }
             _garbageMutex.unlock();
         }
-        boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        //boost::this_thread::sleep(boost::posix_time::milliseconds(10));
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(10));
     }
 }
 

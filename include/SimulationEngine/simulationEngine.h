@@ -23,6 +23,7 @@ public:
 	void removeSimulation(std::size_t);
     void removeSimulation(boost::shared_ptr<Simulation>);
     void removeSimulation(boost::uuids::uuid);
+    void removeSimulationNow(boost::uuids::uuid); //synchronous deletion (bypass garbage collector) to avoid escalation of memory leaks
     boost::shared_ptr<Simulation> accessSimulation(std::size_t);
     boost::shared_ptr<Simulation> accessSimulation(boost::uuids::uuid);
 	std::size_t size();

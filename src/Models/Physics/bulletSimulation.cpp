@@ -87,11 +87,6 @@ BulletSimulation::~BulletSimulation()
 
 void BulletSimulation::initialize()
 {
-	setTexturing(true);
-	setShadows(true);
-
-	setCameraDistance(btScalar(SCALING*50.));
-
 	///collision configuration contains default setup for memory, collision setup
 	m_collisionConfiguration = new btDefaultCollisionConfiguration();
 	//m_collisionConfiguration->setConvexConvexMultipointIterations();
@@ -174,6 +169,10 @@ void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamode
         {
             btDefaultMotionState* ms = new btDefaultMotionState(btt);
             body = createRigidBody(btt, pobj.sh, pobj.shSize, pobj.mass);
+            if (body->getMotionState())
+            {
+                delete body->getMotionState();
+            }
             body->setMotionState(ms);
             _perceptionToBullet[pobj.id] = body;
             _bulletToPerception[body] = pobj.id;
@@ -213,6 +212,7 @@ void BulletSimulation::updateFromImage(boost::shared_ptr<const orpheus::metamode
                 m_dynamicsWorld->removeRigidBody(body );
                 _perceptionToBullet.erase(itr++);
                 _bulletToPerception.erase(body);
+                delete body;
                 repeatSearch = true;
                 //std::cerr << "BulletSimulation::updateFromImage REMOVED OBJECT !" << std::endl;
             }
@@ -299,26 +299,10 @@ void BulletSimulation::applyStepToImage(boost::shared_ptr<const orpheus::metamod
 
 void BulletSimulation::step(float dt)
 {
-	step(dt, false);
-}
-
-void BulletSimulation::step(float dt, bool display)
-{
-	if (display)
-	{
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	}
-    
-	///step the simulation
+    ///step the simulation
 	if (m_dynamicsWorld)
 	{
 		m_dynamicsWorld->stepSimulation(dt, 200);
-        
-		//optional but useful: debug drawing
-        if (display)
-        {
-            m_dynamicsWorld->debugDrawWorld();
-        }
 
 		btVector3 aabbMin(1,1,1);
 		btVector3 aabbMax(2,2,2);
@@ -329,74 +313,8 @@ void BulletSimulation::step(float dt, bool display)
 		//if (aabbOverlap.m_numOverlap)
 		//	printf("#aabb overlap = %d\n", aabbOverlap.m_numOverlap);
 	}
-	
-	if (display)
-	{
-		renderme();
-		glFlush();
-		swapBuffers();
-	}
 }
 
-void BulletSimulation::clientMoveAndDisplay()
-{
-	step(0.01f, true);
-}
-
-void BulletSimulation::displayCallback(void)
-{
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);	
-	renderme();
-
-	//optional but useful: debug drawing to detect problems
-	if (m_dynamicsWorld)
-		m_dynamicsWorld->debugDrawWorld();
-
-	glFlush();
-	swapBuffers();
-}
-
-void BulletSimulation::initPhysics()
-{
-	initialize();
-}
-
-void BulletSimulation::createScene()
-{
-    createGround();
-    
-
-	{
-		//create a few dynamic rigidbodies
-		// Re-using the same collision is better for memory usage and performance
-
-		/// Create Dynamic Objects
-		btTransform startTransform;
-		startTransform.setIdentity();
-
-		float start_x = START_POS_X - ARRAY_SIZE_X/2;
-		float start_y = START_POS_Y;
-		float start_z = START_POS_Z - ARRAY_SIZE_Z/2;
-
-		for (int k=0;k<ARRAY_SIZE_Y;k++)
-		{
-			for (int i=0;i<ARRAY_SIZE_X;i++)
-			{
-				for(int j = 0;j<ARRAY_SIZE_Z;j++)
-				{
-					startTransform.setOrigin(SCALING*btVector3(
-										btScalar(2.0*i + start_x),
-										btScalar(20+2.0*k + start_y),
-										btScalar(2.0*j + start_z)));
-
-			
-                    btRigidBody* body = createRigidBody(startTransform, "BOX", btVector3(1.0f, 1.0f, 1.0f), 1.0f);
-                    m_dynamicsWorld->addRigidBody(body);
-				}
-			}
-		}
-	}
-}
 
 void BulletSimulation::createGround()
 {
