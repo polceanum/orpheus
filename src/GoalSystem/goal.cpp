@@ -17,7 +17,7 @@ Goal::~Goal()
 
 bool Goal::isSatisfied()
 {
-    return (_satisfaction > 0.99f); //default level, can be overriden
+    return (_satisfaction > _satisfactionThresholdToStop);
 }
 
 void Goal::setSatisfaction(float s)
