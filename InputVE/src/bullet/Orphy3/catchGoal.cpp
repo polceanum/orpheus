@@ -24,7 +24,7 @@ void CatchGoal::update(boost::shared_ptr<const orpheus::metamodel::MentalImage> 
     if (img->size() < 3)
     {
         std::cerr << "Satisfaction !" << std::endl;
-        _satisfied = true;
+        _satisfaction = 1.0f;
         
         //_satisfaction = 16-img->size();
     }

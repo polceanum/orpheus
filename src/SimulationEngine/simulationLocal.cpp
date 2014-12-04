@@ -258,7 +258,7 @@ void SimulationLocal::worker()
             {
                 _goal->update(_simulationImage);
                 
-                if (_goal->stopSimulationIfSatisfied() && _goal->isSatisfied())
+                if (_goal->stopSimulationIfSatisfiedOverThreshold())
                 {
                     _working = false;
                     _mutex.unlock(); //don't forget to leave the door open !
