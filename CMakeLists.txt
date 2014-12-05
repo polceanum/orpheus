@@ -35,7 +35,7 @@ LINK_DIRECTORIES(
 LINK_LIBRARIES(
     #-- BULLET --#
     #OpenGLSupport
-    bulletopenglsupport
+    #bulletopenglsupport
     BulletDynamics
     BulletSoftBody
     BulletCollision
