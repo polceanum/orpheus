@@ -133,7 +133,7 @@ void SimulationRemote::setFinished()
 
 void SimulationRemote::setGoalAchieved(bool g)
 {
-    _goal->setSatisfaction((g)?1.0f:0.0f);
+    _goal->setSatisfaction((g)?1.0f:0.0f); //TODO: improve later
 }
 
 void SimulationRemote::deserializeSimulationControllerHistory(std::string &str)

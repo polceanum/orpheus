@@ -5,7 +5,7 @@ namespace orpheus
 namespace goal_system
 {
 
-Goal::Goal() : _stopIfSatisfied(false), _satisfaction(0.0f), _satisfactionThresholdToStop(0.99f)
+Goal::Goal() : _satisfaction(0.0f), _satisfactionThreshold(0.99f), _abortSimulation(false)
 {
 	
 }
@@ -17,7 +17,12 @@ Goal::~Goal()
 
 bool Goal::isSatisfied()
 {
-    return (_satisfaction > _satisfactionThresholdToStop);
+    return (_satisfaction > _satisfactionThreshold);
+}
+
+void Goal::setSatisfactionThreshold(float t)
+{
+    _satisfactionThreshold = t;
 }
 
 void Goal::setSatisfaction(float s)
@@ -30,19 +35,9 @@ float Goal::getSatisfaction()
     return _satisfaction;
 }
 
-bool Goal::stopSimulationIfSatisfiedOverThreshold()
+bool Goal::requestsAbortSimulation()
 {
-    return (_stopIfSatisfied && (_satisfaction >= _satisfactionThresholdToStop));
-}
-
-void Goal::setStopSimulationIfSatisfied(bool s)
-{
-    _stopIfSatisfied = s;
-}
-
-void Goal::setSatisfactionThresholdToStop(float t)
-{
-    _satisfactionThresholdToStop = t;
+    return _abortSimulation;
 }
 
 }

@@ -157,8 +157,16 @@ void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::
         const orpheus::metamodel::MentalEntity &pobj = img->getObject(i);
         btTransform btt;
         btt.setIdentity();
+        //btt.setOrigin(btVector3(pobj.pos.x(), pobj.pos.y(), pobj.pos.z()));
         btt.setOrigin(btVector3(-pobj.pos.x(), pobj.pos.z(), pobj.pos.y())); //HACK
-        btt.setRotation(pobj.rot);
+        //btt.setRotation(pobj.rot);
+        
+        btVector3 axis = pobj.rot.getAxis();
+        axis = btVector3(-axis.x(), axis.z(), axis.y());
+        float angle = pobj.rot.getAngle();
+        btQuaternion newQ;
+        newQ.setRotation(axis, angle);
+        btt.setRotation(newQ);
         
         //std::cerr << "from backup image, before bullet: " << pobj.pos.x() << " " << pobj.pos.y() << " " << pobj.pos.z() << std::endl;
         

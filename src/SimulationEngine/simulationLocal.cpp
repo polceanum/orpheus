@@ -210,7 +210,7 @@ void SimulationLocal::worker()
         
         //std::cerr << std::setprecision(10) << "Timediff: " << _maxRunTime-_totalRunTime << "/" << FLT_EPSILON*10 << std::endl;
         
-        if(_working && ((_maxRunTime == 0.0f) || (_maxRunTime-_totalRunTime > 0.00001)) && (!_goal || !_goal->isSatisfied()))
+        if(_working && ((_maxRunTime == 0.0f) || (_maxRunTime-_totalRunTime > 0.00001)))
 		{
             boost::shared_ptr<orpheus::metamodel::MentalImage> backupSim = _simulationImage->copy();
             
@@ -258,7 +258,7 @@ void SimulationLocal::worker()
             {
                 _goal->update(_simulationImage);
                 
-                if (_goal->stopSimulationIfSatisfiedOverThreshold())
+                if (_goal->requestsAbortSimulation())
                 {
                     _working = false;
                     _mutex.unlock(); //don't forget to leave the door open !
