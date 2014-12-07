@@ -247,7 +247,7 @@ void SimulationLocal::worker()
                 {
                     for (int i=0; i<_models.size(); ++i)
                     {
-                        _simulationController->mutateModelParameters(_models[i], _simulationImage->getCurrentVirtualTime());
+                        _simulationController->mutateModelParameters(_models[i], _simulationImage);
                     }
                     _controllerTime = _totalRunTime;
                 }

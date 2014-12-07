@@ -18,12 +18,12 @@ public:
 	SimulationController();
 	virtual ~SimulationController();
     
-    void mutateModelParameters(boost::shared_ptr<orpheus::models::Model>, long long);
+    void mutateModelParameters(boost::shared_ptr<orpheus::models::Model>, boost::shared_ptr<const orpheus::metamodel::MentalImage>);
     
     //------------------------------------------------------------------------------//
     //return true if history should be kept for the current model
     //i.e. true = keep mutation history -- false = don't keep history -- History is required to replay actions in the real world !
-    virtual bool mutateParameterHook(boost::shared_ptr<orpheus::models::Model>, long long) = 0; //called by the mutateModelParameters in each simulation
+    virtual bool mutateParameterHook(boost::shared_ptr<orpheus::models::Model>, boost::shared_ptr<const orpheus::metamodel::MentalImage>) = 0; //called by the mutateModelParameters in each simulation
     //------------------------------------------------------------------------------//
     
     std::vector<orpheus::value_specifications::ValueBag> getParameterHistory();

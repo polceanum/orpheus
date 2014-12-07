@@ -17,12 +17,12 @@ SimulationController::~SimulationController()
     
 }
 
-void SimulationController::mutateModelParameters(boost::shared_ptr<orpheus::models::Model> model, long long realTime)
+void SimulationController::mutateModelParameters(boost::shared_ptr<orpheus::models::Model> model, boost::shared_ptr<const orpheus::metamodel::MentalImage> img)
 {
-    if (mutateParameterHook(model, realTime))
+    if (mutateParameterHook(model, img))
     {
         orpheus::value_specifications::ValueBag params = model->accessParameters().copy();
-        params.content()["realtimestamp"] = orpheus::value_specifications::ValueSpecification::LongLong(realTime);
+        params.content()["realtimestamp"] = orpheus::value_specifications::ValueSpecification::LongLong(img->getCurrentVirtualTime());
         
         _parameterHistory.push_back(params);
     }
