@@ -81,13 +81,16 @@ void SimulationLocalStrange::worker()
         requestString += "."+boost::lexical_cast<std::string>(false);
     }
     
-    std::vector<orpheus::value_specifications::ValueBag> history = getSimulationControllerHistory();
+    //TODO TODO: fix this
+    //std::vector<orpheus::value_specifications::ValueBag> history = getSimulationControllerHistory();
     std::string historyStr = "";
+    /*
     for (std::size_t i=0; i<history.size(); ++i)
     {
         if (i>0) historyStr += ":";
         historyStr += history[i].toString();
     }
+    */
     requestString += "."+base64_encode(historyStr);
     
     //devel stuff

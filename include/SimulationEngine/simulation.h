@@ -36,14 +36,17 @@ public:
     
     virtual bool isRunning()=0; //whether or not the thread is working
     
-    virtual void setSimulationController(boost::shared_ptr<SimulationController>)=0;
-    virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory() = 0;
+    virtual void addSimulationController(boost::shared_ptr<SimulationController>)=0;
+    virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory(std::string tag) = 0;
     
     virtual void setGoal(boost::shared_ptr<orpheus::goal_system::Goal>)=0;
     virtual boost::shared_ptr<orpheus::goal_system::Goal> accessGoal()=0;
     
     virtual boost::shared_ptr<orpheus::models::Model> getModelsFor(boost::uuids::uuid)=0;
     //------------------------------------------------------------------//
+    
+    void setInvalid(bool);
+    bool isInvalid();
     
     virtual bool isFinished(); //if thread is not working and time is up
     
@@ -59,6 +62,8 @@ public:
     float getTotalProcessingTime() const; //how much time did it really take to simulate ?
 	
 protected:
+    bool _invalid;
+    
     void _feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
     boost::uuids::uuid _simulationId; //unique simulation identifier

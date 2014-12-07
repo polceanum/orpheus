@@ -36,8 +36,8 @@ public:
     
     virtual bool isRunning(); //whether or not the thread is working
     
-    virtual void setSimulationController(boost::shared_ptr<SimulationController>);
-    virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory();
+    virtual void addSimulationController(boost::shared_ptr<SimulationController>);
+    virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory(std::string tag);
     
     virtual void setGoal(boost::shared_ptr<orpheus::goal_system::Goal>);
     virtual boost::shared_ptr<orpheus::goal_system::Goal> accessGoal();
@@ -66,7 +66,7 @@ protected:
     float _maxRunTime;
     boost::shared_ptr<orpheus::metamodel::MentalImage> _simulationImage;
     long _subscriberFeedInterval;
-    boost::shared_ptr<SimulationController> _simulationController;
+    std::vector<boost::shared_ptr<SimulationController> > _simulationControllers;
     boost::shared_ptr<orpheus::goal_system::Goal> _goal;
 	
 	//thread-only variables

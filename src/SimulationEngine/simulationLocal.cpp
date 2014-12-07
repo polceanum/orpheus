@@ -132,19 +132,27 @@ bool SimulationLocal::isRunning()
     return running;
 }
 
-void SimulationLocal::setSimulationController(boost::shared_ptr<SimulationController> sc)
+void SimulationLocal::addSimulationController(boost::shared_ptr<SimulationController> sc)
 {
     _mutex.lock();
-        _simulationController = sc;
+        _simulationControllers.push_back(sc);
     _mutex.unlock();
 }
 
-std::vector<orpheus::value_specifications::ValueBag> SimulationLocal::getSimulationControllerHistory()
+std::vector<orpheus::value_specifications::ValueBag> SimulationLocal::getSimulationControllerHistory(std::string tag)
 {
     std::vector<orpheus::value_specifications::ValueBag> history;
-    _mutex.lock();
-        history = _simulationController->getParameterHistory();
-    _mutex.unlock();
+    for (int i=0; i<_simulationControllers.size(); ++i)
+    {
+        if (_simulationControllers[i]->getTag() == tag)
+        {
+            _mutex.lock();
+                history = _simulationControllers[i]->getParameterHistory();
+            _mutex.unlock();
+            break;
+        }
+    }
+    
     return history;
 }
 
@@ -240,17 +248,14 @@ void SimulationLocal::worker()
             
             //mutate model parameters -- still testing...
             //if (_actionsAllowed()) std::cerr << "actions are now allowed !" << std::endl;
-            if ((_totalRunTime > correctStepSize) && _simulationController && _actionsAllowed()) //if it's not the first step, if we have a controller, and if actions are allowed
+            if (_totalRunTime > correctStepSize) //if it's not the first step, if we have a controller, and if actions are allowed
             {
-                //std::cerr << "actions are now allowed !" << std::endl;
-                //if (_totalRunTime - _controllerTime > 0.5f)
+                for (int i=0; i<_simulationControllers.size(); ++i)
                 {
-                    for (int i=0; i<_models.size(); ++i)
-                    {
-                        _simulationController->mutateModelParameters(_models[i], _simulationImage);
-                    }
-                    _controllerTime = _totalRunTime;
+                    //apply novel actions
+                    _simulationControllers[i]->mutateModelParameters(_simulationImage, _actionsAllowed()); //controller takes care of transferred actions, if allowed
                 }
+                _controllerTime = _totalRunTime;
             }
             
             //test goal satisfaction

@@ -5,7 +5,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0)
+Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0), _invalid(false)
 {
     
 }
@@ -72,6 +72,16 @@ void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::M
         }
     }
     _subscriptionMutex.unlock();
+}
+
+void Simulation::setInvalid(bool i)
+{
+    _invalid = i;
+}
+
+bool Simulation::isInvalid()
+{
+    return _invalid;
 }
 
 bool Simulation::isFinished()
