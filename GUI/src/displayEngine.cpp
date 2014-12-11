@@ -15,6 +15,8 @@
 #include "Tools/base64.h"
 #include <iostream>
 
+#define SCENE_SCALE 10.0f
+
 namespace orpheus
 {
 namespace gui
@@ -158,11 +160,10 @@ void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::
         btTransform btt;
         btt.setIdentity();
         //btt.setOrigin(btVector3(pobj.pos.x(), pobj.pos.y(), pobj.pos.z()));
-        btt.setOrigin(btVector3(-pobj.pos.x(), pobj.pos.z(), pobj.pos.y())); //HACK
+        btt.setOrigin(btVector3(-pobj.pos.x()*SCENE_SCALE, pobj.pos.z()*SCENE_SCALE, pobj.pos.y()*SCENE_SCALE)); //HACK
         //btt.setRotation(pobj.rot);
         
-        btVector3 axis = pobj.rot.getAxis();
-        axis = btVector3(-axis.x(), axis.z(), axis.y());
+        btVector3 axis(-pobj.rot.getAxis().x(), pobj.rot.getAxis().z(), pobj.rot.getAxis().y());
         float angle = pobj.rot.getAngle();
         btQuaternion newQ;
         newQ.setRotation(axis, angle);
@@ -392,36 +393,36 @@ btRigidBody* DisplayEngine::createRigidBody(btTransform transform, std::string s
     if (shapeType == "BOX")
     {
         //colShape = new btBoxShape(btVector3(shSize.getX(),shSize.getY(),shSize.getZ()));
-        colShape = new btBoxShape(btVector3(shSize.getX(),shSize.getZ(),shSize.getY())); //HACK
+        colShape = new btBoxShape(btVector3(shSize.getX()*SCENE_SCALE/2,shSize.getZ()*SCENE_SCALE/2,shSize.getY()*SCENE_SCALE/2)); //HACK
     }
     else if (shapeType == "SPHERE")
     {
-        colShape = new btSphereShape(shSize.getX());
+        colShape = new btSphereShape(shSize.getX()*SCENE_SCALE);
     }
     else if (shapeType == "CONE")
     {
         //colShape = new btConeShape(shSize.getX(), shSize.getY());
-        colShape = new btConeShape(shSize.getX(), shSize.getZ()); //hack
+        colShape = new btConeShape(shSize.getX()*SCENE_SCALE, shSize.getZ()*SCENE_SCALE); //hack
     }
     else if (shapeType == "CAPSULESHAPE")
     {
         //colShape = new btCapsuleShape(shSize.getX(), shSize.getY());
-        colShape = new btCapsuleShape(shSize.getX(), shSize.getZ()); //hack
+        colShape = new btCapsuleShape(shSize.getX()*SCENE_SCALE, shSize.getZ()*SCENE_SCALE); //hack
     }
     else if (shapeType == "CAPSULEX")
     {
         //colShape = new btCapsuleShapeX(shSize.getX(), shSize.getY());
-        colShape = new btCapsuleShapeX(shSize.getX(), shSize.getZ()); //hack
+        colShape = new btCapsuleShapeX(shSize.getX()*SCENE_SCALE, shSize.getZ()*SCENE_SCALE); //hack
     }
     else if (shapeType == "CAPSULEZ")
     {
         //colShape = new btCapsuleShapeZ(shSize.getX(), shSize.getY());
-        colShape = new btCapsuleShapeZ(shSize.getX(), shSize.getZ()); //hack
+        colShape = new btCapsuleShapeZ(shSize.getX()*SCENE_SCALE, shSize.getZ()*SCENE_SCALE); //hack
     }
     else if (shapeType == "CYLINDERY")
     {
         //colShape = new btCylinderShape(btVector3(shSize.getX(), shSize.getY(), shSize.getZ()));
-        colShape = new btCylinderShape(btVector3(shSize.getX(), shSize.getZ(), shSize.getY()));
+        colShape = new btCylinderShape(btVector3(shSize.getX()*SCENE_SCALE, shSize.getZ()*SCENE_SCALE, shSize.getY()*SCENE_SCALE));
     }
     else
     {

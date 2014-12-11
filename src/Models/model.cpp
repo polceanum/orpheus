@@ -49,7 +49,7 @@ void Model::initFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImag
 {
     _virtualTimeBeforeStep = img->getCurrentVirtualTime();
     updateFromImage(img);
-    step(0.01);
+    //step(0.01);
 }
 
 long long Model::_getVirtualTimeBeforeStep()
