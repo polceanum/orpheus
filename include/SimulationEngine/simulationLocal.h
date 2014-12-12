@@ -27,7 +27,7 @@ public:
 	
     virtual void setMaxRunTime(float); //seconds
     virtual float getMaxRunTime();
-    virtual void setZeroTime(boost::posix_time::ptime);
+    virtual void setZeroTime(uint32_t);
     
     virtual void setStepSize(float);
     
@@ -70,9 +70,10 @@ protected:
     boost::shared_ptr<orpheus::goal_system::Goal> _goal;
 	
 	//thread-only variables
-	std::vector<boost::shared_ptr<orpheus::models::Model> > _models;
+    std::vector<boost::shared_ptr<orpheus::models::Model> > _models;
     bool _modelsInitalized;
     boost::posix_time::ptime _lastSubscriptionFeed;
+    boost::posix_time::ptime _simulationLocalStartTime;
     float _controllerTime;
     float lastTimeRatios[5];
 	

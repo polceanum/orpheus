@@ -35,6 +35,9 @@ SimulationLocalStrange::~SimulationLocalStrange()
 
 void SimulationLocalStrange::start()
 {
+    //----------------//
+    //REMOVED due to change to independent image time ! therefore, to calculate the requestTransferTime, the message should be timestamped, and used in the calculation
+    /*
     boost::posix_time::ptime imgTime = _simulationImage->getZeroTime();
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
     
@@ -42,6 +45,8 @@ void SimulationLocalStrange::start()
     long long imgMillis = (imgTime - epoch).total_milliseconds();
     long long nowMillis = (now - epoch).total_milliseconds();
     _requestTransferTime = nowMillis - imgMillis;
+    */
+    //----------------//
     
     /*
     //devel stuff

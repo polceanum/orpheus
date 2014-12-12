@@ -19,11 +19,11 @@ public:
 	MentalImage();
 	virtual ~MentalImage();
     
-    void setZeroTime(boost::posix_time::ptime);
-    boost::posix_time::ptime getZeroTime() const;
-    void advanceVirtualTime(long long millis);
-    long long getPassedMillis();
-    long long getCurrentVirtualTime() const;
+    void setZeroTime(uint32_t);
+    uint32_t getZeroTime() const;
+    void advanceVirtualTime(uint32_t millis);
+    uint32_t getPassedMillis();
+    uint32_t getCurrentVirtualTime() const;
     
     void addObject(MentalEntity);
     void removeObject(boost::uuids::uuid);
@@ -64,8 +64,8 @@ private:
     //std::vector<btTransform> _objects;
     std::vector<boost::uuids::uuid> _objectVector;
     std::map<boost::uuids::uuid, MentalEntity> _objectMap;
-    boost::posix_time::ptime _zeroTime; //real time to which the first state of the image corresponds
-    long long _passedMillis; //number of virtual milliseconds that have passed for this image to arrive in its current state
+    uint32_t _zeroTime; //real time to which the first state of the image corresponds
+    uint32_t _passedMillis; //number of virtual milliseconds that have passed for this image to arrive in its current state
 };
 
 }

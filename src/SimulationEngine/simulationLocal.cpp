@@ -39,6 +39,7 @@ void SimulationLocal::start()
     if (!working)
     {
         _working = true;
+        _simulationLocalStartTime = boost::posix_time::microsec_clock::local_time();
         _thread = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&SimulationLocal::worker, shared_from_this())));
     }
     else
@@ -114,7 +115,7 @@ float SimulationLocal::getTotalRunTime()
     return runTime;
 }
 
-void SimulationLocal::setZeroTime(boost::posix_time::ptime time)
+void SimulationLocal::setZeroTime(uint32_t time)
 {
     _mutex.lock();
         _simulationImage->setZeroTime(time);
@@ -235,7 +236,7 @@ void SimulationLocal::worker()
 				//std::cerr << "stepping model " << i << std::endl;
 			}
             
-            _simulationImage->advanceVirtualTime((long long)(correctStepSize*1000)); //advance image virtual time
+            _simulationImage->advanceVirtualTime((uint32_t)(correctStepSize*1000)); //advance image virtual time
             _totalRunTime += correctStepSize;
             
             boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
@@ -289,7 +290,7 @@ void SimulationLocal::worker()
 		_mutex.unlock();
 	}
     
-    boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationImage->getZeroTime());
+    boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationLocalStartTime);
     _totalProcessingTime = diff.total_milliseconds()/1000.0f;
     
     /*
@@ -317,7 +318,7 @@ bool SimulationLocal::_actionsAllowed()
 float SimulationLocal::_getTimeBeforeActions()
 {
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
-    boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
+    boost::posix_time::time_duration diff = (now-_simulationLocalStartTime);
     
     float estimatedTotalRuntime = (_maxRunTime*(diff.total_milliseconds()/1000.0f)/(_totalRunTime))*1.1f;
     

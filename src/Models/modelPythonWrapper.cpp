@@ -65,14 +65,14 @@ boost::python::dict ModelPythonWrapper::PythonContextManager::createContextFromF
         
         try
         {
-            boost::posix_time::ptime t1 = boost::posix_time::microsec_clock::local_time();
+            //boost::posix_time::ptime t1 = boost::posix_time::microsec_clock::local_time();
             
             boost::python::exec_file(fileName.c_str(), localDict, localDict);
             
-            boost::posix_time::ptime t2 = boost::posix_time::microsec_clock::local_time();
+            //boost::posix_time::ptime t2 = boost::posix_time::microsec_clock::local_time();
             
-            boost::posix_time::time_duration msdiff = t2 - t1;
-            std::cerr << "time to load python script: " << msdiff.total_milliseconds()/1000.0f << std::endl;
+            //boost::posix_time::time_duration msdiff = t2 - t1;
+            //std::cerr << "time to load python script: " << msdiff.total_milliseconds()/1000.0f << std::endl;
         }
         catch(const boost::python::error_already_set &e)
         {

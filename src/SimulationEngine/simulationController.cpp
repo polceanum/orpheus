@@ -50,7 +50,7 @@ std::vector<orpheus::value_specifications::ValueBag> SimulationController::getPa
     return _parameterHistory;
 }
 
-void SimulationController::transferParameterHistory(std::vector<orpheus::value_specifications::ValueBag> hist, long long startTime)
+void SimulationController::transferParameterHistory(std::vector<orpheus::value_specifications::ValueBag> hist, uint32_t startTime)
 {
     _transferredParameterHistory.clear();
     for (int i=0; i<hist.size(); ++i)

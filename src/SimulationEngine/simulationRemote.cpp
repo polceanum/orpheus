@@ -27,8 +27,8 @@ SimulationRemote::~SimulationRemote()
 
 void SimulationRemote::start()
 {
-	boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
-    _simulationImage->setZeroTime(now);
+	//boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
+    //_simulationImage->setZeroTime(now);
     
     /*
     //devel stuff
@@ -66,7 +66,7 @@ float SimulationRemote::getMaxRunTime()
     return 0.0f; //dummy
 }
 
-void SimulationRemote::setZeroTime(boost::posix_time::ptime time)
+void SimulationRemote::setZeroTime(uint32_t time)
 {
     _simulationImage->setZeroTime(time);
 }

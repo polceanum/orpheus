@@ -27,7 +27,7 @@ public:
     
     virtual void setMaxRunTime(float)=0;
     virtual float getMaxRunTime()=0;
-    virtual void setZeroTime(boost::posix_time::ptime) = 0;
+    virtual void setZeroTime(uint32_t) = 0;
 	
     virtual void setStepSize(float) = 0;
     

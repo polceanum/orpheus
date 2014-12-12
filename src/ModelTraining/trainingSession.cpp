@@ -162,33 +162,32 @@ void TrainingSession::worker()
             
             if (imgBegin && imgEnd)
             {
-                boost::posix_time::time_duration msdiff = imgEnd->getZeroTime() - imgBegin->getZeroTime();
-                float dt = msdiff.total_milliseconds()/1000.0f;
+                uint32_t msdiff = imgEnd->getZeroTime() - imgBegin->getZeroTime();
+                double dt = msdiff/1000.0f;
+                
+                if (dt < 0.0001) continue;
                 
                 boost::shared_ptr<orpheus::metamodel::MentalImage> modifiedImg = imgBegin->copy();
                 
-                //std::cerr << "imgBegin: " << boost::lexical_cast<std::string>(imgBegin->getZeroTime()) << " imgEnd: " << boost::lexical_cast<std::string>(imgEnd->getZeroTime()) << std::endl;
-                dt = 0.1f;
-                //std::cerr << "dt = " << dt << std::endl;
-                
-                //meh physics
-                _models[0]->accessPermissions().grantAll(modifiedImg);
-                _models[0]->step(dt, imgBegin, modifiedImg);
-                
                 boost::shared_ptr<orpheus::metamodel::MentalImage> remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
+                remainingImg->setZeroTime(imgEnd->getZeroTime());
                 //boost::shared_ptr<orpheus::metamodel::MentalImage> remainingImg = imgEnd->copy();
                 
-                for (int i=1; i<_models.size(); ++i)
+                for (int i=0; i<_models.size(); ++i)
                 {
+                    _models[i]->accessPermissions().clearAll(); //testing for now
+                    _models[i]->accessPermissions().grantAll(modifiedImg); //testing for now
+                    
                     //while (!_mutex.try_lock()); //removed for continuity, but it's not thread safe, so it should be fixed somehow
                     _models[i]->learn(imgBegin, remainingImg);
                     //_models[i]->learn(imgBegin, imgEnd);
 
                     //evaluate
-                    cError += _models[i]->getPredictionError();
+                    //cError += _models[i]->getPredictionError();
                     
                     _models[i]->step(dt, imgBegin, modifiedImg);
                     remainingImg = imgBegin->plus(imgEnd->minus(modifiedImg));
+                    remainingImg->setZeroTime(imgEnd->getZeroTime());
                     //_mutex.unlock();
                 }
                 

@@ -24,7 +24,7 @@ public:
     
     std::vector<orpheus::value_specifications::ValueBag> getParameterHistory();
     
-    void transferParameterHistory(std::vector<orpheus::value_specifications::ValueBag>, long long startTime);
+    void transferParameterHistory(std::vector<orpheus::value_specifications::ValueBag>, uint32_t startTime);
     
     //------------------------------------------------------------------------------//
     //return true if history should be kept for the current model

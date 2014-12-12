@@ -52,7 +52,7 @@ void Model::initFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImag
     //step(0.01);
 }
 
-long long Model::_getVirtualTimeBeforeStep()
+uint32_t Model::_getVirtualTimeBeforeStep()
 {
     return _virtualTimeBeforeStep;
 }

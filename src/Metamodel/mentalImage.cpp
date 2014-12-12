@@ -11,45 +11,40 @@ namespace metamodel
 
 MentalImage::MentalImage()
 {
-	_zeroTime = boost::posix_time::microsec_clock::local_time(); //default
-    _passedMillis = 0l;
+	_zeroTime = 0; //default
+    _passedMillis = 0;
 }
 
 MentalImage::~MentalImage()
 {
     _objectVector.clear();
     _objectMap.clear();
-    _passedMillis = 0l;
+    _passedMillis = 0;
 }
 
-void MentalImage::setZeroTime(boost::posix_time::ptime time)
+void MentalImage::setZeroTime(uint32_t time)
 {
     _zeroTime = time;
 }
 
-boost::posix_time::ptime MentalImage::getZeroTime() const
+uint32_t MentalImage::getZeroTime() const
 {
     return _zeroTime;
 }
 
-void MentalImage::advanceVirtualTime(long long millis)
+void MentalImage::advanceVirtualTime(uint32_t millis)
 {
     _passedMillis += millis;
 }
 
-long long MentalImage::getPassedMillis()
+uint32_t MentalImage::getPassedMillis()
 {
     return _passedMillis;
 }
 
-long long MentalImage::getCurrentVirtualTime() const
+uint32_t MentalImage::getCurrentVirtualTime() const
 {
-    boost::posix_time::time_duration passed = boost::posix_time::milliseconds(_passedMillis);
-    boost::posix_time::ptime now = _zeroTime+passed;
-    boost::posix_time::ptime epoch(boost::gregorian::date(1970,1,1));
-    long long nowMillis = (now - epoch).total_milliseconds();
-    
-    return nowMillis;
+    return (_zeroTime+_passedMillis);
 }
 
 void MentalImage::addObject(MentalEntity po)
@@ -180,7 +175,7 @@ boost::shared_ptr<MentalImage> MentalImage::fromString(std::string str)
             ++tok_iter;
             
             const std::string tok2 = *tok_iter;
-            pim->setZeroTime(boost::lexical_cast<boost::posix_time::ptime>(base64_decode(tok2)));
+            pim->setZeroTime(boost::lexical_cast<uint32_t>(base64_decode(tok2)));
             
             continue;
         }
