@@ -1,7 +1,7 @@
 #ifndef DISPLAY_ENGINE_H
 #define DISPLAY_ENGINE_H
 
-#include "Models/model.h"
+#include <Models/model.h>
 
 #ifdef _WINDOWS
 #include "Win32DemoApplication.h"
@@ -13,6 +13,8 @@
 
 #include "LinearMath/btAlignedObjectArray.h"
 #include <string>
+
+#include <eigen3/Eigen/Geometry>
 
 class btBroadphaseInterface;
 class btCollisionShape;
@@ -54,7 +56,7 @@ public:
 	void save(std::string);
 	void load(std::string);
     
-    btRigidBody* createRigidBody(btTransform, std::string, btVector3, float);
+    btRigidBody* createRigidBody(btTransform, std::string, Eigen::Vector3d, float);
     void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage>);
     
 protected:
