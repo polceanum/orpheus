@@ -1,8 +1,5 @@
 #include "SimulationEngine/simulationLocalStrange.h"
 
-//test
-#include "Models/Physics/bulletSimulation.h"
-
 #include "SimulationEngine/simulationEngine.h"
 
 #include "Communication/communicationManager.h"
@@ -50,7 +47,7 @@ void SimulationLocalStrange::start()
     
     /*
     //devel stuff
-    std::cerr << "Received remote simulation with timestamp: " << imgMillis << " at time: " << nowMillis << " -- diff = " << (nowMillis-imgMillis)/1000.0f << std::endl;
+    std::cerr << "Received remote simulation with timestamp: " << imgMillis << " at time: " << nowMillis << " -- diff = " << (nowMillis-imgMillis)/1000.0 << std::endl;
     */
     
     //out of convenience for now
@@ -111,11 +108,11 @@ void SimulationLocalStrange::worker()
     orpheus::simulation_engine::SimulationEngine::getInstance()->removeSimulation(_simulationId);
 }
 
-float SimulationLocalStrange::_getTimeBeforeActions()
+double SimulationLocalStrange::_getTimeBeforeActions()
 {
-    float timeBeforeActions = SimulationLocal::_getTimeBeforeActions();
+    double timeBeforeActions = SimulationLocal::_getTimeBeforeActions();
     
-    timeBeforeActions += (_requestTransferTime/1000.0f);
+    timeBeforeActions += (_requestTransferTime/1000.0);
     
     timeBeforeActions += 0.02; //acount for result communication ... TODO: make this smarter
     

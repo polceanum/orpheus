@@ -48,7 +48,7 @@ void ModelAssignment::assignModelsToSimulation(boost::shared_ptr<orpheus::simula
     //create physics model
     boost::shared_ptr<orpheus::models::BulletSimulation> physics = boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
     physics->accessPermissions().grantAll(img);
-    //physics->accessParameters()["gravity"] = -10+((float)rand()/RAND_MAX)*20;
+    //physics->accessParameters()["gravity"] = -10+((double)rand()/RAND_MAX)*20;
     physics->applyParameters();
     sim->addModel(physics);
     */
@@ -59,13 +59,13 @@ void ModelAssignment::assignModelsToSimulation(boost::shared_ptr<orpheus::simula
 /*
 std::vector<boost::uuids::uuid> ModelAssignment::adjustToCorrespondWith(boost::shared_ptr<const ModelAssignment> img)
 {
-    float cMatrix[size()][img->size()];
+    double cMatrix[size()][img->size()];
     int match[size()];
-    float matchDist[size()];
+    double matchDist[size()];
     
     for (int i=0; i<size(); ++i)
     {
-        float minDist = -1;
+        double minDist = -1;
         for (int j=0; j<img->size(); ++j)
         {
             cMatrix[i][j] = this->getObject(i).differenceTo(img->getObject(j));
@@ -79,7 +79,7 @@ std::vector<boost::uuids::uuid> ModelAssignment::adjustToCorrespondWith(boost::s
     }
     
     //mean
-    float meanDifference = 0.0f;
+    double meanDifference = 0.0;
     for (int i=0; i<size(); ++i)
     {
         meanDifference += matchDist[i];
@@ -87,17 +87,17 @@ std::vector<boost::uuids::uuid> ModelAssignment::adjustToCorrespondWith(boost::s
     meanDifference /= size();
     
     //variation
-    float variation = 0.0f;
+    double variation = 0.0;
     for (int i=0; i<size(); ++i)
     {
-        float diftomean = matchDist[i]-meanDifference;
+        double diftomean = matchDist[i]-meanDifference;
         variation += (diftomean*diftomean);
     }
     variation /= size();
     
     //standard deviation
-    float sigma = sqrt(variation);
-    float trustedThreshold = meanDifference+2*sigma;
+    double sigma = sqrt(variation);
+    double trustedThreshold = meanDifference+2*sigma;
     
     bool duplicate[size()];
     for (int i=0; i<size(); ++i) duplicate[i] = false;

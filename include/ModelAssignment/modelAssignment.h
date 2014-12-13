@@ -35,9 +35,9 @@ private:
     
     boost::mt19937 _generator;
 
-    float _dist()
+    double _dist()
     {
-        boost::random::uniform_real_distribution<> dist(0.0f, 1.0f);
+        boost::random::uniform_real_distribution<> dist(0.0, 1.0);
         return dist(_generator);
     }
     

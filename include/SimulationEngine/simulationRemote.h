@@ -19,14 +19,14 @@ public:
 	virtual void stop();
 	virtual void destroy();
 	
-    virtual void setMaxRunTime(float); //seconds
-    virtual float getMaxRunTime();
+    virtual void setMaxRunTime(double); //seconds
+    virtual double getMaxRunTime();
     virtual void setZeroTime(uint32_t);
     
-    virtual void setStepSize(float);
+    virtual void setStepSize(double);
     
     virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage(); //provide the current perceptual image of this simulation
-    virtual float getTotalRunTime();
+    virtual double getTotalRunTime();
     
     virtual bool isRunning(); //whether or not the thread is working
     

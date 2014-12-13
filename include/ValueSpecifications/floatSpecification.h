@@ -14,7 +14,7 @@ namespace value_specifications
 class FloatSpecification : public ValueSpecification
 {
 public:
-    FloatSpecification(float val=0.0f);
+    FloatSpecification(float val=0.0);
     virtual ~FloatSpecification();
     
     virtual std::string asString();

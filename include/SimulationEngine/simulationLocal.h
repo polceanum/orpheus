@@ -25,14 +25,14 @@ public:
 	virtual void stop();
 	virtual void destroy();
 	
-    virtual void setMaxRunTime(float); //seconds
-    virtual float getMaxRunTime();
+    virtual void setMaxRunTime(double); //seconds
+    virtual double getMaxRunTime();
     virtual void setZeroTime(uint32_t);
     
-    virtual void setStepSize(float);
+    virtual void setStepSize(double);
     
     virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage(); //provide the current perceptual image of this simulation
-    virtual float getTotalRunTime();
+    virtual double getTotalRunTime();
     
     virtual bool isRunning(); //whether or not the thread is working
     
@@ -53,7 +53,7 @@ protected:
 	virtual void worker(); //method that gets sent to the thread. all logic in here
     
     bool _actionsAllowed();
-    virtual float _getTimeBeforeActions();
+    virtual double _getTimeBeforeActions();
 
 	//main-only variables
 	boost::shared_ptr<boost::thread> _thread;
@@ -61,9 +61,9 @@ protected:
 	//cross-thread variables
 	bool _working;
 	boost::mutex _mutex;
-    float _stepSize;
-    float _totalRunTime;
-    float _maxRunTime;
+    double _stepSize;
+    double _totalRunTime;
+    double _maxRunTime;
     boost::shared_ptr<orpheus::metamodel::MentalImage> _simulationImage;
     long _subscriberFeedInterval;
     std::vector<boost::shared_ptr<SimulationController> > _simulationControllers;
@@ -74,8 +74,8 @@ protected:
     bool _modelsInitalized;
     boost::posix_time::ptime _lastSubscriptionFeed;
     boost::posix_time::ptime _simulationLocalStartTime;
-    float _controllerTime;
-    float lastTimeRatios[5];
+    double _controllerTime;
+    double lastTimeRatios[5];
 	
 private:
 	

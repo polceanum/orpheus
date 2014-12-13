@@ -13,12 +13,12 @@ namespace metamodel
 MentalEntity::MentalEntity() : id(boost::uuids::random_generator()())
 {
     sh = "";
-    shSize = btVector3(1.0f, 1.0f, 1.0f);
-    mass = 1.0f;
-    pos = btVector3(0.0f, 0.0f, 0.0f);
-    rot = btQuaternion(0.0f, 0.0f, 0.0f, 1.0f);
-    lvel = btVector3(0.0f, 0.0f, 0.0f);
-    avel = btVector3(0.0f, 0.0f, 0.0f);
+    shSize = Eigen::Vector3d(1.0, 1.0, 1.0);
+    mass = 1.0;
+    pos = Eigen::Vector3d(0.0, 0.0, 0.0);
+    rot = Eigen::Quaterniond(1.0, 0.0, 0.0, 0.0);
+    lvel = Eigen::Vector3d(0.0, 0.0, 0.0);
+    avel = Eigen::Vector3d(0.0, 0.0, 0.0);
 }
 
 MentalEntity::~MentalEntity()
@@ -34,7 +34,7 @@ std::string MentalEntity::toString()
     serialObj += boost::lexical_cast<std::string>(shSize.x())+":"+boost::lexical_cast<std::string>(shSize.y())+":"+boost::lexical_cast<std::string>(shSize.z())+":";
     serialObj += boost::lexical_cast<std::string>(mass)+":";
     serialObj += boost::lexical_cast<std::string>(pos.x())+":"+boost::lexical_cast<std::string>(pos.y())+":"+boost::lexical_cast<std::string>(pos.z())+":";
-    serialObj += boost::lexical_cast<std::string>(rot.x())+":"+boost::lexical_cast<std::string>(rot.y())+":"+boost::lexical_cast<std::string>(rot.z())+":"+boost::lexical_cast<std::string>(rot.w())+":";
+    serialObj += boost::lexical_cast<std::string>(rot.w())+":"+boost::lexical_cast<std::string>(rot.x())+":"+boost::lexical_cast<std::string>(rot.y())+":"+boost::lexical_cast<std::string>(rot.z())+":";
     serialObj += boost::lexical_cast<std::string>(lvel.x())+":"+boost::lexical_cast<std::string>(lvel.y())+":"+boost::lexical_cast<std::string>(lvel.z())+":";
     serialObj += boost::lexical_cast<std::string>(avel.x())+":"+boost::lexical_cast<std::string>(avel.y())+":"+boost::lexical_cast<std::string>(avel.z());
     return base64_encode(serialObj);
@@ -55,48 +55,48 @@ void MentalEntity::fromString(const std::string &str)
         {
             case 0:  boost::uuids::string_generator gen; id=gen(tok); break;
             case 1:  sh=(tok.c_str()); break;
-            case 2:  shSize.setX(atof(tok.c_str())); break;
-            case 3:  shSize.setY(atof(tok.c_str())); break;
-            case 4:  shSize.setZ(atof(tok.c_str())); break;
+            case 2:  shSize[0]=(atof(tok.c_str())); break;
+            case 3:  shSize[1]=(atof(tok.c_str())); break;
+            case 4:  shSize[2]=(atof(tok.c_str())); break;
             case 5:  mass=(atof(tok.c_str())); break;
-            case 6:  pos.setX(atof(tok.c_str())); break;
-            case 7:  pos.setY(atof(tok.c_str())); break;
-            case 8:  pos.setZ(atof(tok.c_str())); break;
-            case 9:  rot.setX(atof(tok.c_str())); break;
-            case 10: rot.setY(atof(tok.c_str())); break;
-            case 11: rot.setZ(atof(tok.c_str())); break;
-            case 12: rot.setW(atof(tok.c_str())); break;
-            case 13: lvel.setX(atof(tok.c_str())); break;
-            case 14: lvel.setY(atof(tok.c_str())); break;
-            case 15: lvel.setZ(atof(tok.c_str())); break;
-            case 16: avel.setX(atof(tok.c_str())); break;
-            case 17: avel.setY(atof(tok.c_str())); break;
-            case 18: avel.setZ(atof(tok.c_str())); break;
+            case 6:  pos[0]=(atof(tok.c_str())); break;
+            case 7:  pos[1]=(atof(tok.c_str())); break;
+            case 8:  pos[2]=(atof(tok.c_str())); break;
+            case 9:  rot.w()=(atof(tok.c_str())); break;
+            case 10: rot.x()=(atof(tok.c_str())); break;
+            case 11: rot.y()=(atof(tok.c_str())); break;
+            case 12: rot.z()=(atof(tok.c_str())); break;
+            case 13: lvel[0]=(atof(tok.c_str())); break;
+            case 14: lvel[1]=(atof(tok.c_str())); break;
+            case 15: lvel[2]=(atof(tok.c_str())); break;
+            case 16: avel[0]=(atof(tok.c_str())); break;
+            case 17: avel[1]=(atof(tok.c_str())); break;
+            case 18: avel[2]=(atof(tok.c_str())); break;
         }
 
         slot++;
     }
 }
 
-float MentalEntity::differenceTo(const MentalEntity & po) const
+double MentalEntity::differenceTo(const MentalEntity & po) const
 {
     /*
-    float diff = 0.0f;
+    double diff = 0.0;
     diff += (this->pos - po.pos).length();
     //diff += (this->rot - po.rot).length();
     diff += (this->lvel - po.lvel).length();
     //diff += (this->avel - po.avel).length();
     */
     
-    float d1 = (this->pos - po.pos).length();
-    float d2 = (this->lvel - po.lvel).length();
+    double d1 = (this->pos - po.pos).norm();
+    double d2 = (this->lvel - po.lvel).norm();
     
-    float diff = sqrt(d1*d1 + d2*d2);
-    //float diff = d1;
+    double diff = sqrt(d1*d1 + d2*d2);
+    //double diff = d1;
     
     if (this->sh != po.sh)
     {
-        diff += 1000.0f;
+        diff += 1000.0;
     }
     
     return diff;

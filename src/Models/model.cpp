@@ -23,12 +23,12 @@ void Model::learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boos
     std::cerr << "Model: called learn on a model which is not able to learn." << std::endl;
 }
 
-float Model::getPredictionError()
+double Model::getPredictionError()
 {
     //dummy
     std::cerr << "Model: called getPredictionError on a model which does not provide this." << std::endl;
 
-    return 0.0f;
+    return 0.0;
 }
 
 void Model::reset()
@@ -37,7 +37,7 @@ void Model::reset()
 	initialize();
 }
 
-void Model::step(float dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result)
+void Model::step(double dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result)
 {
     _virtualTimeBeforeStep = result->getCurrentVirtualTime();
     updateFromImage(input);

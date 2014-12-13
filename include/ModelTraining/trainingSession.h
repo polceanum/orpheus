@@ -28,11 +28,11 @@ public:
     
     void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>);
     
-    virtual void setStepSize(float);
+    virtual void setStepSize(double);
     
     virtual bool isRunning(); //whether or not the thread is working
     
-    float getCurrentError();
+    double getCurrentError();
     
     void setId(boost::uuids::uuid);
     boost::uuids::uuid getId();
@@ -49,9 +49,9 @@ protected:
 	//cross-thread variables
 	bool _working;
 	boost::mutex _mutex;
-    float _stepSize;
+    double _stepSize;
     std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidenceQueue;
-    float _currentError;
+    double _currentError;
 	
 	//thread-only variables
 	std::vector<boost::shared_ptr<orpheus::models::Model> > _models;

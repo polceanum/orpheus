@@ -21,16 +21,16 @@ public:
     //----------------------------------------------------------------------//
     
     virtual bool isSatisfied();
-    virtual void setSatisfactionThreshold(float);
-    virtual void setSatisfaction(float);
-    virtual float getSatisfaction();
+    virtual void setSatisfactionThreshold(double);
+    virtual void setSatisfaction(double);
+    virtual double getSatisfaction();
     
     virtual bool requestsAbortSimulation();
     
 	
 protected:
-    float _satisfaction;
-    float _satisfactionThreshold;
+    double _satisfaction;
+    double _satisfactionThreshold;
     
     bool _abortSimulation;
     

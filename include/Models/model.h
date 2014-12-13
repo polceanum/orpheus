@@ -28,13 +28,13 @@ public:
 	virtual ~Model();
 	
     virtual void learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>);
-    virtual float getPredictionError();
+    virtual double getPredictionError();
     
 	virtual void initialize()=0;
 	virtual void erase()=0;
     
     void initFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage>);
-    void step(float dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result);
+    void step(double dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result);
     void reset();
     
     void setPermissions(ModelPermissions);
@@ -49,7 +49,7 @@ public:
     virtual boost::shared_ptr<Model> copy() const=0;
 	
 protected:
-    virtual void step(float)=0;
+    virtual void step(double)=0;
     virtual void updateFromImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> img)=0;
     virtual void applyStepToImage(boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> output)=0;
     uint32_t _getVirtualTimeBeforeStep();

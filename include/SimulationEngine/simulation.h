@@ -25,14 +25,14 @@ public:
 	virtual void stop()=0;
 	virtual void destroy()=0;
     
-    virtual void setMaxRunTime(float)=0;
-    virtual float getMaxRunTime()=0;
+    virtual void setMaxRunTime(double)=0;
+    virtual double getMaxRunTime()=0;
     virtual void setZeroTime(uint32_t) = 0;
 	
-    virtual void setStepSize(float) = 0;
+    virtual void setStepSize(double) = 0;
     
     virtual boost::shared_ptr<orpheus::metamodel::MentalImage> getMentalImage()=0; //provide the current perceptual image of this simulation
-    virtual float getTotalRunTime()=0; //get how many seconds the simulation has advanced since its creation
+    virtual double getTotalRunTime()=0; //get how many seconds the simulation has advanced since its creation
     
     virtual bool isRunning()=0; //whether or not the thread is working
     
@@ -59,7 +59,7 @@ public:
     void transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim);
     
     //report
-    float getTotalProcessingTime() const; //how much time did it really take to simulate ?
+    double getTotalProcessingTime() const; //how much time did it really take to simulate ?
 	
 protected:
     bool _invalid;
@@ -68,7 +68,7 @@ protected:
     
     boost::uuids::uuid _simulationId; //unique simulation identifier
     
-    float _totalProcessingTime;
+    double _totalProcessingTime;
     
 private:
     std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _subscribers;

@@ -8,53 +8,26 @@ cmake_minimum_required(VERSION 2.8)
 
 set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
 
-SET(BULLET_PHYSICS_SOURCE_DIR "/home/mihai/Work/libs/bullet/trunk")
-
-# This is the variable for Windows.  I use this to define the root of my directory structure.
-SET(GLUT_ROOT ${BULLET_PHYSICS_SOURCE_DIR}/Glut)
-
 # You shouldn't have to modify anything below this line 
 ########################################################
 
 INCLUDE_DIRECTORIES(
 	./include
-	${BULLET_PHYSICS_SOURCE_DIR}/src
-	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
-	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
-	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletWorldImporter
-    /usr/include/python2.7
+    
+    #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
 )
 
 LINK_DIRECTORIES(
-	${BULLET_PHYSICS_SOURCE_DIR}/src/.libs
-	${BULLET_PHYSICS_SOURCE_DIR}/Demos/OpenGL
-	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletFileLoader
-	${BULLET_PHYSICS_SOURCE_DIR}/Extras/Serialize/BulletWorldImporter
+	#wheee nothing ! :P
 )
 
 LINK_LIBRARIES(
-    #-- BULLET --#
-    #OpenGLSupport
-    #bulletopenglsupport
-    BulletDynamics
-    BulletSoftBody
-    BulletCollision
-    BulletWorldImporter
-    BulletFileLoader
-    LinearMath
-
-    #-- OpenGL --#
-    glut
-    GL
-    GLU
-
     #-- BOOST --#
     boost_system
     boost_thread
-
-    #-- Python Module Wrapper --#
-    boost_python-py27
-    python2.7
+    
+    #-- dynamic linking --#
+    dl
 )
 
 IF (WIN32)
@@ -72,10 +45,7 @@ IF (WIN32)
         
         #Models package
         ./src/Models/model.cpp
-        ./src/Models/modelPythonWrapper.cpp
         ./src/Models/modelPermissions.cpp
-        #
-        ./src/Models/Physics/bulletSimulation.cpp
         
         #ModelAssignment package
         ./src/ModelAssignment/modelAssignment.cpp
@@ -97,12 +67,8 @@ IF (WIN32)
         ./src/SimulationEngine/simulationLocalStrange.cpp
         ./src/SimulationEngine/simulationController.cpp
         
-        #Serialization package
-        #./src/Serialization/smartWorldImporter.cpp
-
         #Tools
         ./src/Tools/base64.cpp
-        #./src/Tools/floatPrecision.cpp
 
         #ValueSpecifications package
         ./src/ValueSpecifications/valueSpecification.cpp
@@ -159,13 +125,8 @@ ELSE()
         #Models package
         ./include/Models/model.h
         ./src/Models/model.cpp
-        ./include/Models/modelPythonWrapper.h
-        ./src/Models/modelPythonWrapper.cpp
         ./include/Models/modelPermissions.h
         ./src/Models/modelPermissions.cpp
-        #
-        ./include/Models/Physics/bulletSimulation.h
-        ./src/Models/Physics/bulletSimulation.cpp
         
         #ModelAssignment package
         ./include/ModelAssignment/modelAssignment.h
@@ -199,13 +160,9 @@ ELSE()
         ./include/SimulationEngine/simulationController.h
         ./src/SimulationEngine/simulationController.cpp
         
-        #Serialization package
-        #./src/Serialization/smartWorldImporter.cpp
-
         #Tools
         ./include/Tools/base64.h
         ./src/Tools/base64.cpp
-        #./src/Tools/floatPrecision.cpp
 
         #ValueSpecifications package
         ./include/ValueSpecifications/valueSpecification.h

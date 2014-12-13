@@ -27,7 +27,7 @@ public:
 	
 protected:
 	virtual void worker(); //method that gets sent to the thread. all logic in here
-    virtual float _getTimeBeforeActions();
+    virtual double _getTimeBeforeActions();
 	
 private:
 	boost::shared_ptr<orpheus::communication::tcp_client> _masterClient;

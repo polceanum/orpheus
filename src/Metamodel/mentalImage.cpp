@@ -212,9 +212,9 @@ void MentalImage::printDiffTo(boost::shared_ptr<const MentalImage> img) const
             //btVector3 thatPos = img->_objectMap.at(img->_objectVector[i]).pos;
             //btVector3 diff = thisPos-thatPos;
             
-            btVector3 thisVel = _objectMap.at(_objectVector[i]).lvel;
-            btVector3 thatVel = img->_objectMap.at(img->_objectVector[i]).lvel;
-            btVector3 diff = thisVel-thatVel;
+            Eigen::Vector3d thisVel = _objectMap.at(_objectVector[i]).lvel;
+            Eigen::Vector3d thatVel = img->_objectMap.at(img->_objectVector[i]).lvel;
+            Eigen::Vector3d diff = thisVel-thatVel;
             std::cerr << "Diff " << i << ": " << diff.x() << " " << diff.y() << " " << diff.z() << " Speed(this): " << thisVel.x() << " " << thisVel.y() << " " << thisVel.z() << std::endl;
         }
     }
@@ -222,13 +222,13 @@ void MentalImage::printDiffTo(boost::shared_ptr<const MentalImage> img) const
 
 void MentalImage::printCorrespondenceTo(boost::shared_ptr<const MentalImage> img) const
 {
-    float cMatrix[size()][img->size()];
+    double cMatrix[size()][img->size()];
     int match[size()];
-    float matchDist[size()];
+    double matchDist[size()];
     
     for (int i=0; i<size(); ++i)
     {
-        float minDist = -1;
+        double minDist = -1;
         for (int j=0; j<img->size(); ++j)
         {
             cMatrix[i][j] = this->getObject(i).differenceTo(img->getObject(j));
@@ -276,13 +276,13 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     
     if (goodIndexes.size() == 0) return std::vector<boost::uuids::uuid>();
     
-    float cMatrix[size()][goodIndexes.size()];
+    double cMatrix[size()][goodIndexes.size()];
     int match[size()];
-    float matchDist[size()];
+    double matchDist[size()];
     
     for (size_t i=0; i<size(); ++i)
     {
-        float minDist = -1;
+        double minDist = -1;
         for (int j=0; j<goodIndexes.size(); ++j)
         {
             cMatrix[i][j] = this->getObject(i).differenceTo(img->getObject(goodIndexes[j]));
@@ -296,7 +296,7 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     }
     
     //mean
-    float mean = 0.0f;
+    double mean = 0.0;
     for (size_t i=0; i<size(); ++i)
     {
         mean += matchDist[i];
@@ -304,10 +304,10 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     mean /= size();
     
     //variance
-    float variance = 0.0f;
+    double variance = 0.0;
     for (size_t i=0; i<size(); ++i)
     {
-        float dif = matchDist[i]-mean;
+        double dif = matchDist[i]-mean;
         variance += dif*dif;
     }
     variance /= size();
@@ -331,9 +331,9 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     
     std::vector<boost::uuids::uuid> transferred;
     //standard deviation
-    float sigma = sqrt(variance);
-    //float threshold = mean+2*sigma;
-    float threshold = mean+sigma;
+    double sigma = sqrt(variance);
+    //double threshold = mean+2*sigma;
+    double threshold = mean+sigma;
     
     for (size_t i=0; i<size(); ++i)
     {

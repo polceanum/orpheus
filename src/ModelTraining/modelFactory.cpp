@@ -2,9 +2,6 @@
 
 #include <dlfcn.h>
 
-#include "Models/Physics/bulletSimulation.h"
-//#include "Models/KRLS/krls.h"
-
 namespace orpheus
 {
 namespace model_training
@@ -40,16 +37,6 @@ boost::shared_ptr<ModelFactory> ModelFactory::getInstance()
 
 boost::shared_ptr<orpheus::models::Model> ModelFactory::createModel(std::string type)
 {
-    //verify if model is implemented in ORPHEUS (native models)
-    if (type == "BulletPhysics")
-    {
-        return boost::shared_ptr<orpheus::models::Model>(new orpheus::models::BulletSimulation());
-    }
-    //else if (type == "KRLS")
-    //{
-    //    return boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    //}
-    
     //check if we have a dynamic library with this name -- no ? then try to load it
     if (_handleMap.find(type) == _handleMap.end())
     {

@@ -136,9 +136,9 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
             orpheus::simulation_engine::SimulationEngine::getInstance()->addSimulation(sim);
             
             //... test
-            float rnd = ((float)rand()/RAND_MAX);
-            sim->setMaxRunTime(5.0f+5.0f*rnd);
-            sim->setStepSize(/*_unifiedStepSize*/0.10f);
+            double rnd = ((double)rand()/RAND_MAX);
+            sim->setMaxRunTime(5.0+5.0*rnd);
+            sim->setStepSize(/*_unifiedStepSize*/0.10);
             sim->start();
         }
     }

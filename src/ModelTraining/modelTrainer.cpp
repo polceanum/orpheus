@@ -3,9 +3,6 @@
 #include <boost/uuid/uuid_io.hpp>
 
 #include "ValueSpecifications/valueSpecification.h"
-//#include "Models/Physics/bulletSimulation.h"
-//#include "Models/CLATemporal/claTemporal.h"
-//#include "Models/KRLS/krls.h"
 #include "ModelTraining/modelFactory.h"
 
 namespace orpheus

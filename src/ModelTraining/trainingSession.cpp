@@ -8,9 +8,9 @@ namespace model_training
 TrainingSession::TrainingSession() : _sessionId(boost::uuids::random_generator()())
 {
     _working = false;
-    //_stepSize = 0.01f;
-    _stepSize = 0.1f;
-    _currentError = std::numeric_limits<float>::max();
+    //_stepSize = 0.01;
+    _stepSize = 0.1;
+    _currentError = std::numeric_limits<double>::max();
     _modelsInitalized = false;
 }
 
@@ -58,7 +58,7 @@ void TrainingSession::destroy()
 	}
 }
 
-void TrainingSession::setStepSize(float s)
+void TrainingSession::setStepSize(double s)
 {
     _mutex.lock();
         _stepSize = s;
@@ -101,9 +101,9 @@ void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalIm
     _mutex.unlock();
 }
 
-float TrainingSession::getCurrentError()
+double TrainingSession::getCurrentError()
 {
-    float err = 0.0f;
+    double err = 0.0;
     _mutex.lock();
         err = _currentError;
     _mutex.unlock();
@@ -158,12 +158,12 @@ void TrainingSession::worker()
             //-----------------------------------------------------------------------------------------------------------------------------//
             //TESTING !!!!!!!!!!!!!!!!!
             
-            float cError = 0.0f;
+            double cError = 0.0;
             
             if (imgBegin && imgEnd)
             {
                 uint32_t msdiff = imgEnd->getZeroTime() - imgBegin->getZeroTime();
-                double dt = msdiff/1000.0f;
+                double dt = msdiff/1000.0;
                 
                 if (dt < 0.0001) continue;
                 

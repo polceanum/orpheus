@@ -1,8 +1,5 @@
 #include "SimulationEngine/simulationLocal.h"
 
-//test
-#include "Models/Physics/bulletSimulation.h"
-
 #include <boost/uuid/uuid_io.hpp>
 
 #include <iomanip>      // std::setprecision
@@ -15,11 +12,11 @@ namespace simulation_engine
 SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalImage> img) : Simulation()
 {
 	_working = false;
-    //_stepSize = 0.01f;
-    _stepSize = 0.1f;
-    _totalRunTime = 0.0f;
-    _maxRunTime = 0.0f;
-    _subscriberFeedInterval = 20.0f; //20ms default
+    //_stepSize = 0.01;
+    _stepSize = 0.1;
+    _totalRunTime = 0.0;
+    _maxRunTime = 0.0;
+    _subscriberFeedInterval = 20.0; //20ms default
     _simulationImage = img->copy();
     _modelsInitalized = false;
 }
@@ -70,26 +67,26 @@ void SimulationLocal::destroy()
     
     //std::cerr << "Destroying simulation. Total run time = " << getTotalRunTime() << std::endl;
     
-    _totalRunTime = 0.0f;
+    _totalRunTime = 0.0;
 }
 
-void SimulationLocal::setMaxRunTime(float seconds)
+void SimulationLocal::setMaxRunTime(double seconds)
 {
     _mutex.lock();
         _maxRunTime = seconds;
     _mutex.unlock();
 }
 
-float SimulationLocal::getMaxRunTime()
+double SimulationLocal::getMaxRunTime()
 {
-    float maxTime = 0.0f;
+    double maxTime = 0.0;
     _mutex.lock();
         maxTime = _maxRunTime;
     _mutex.unlock();
     return maxTime;
 }
 
-void SimulationLocal::setStepSize(float s)
+void SimulationLocal::setStepSize(double s)
 {
     _mutex.lock();
         _stepSize = s;
@@ -106,9 +103,9 @@ boost::shared_ptr<orpheus::metamodel::MentalImage> SimulationLocal::getMentalIma
     return img;
 }
 
-float SimulationLocal::getTotalRunTime()
+double SimulationLocal::getTotalRunTime()
 {
-    float runTime;
+    double runTime;
     _mutex.lock();
         runTime = _totalRunTime;
     _mutex.unlock();
@@ -219,11 +216,11 @@ void SimulationLocal::worker()
         
         //std::cerr << std::setprecision(10) << "Timediff: " << _maxRunTime-_totalRunTime << "/" << FLT_EPSILON*10 << std::endl;
         
-        if(_working && ((_maxRunTime == 0.0f) || (_maxRunTime-_totalRunTime > 0.00001)))
+        if(_working && ((_maxRunTime == 0.0) || (_maxRunTime-_totalRunTime > 0.00001)))
 		{
             boost::shared_ptr<orpheus::metamodel::MentalImage> backupSim = _simulationImage->copy();
             
-            float correctStepSize = _stepSize;
+            double correctStepSize = _stepSize;
             
             if (_maxRunTime-_totalRunTime < _stepSize)
             {
@@ -281,8 +278,8 @@ void SimulationLocal::worker()
         /*
         boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
         boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
-        std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << " at " << _simulationImage->getPassedMillis()/1000.0f << std::endl;
-        std::cerr << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << " vs " << (_simulationImage->getPassedMillis()/1000.0f) << std::endl;
+        std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << " at " << _simulationImage->getPassedMillis()/1000.0 << std::endl;
+        std::cerr << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << " vs " << (_simulationImage->getPassedMillis()/1000.0) << std::endl;
         */
         //boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
         boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
@@ -291,13 +288,13 @@ void SimulationLocal::worker()
 	}
     
     boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationLocalStartTime);
-    _totalProcessingTime = diff.total_milliseconds()/1000.0f;
+    _totalProcessingTime = diff.total_milliseconds()/1000.0;
     
     /*
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
     boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
-    std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << diff.total_milliseconds()/1000.0f << "s" << std::endl;
-    //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << std::endl;
+    std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << diff.total_milliseconds()/1000.0 << "s" << std::endl;
+    //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << std::endl;
     */
 }
 
@@ -305,25 +302,25 @@ bool SimulationLocal::_actionsAllowed()
 {
     //this will return false (and therefore inhibit actions) as long as the estimated processing time is greater than the current virtual time
     
-    float timeToWait = _getTimeBeforeActions();
+    double timeToWait = _getTimeBeforeActions();
     
-    if (timeToWait > 0.0f)
+    if (timeToWait > 0.0)
     {
-        return (timeToWait <= (_simulationImage->getPassedMillis()/1000.0f));
+        return (timeToWait <= (_simulationImage->getPassedMillis()/1000.0));
     }
     
     return false;
 }
 
-float SimulationLocal::_getTimeBeforeActions()
+double SimulationLocal::_getTimeBeforeActions()
 {
     boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
     boost::posix_time::time_duration diff = (now-_simulationLocalStartTime);
     
-    float estimatedTotalRuntime = (_maxRunTime*(diff.total_milliseconds()/1000.0f)/(_totalRunTime))*1.1f;
+    double estimatedTotalRuntime = (_maxRunTime*(diff.total_milliseconds()/1000.0)/(_totalRunTime))*1.1;
     
-    //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0f)/(_totalRunTime) << " at " << _simulationImage->getPassedMillis()/1000.0f << std::endl;
-    //std::cerr << "Estimated total runtime: " << estimatedTotalRuntime << " at " << _simulationImage->getPassedMillis()/1000.0f << std::endl;
+    //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << " at " << _simulationImage->getPassedMillis()/1000.0 << std::endl;
+    //std::cerr << "Estimated total runtime: " << estimatedTotalRuntime << " at " << _simulationImage->getPassedMillis()/1000.0 << std::endl;
     
     return estimatedTotalRuntime;
 }

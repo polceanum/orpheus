@@ -45,7 +45,7 @@ void Simulation::transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim)
     //std::cerr << "transferred " << _subscribers.size() << " clients" << std::endl;
 }
 
-float Simulation::getTotalProcessingTime() const //how much time did it really take to simulate ?
+double Simulation::getTotalProcessingTime() const //how much time did it really take to simulate ?
 {
     return _totalProcessingTime;
 }

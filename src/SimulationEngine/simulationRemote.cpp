@@ -56,14 +56,14 @@ void SimulationRemote::destroy()
 	
 }
 
-void SimulationRemote::setMaxRunTime(float seconds)
+void SimulationRemote::setMaxRunTime(double seconds)
 {
     
 }
 
-float SimulationRemote::getMaxRunTime()
+double SimulationRemote::getMaxRunTime()
 {
-    return 0.0f; //dummy
+    return 0.0; //dummy
 }
 
 void SimulationRemote::setZeroTime(uint32_t time)
@@ -71,7 +71,7 @@ void SimulationRemote::setZeroTime(uint32_t time)
     _simulationImage->setZeroTime(time);
 }
 
-void SimulationRemote::setStepSize(float s)
+void SimulationRemote::setStepSize(double s)
 {
     
 }
@@ -83,9 +83,9 @@ boost::shared_ptr<orpheus::metamodel::MentalImage> SimulationRemote::getMentalIm
     return img;
 }
 
-float SimulationRemote::getTotalRunTime()
+double SimulationRemote::getTotalRunTime()
 {
-    return 0.0f;//_totalRunTime;
+    return 0.0;//_totalRunTime;
 }
 
 bool SimulationRemote::isRunning()
@@ -133,7 +133,7 @@ void SimulationRemote::setFinished()
 
 void SimulationRemote::setGoalAchieved(bool g)
 {
-    _goal->setSatisfaction((g)?1.0f:0.0f); //TODO: improve later
+    _goal->setSatisfaction((g)?1.0:0.0); //TODO: improve later
 }
 
 void SimulationRemote::deserializeSimulationControllerHistory(std::string &str)
