@@ -30,6 +30,8 @@ public:
     Eigen::Quaterniond rot; //rotation
     Eigen::Vector3d lvel; //linear velocity
     Eigen::Vector3d avel; //angular velocity
+    Eigen::Vector3d force; //force
+    Eigen::Vector3d torque; //torque
     
     //MentalEntity copy();
     std::string toString();

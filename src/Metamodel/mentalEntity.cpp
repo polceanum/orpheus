@@ -19,6 +19,8 @@ MentalEntity::MentalEntity() : id(boost::uuids::random_generator()())
     rot = Eigen::Quaterniond(1.0, 0.0, 0.0, 0.0);
     lvel = Eigen::Vector3d(0.0, 0.0, 0.0);
     avel = Eigen::Vector3d(0.0, 0.0, 0.0);
+    force = Eigen::Vector3d(0.0, 0.0, 0.0);
+    torque = Eigen::Vector3d(0.0, 0.0, 0.0);
 }
 
 MentalEntity::~MentalEntity()
@@ -36,7 +38,9 @@ std::string MentalEntity::toString()
     serialObj += boost::lexical_cast<std::string>(pos.x())+":"+boost::lexical_cast<std::string>(pos.y())+":"+boost::lexical_cast<std::string>(pos.z())+":";
     serialObj += boost::lexical_cast<std::string>(rot.w())+":"+boost::lexical_cast<std::string>(rot.x())+":"+boost::lexical_cast<std::string>(rot.y())+":"+boost::lexical_cast<std::string>(rot.z())+":";
     serialObj += boost::lexical_cast<std::string>(lvel.x())+":"+boost::lexical_cast<std::string>(lvel.y())+":"+boost::lexical_cast<std::string>(lvel.z())+":";
-    serialObj += boost::lexical_cast<std::string>(avel.x())+":"+boost::lexical_cast<std::string>(avel.y())+":"+boost::lexical_cast<std::string>(avel.z());
+    serialObj += boost::lexical_cast<std::string>(avel.x())+":"+boost::lexical_cast<std::string>(avel.y())+":"+boost::lexical_cast<std::string>(avel.z())+":";
+    serialObj += boost::lexical_cast<std::string>(force.x())+":"+boost::lexical_cast<std::string>(force.y())+":"+boost::lexical_cast<std::string>(force.z())+":";
+    serialObj += boost::lexical_cast<std::string>(torque.x())+":"+boost::lexical_cast<std::string>(torque.y())+":"+boost::lexical_cast<std::string>(torque.z());
     return base64_encode(serialObj);
 }
 
@@ -72,6 +76,12 @@ void MentalEntity::fromString(const std::string &str)
             case 16: avel[0]=(atof(tok.c_str())); break;
             case 17: avel[1]=(atof(tok.c_str())); break;
             case 18: avel[2]=(atof(tok.c_str())); break;
+            case 19: force[0]=(atof(tok.c_str())); break;
+            case 20: force[1]=(atof(tok.c_str())); break;
+            case 21: force[2]=(atof(tok.c_str())); break;
+            case 22: torque[0]=(atof(tok.c_str())); break;
+            case 23: torque[1]=(atof(tok.c_str())); break;
+            case 24: torque[2]=(atof(tok.c_str())); break;
         }
 
         slot++;
