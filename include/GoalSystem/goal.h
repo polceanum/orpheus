@@ -20,12 +20,12 @@ public:
     virtual void update(boost::shared_ptr<const orpheus::metamodel::MentalImage>) = 0;
     //----------------------------------------------------------------------//
     
-    virtual bool isSatisfied();
+    virtual bool isSatisfied() const;
     virtual void setSatisfactionThreshold(double);
     virtual void setSatisfaction(double);
-    virtual double getSatisfaction();
+    virtual double getSatisfaction() const;
     
-    virtual bool requestsAbortSimulation();
+    virtual bool requestsAbortSimulation() const;
     
 	
 protected:

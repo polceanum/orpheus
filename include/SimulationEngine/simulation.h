@@ -28,6 +28,7 @@ public:
     virtual void setMaxRunTime(double)=0;
     virtual double getMaxRunTime()=0;
     virtual void setZeroTime(uint32_t) = 0;
+    virtual uint32_t getZeroTime() = 0;
 	
     virtual void setStepSize(double) = 0;
     
@@ -37,10 +38,12 @@ public:
     virtual bool isRunning()=0; //whether or not the thread is working
     
     virtual void addSimulationController(boost::shared_ptr<SimulationController>)=0;
+    virtual std::vector<boost::shared_ptr<SimulationController> > getSimulationControllers()=0;
     virtual std::vector<orpheus::value_specifications::ValueBag> getSimulationControllerHistory(std::string tag) = 0;
     
-    virtual void setGoal(boost::shared_ptr<orpheus::goal_system::Goal>)=0;
-    virtual boost::shared_ptr<orpheus::goal_system::Goal> accessGoal()=0;
+    virtual void setGoal(boost::shared_ptr<orpheus::goal_system::Goal>);
+    virtual boost::shared_ptr<orpheus::goal_system::Goal> accessGoal();
+    virtual boost::shared_ptr<const orpheus::goal_system::Goal> getGoal() const;
     
     virtual boost::shared_ptr<orpheus::models::Model> getModelsFor(boost::uuids::uuid)=0;
     //------------------------------------------------------------------//
@@ -69,6 +72,8 @@ protected:
     boost::uuids::uuid _simulationId; //unique simulation identifier
     
     double _totalProcessingTime;
+    
+    boost::shared_ptr<orpheus::goal_system::Goal> _goal;
     
 private:
     std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _subscribers;

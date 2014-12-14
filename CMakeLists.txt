@@ -159,6 +159,12 @@ ELSE()
         ./src/SimulationEngine/simulationLocalStrange.cpp
         ./include/SimulationEngine/simulationController.h
         ./src/SimulationEngine/simulationController.cpp
+        ./include/SimulationEngine/actionSynthesizer.h
+        ./src/SimulationEngine/actionSynthesizer.cpp
+        ./include/SimulationEngine/synthesizerPolicy.h
+        ./src/SimulationEngine/synthesizerPolicy.cpp
+        ./include/SimulationEngine/synthesizerPolicyDefault.h
+        ./src/SimulationEngine/synthesizerPolicyDefault.cpp
         
         #Tools
         ./include/Tools/base64.h

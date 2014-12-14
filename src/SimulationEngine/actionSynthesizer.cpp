@@ -1,0 +1,170 @@
+#include "SimulationEngine/actionSynthesizer.h"
+
+#include "SimulationEngine/simulationEngine.h"
+#include "ValueSpecifications/valueSpecification.h"
+
+#include <boost/uuid/uuid_io.hpp>
+
+namespace orpheus
+{
+namespace simulation_engine
+{
+
+ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _tag(tag), _policy(policy)
+{
+    
+}
+
+ActionSynthesizer::~ActionSynthesizer()
+{
+    
+}
+
+void ActionSynthesizer::manageSimulation(boost::shared_ptr<Simulation> sim)
+{
+    _mutex.lock();
+        std::vector<boost::shared_ptr<SimulationController> > controllers = sim->getSimulationControllers();
+        for (std::size_t i=0; i<controllers.size(); ++i)
+        {
+            controllers[i]->transferParameterHistory(_actions, sim->getZeroTime());
+        }
+    _mutex.unlock();
+    
+    SimulationEngine::getInstance()->addSimulation(sim);
+    sim->start();
+    
+    _mutex.lock();
+        _simulations.push_back(sim);
+    _mutex.unlock();
+}
+
+std::vector<orpheus::value_specifications::ValueBag> ActionSynthesizer::getActionsToPerform()
+{
+    std::vector<orpheus::value_specifications::ValueBag> acts;
+    _mutex.lock();
+        for (std::size_t i=0; i<_actions.size(); ++i)
+        {
+            orpheus::value_specifications::ValueBag copy = _actions[i].copy();
+            acts.push_back(copy);
+        }
+    _mutex.unlock();
+    return acts;
+}
+
+void ActionSynthesizer::clearOldActions(uint32_t now)
+{
+    _mutex.lock();
+        for (std::size_t i=0; i<_actions.size(); ++i)
+        {
+            if (_actions[i].content()["realtimestamp"]->asLongLong() < now)
+            {
+                _actions.erase(_actions.begin()+i);
+                i--;
+            }
+            else
+            {
+                break;
+            }
+        }
+    _mutex.unlock();
+}
+
+void ActionSynthesizer::clearAllActions()
+{
+    _mutex.lock();
+        _actions.clear();
+    _mutex.unlock();
+}
+
+void ActionSynthesizer::start()
+{
+    bool working = false;
+	_mutex.lock();
+        working = _working;
+    _mutex.unlock();
+    
+    if (!working)
+    {
+        _working = true;
+        _thread = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&ActionSynthesizer::worker, shared_from_this())));
+    }
+    else
+    {
+        std::cerr << "Cannot start thread: already running" << std::endl;
+    }
+}
+
+void ActionSynthesizer::stop()
+{
+	_mutex.lock();
+		_working = false;
+	_mutex.unlock();
+	if (_thread)
+	{
+		_thread->join();
+	}
+}
+
+void ActionSynthesizer::worker()
+{
+    while (_working)
+    {
+        if (_mutex.try_lock())
+        {
+            bool actionsChanged = false;
+            
+            //loop through all and select a best one
+            double bestScore = 0.0;
+            boost::shared_ptr<Simulation> bestSimulation;
+            std::vector<boost::uuids::uuid> toRemove;
+            for (unsigned int i=0; i<_simulations.size(); ++i)
+            {
+                if ((_simulations[i]->isRunning()) && !(_simulations[i]->isInvalid())) continue;
+                
+                if (!_simulations[i]->isInvalid())
+                {
+                    if (_simulations[i]->getGoal()->getSatisfaction() > bestScore)
+                    {
+                        bestScore = _simulations[i]->getGoal()->getSatisfaction();
+                        bestSimulation = _simulations[i];
+                    }
+                }
+                
+                toRemove.push_back(_simulations[i]->getId());
+                
+                //remove from private list, they are not needed anymore
+                _simulations.erase(_simulations.begin()+i);
+                i--;
+            }
+            
+            //apply policy on the best one
+            if (bestSimulation)
+            {
+                //apply policy to modify future action sequence
+                actionsChanged = _policy->apply(bestSimulation, _tag, _actions);
+            }
+            
+            //remove all in the list
+            for (std::size_t i=0; i<toRemove.size(); ++i)
+            {
+                //dispose of simulation
+                SimulationEngine::getInstance()->removeSimulationNow(toRemove[i]);
+            }
+            
+            if (actionsChanged)
+            {
+                for (unsigned int i=0; i<_simulations.size(); ++i)
+                {
+                    _simulations[i]->setInvalid(true);
+                }
+            }
+            
+            _mutex.unlock();
+        }
+        
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
+    }
+}
+
+}
+}

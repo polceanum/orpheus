@@ -99,5 +99,20 @@ boost::uuids::uuid Simulation::getId()
     return _simulationId;
 }
 
+void Simulation::setGoal(boost::shared_ptr<orpheus::goal_system::Goal> goal)
+{
+    _goal = goal;
+}
+
+boost::shared_ptr<orpheus::goal_system::Goal> Simulation::accessGoal()
+{
+    return _goal;
+}
+
+boost::shared_ptr<const orpheus::goal_system::Goal> Simulation::getGoal() const
+{
+    return _goal;
+}
+
 }
 }

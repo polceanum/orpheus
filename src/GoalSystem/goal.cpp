@@ -15,7 +15,7 @@ Goal::~Goal()
 	
 }
 
-bool Goal::isSatisfied()
+bool Goal::isSatisfied() const
 {
     return (_satisfaction > _satisfactionThreshold);
 }
@@ -30,12 +30,12 @@ void Goal::setSatisfaction(double s)
     _satisfaction = s;
 }
 
-double Goal::getSatisfaction()
+double Goal::getSatisfaction() const
 {
     return _satisfaction;
 }
 
-bool Goal::requestsAbortSimulation()
+bool Goal::requestsAbortSimulation() const
 {
     return _abortSimulation;
 }

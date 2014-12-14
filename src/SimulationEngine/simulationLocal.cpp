@@ -119,6 +119,15 @@ void SimulationLocal::setZeroTime(uint32_t time)
     _mutex.unlock();
 }
 
+uint32_t SimulationLocal::getZeroTime()
+{
+    uint32_t time;
+    _mutex.lock();
+        time = _simulationImage->getZeroTime();
+    _mutex.unlock();
+    return time;
+}
+
 bool SimulationLocal::isRunning()
 {
     bool running = true;
@@ -137,6 +146,11 @@ void SimulationLocal::addSimulationController(boost::shared_ptr<SimulationContro
     _mutex.unlock();
 }
 
+std::vector<boost::shared_ptr<SimulationController> > SimulationLocal::getSimulationControllers() //not thread safe
+{
+    return _simulationControllers;
+}
+
 std::vector<orpheus::value_specifications::ValueBag> SimulationLocal::getSimulationControllerHistory(std::string tag)
 {
     std::vector<orpheus::value_specifications::ValueBag> history;
@@ -152,16 +166,6 @@ std::vector<orpheus::value_specifications::ValueBag> SimulationLocal::getSimulat
     }
     
     return history;
-}
-
-void SimulationLocal::setGoal(boost::shared_ptr<orpheus::goal_system::Goal> goal)
-{
-    _goal = goal;
-}
-
-boost::shared_ptr<orpheus::goal_system::Goal> SimulationLocal::accessGoal()
-{
-    return _goal;
 }
 
 void SimulationLocal::addModel(boost::shared_ptr<orpheus::models::Model> model) //not thread safe !
