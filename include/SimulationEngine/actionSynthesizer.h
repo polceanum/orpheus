@@ -49,9 +49,12 @@ private:
 	//cross-thread variables
 	bool _working;
     std::vector<orpheus::value_specifications::ValueBag> _actions;
+    bool _actionsSubmittedFromMainThread;
     std::vector<boost::shared_ptr<Simulation> > _simulations;
+    bool _clearSimulations;
     
     //thread only
+    std::vector<orpheus::value_specifications::ValueBag> _threadActions;
     boost::shared_ptr<SynthesizerPolicy> _policy;
 };
 

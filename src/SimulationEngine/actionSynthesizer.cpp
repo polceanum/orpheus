@@ -10,7 +10,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _tag(tag), _policy(policy)
+ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _tag(tag), _policy(policy), _clearSimulations(false), _actionsSubmittedFromMainThread(false)
 {
     
 }
@@ -23,13 +23,14 @@ ActionSynthesizer::~ActionSynthesizer()
 void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions)
 {
     clearAllSimulations();
-    clearAllActions();
     _mutex.lock();
+        _actions.clear();
         for (std::size_t i=0; i<actions.size(); ++i)
         {
             orpheus::value_specifications::ValueBag copy = actions[i].copy();
             _actions.push_back(copy);
         }
+        _actionsSubmittedFromMainThread = true;
     _mutex.unlock();
 }
 
@@ -101,27 +102,13 @@ void ActionSynthesizer::clearAllActions()
 void ActionSynthesizer::clearAllSimulations()
 {
     _mutex.lock();
-        std::vector<boost::uuids::uuid> toRemove;
-        for (std::size_t i=0; i<_simulations.size(); ++i)
-        {
-            toRemove.push_back(_simulations[i]->getId());
-        }
-        _simulations.clear();
-        for (std::size_t i=0; i<toRemove.size(); ++i)
-        {
-            SimulationEngine::getInstance()->removeSimulationNow(toRemove[i]);
-        }
+        _clearSimulations = true;
     _mutex.unlock();
 }
 
 void ActionSynthesizer::start()
 {
-    bool working = false;
-	_mutex.lock();
-        working = _working;
-    _mutex.unlock();
-    
-    if (!working)
+    if (!_working)
     {
         _working = true;
         _thread = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&ActionSynthesizer::worker, shared_from_this())));
@@ -134,9 +121,7 @@ void ActionSynthesizer::start()
 
 void ActionSynthesizer::stop()
 {
-	_mutex.lock();
-		_working = false;
-	_mutex.unlock();
+	_working = false;
 	if (_thread)
 	{
 		_thread->join();
@@ -147,58 +132,97 @@ void ActionSynthesizer::worker()
 {
     while (_working)
     {
-        if (_mutex.try_lock())
+        bool clearSimulations = false;
+        _mutex.lock();
+            clearSimulations = _clearSimulations;
+            _clearSimulations = false;
+        _mutex.unlock();
+        
+        if (clearSimulations)
         {
-            bool actionsChanged = false;
-            
-            //loop through all and select a best one
-            double bestScore = 0.0;
-            boost::shared_ptr<Simulation> bestSimulation;
             std::vector<boost::uuids::uuid> toRemove;
-            for (unsigned int i=0; i<_simulations.size(); ++i)
+            for (std::size_t i=0; i<_simulations.size(); ++i)
             {
-                if ((_simulations[i]->isRunning()) && !(_simulations[i]->isInvalid())) continue;
-                
-                if (!_simulations[i]->isInvalid())
-                {
-                    if (_simulations[i]->getGoal()->getSatisfaction() > bestScore)
-                    {
-                        bestScore = _simulations[i]->getGoal()->getSatisfaction();
-                        bestSimulation = _simulations[i];
-                    }
-                }
-                
                 toRemove.push_back(_simulations[i]->getId());
-                
-                //remove from private list, they are not needed anymore
-                _simulations.erase(_simulations.begin()+i);
-                i--;
             }
-            
-            //apply policy on the best one
-            if (bestSimulation)
-            {
-                //apply policy to modify future action sequence
-                actionsChanged = _policy->apply(bestSimulation, _tag, _actions);
-            }
-            
-            //remove all in the list
+            _simulations.clear();
             for (std::size_t i=0; i<toRemove.size(); ++i)
             {
-                //dispose of simulation
                 SimulationEngine::getInstance()->removeSimulationNow(toRemove[i]);
             }
             
-            if (actionsChanged)
+            _clearSimulations = false;
+        }
+        
+        _threadActions.clear();
+        _mutex.lock();
+            for (std::size_t i=0; i<_actions.size(); ++i)
             {
-                for (unsigned int i=0; i<_simulations.size(); ++i)
+                _threadActions.push_back(_actions[i].copy());
+            }
+        _mutex.unlock();
+        
+        
+        bool actionsChanged = false;
+        
+        //loop through all and select a best one
+        double bestScore = 0.0;
+        boost::shared_ptr<Simulation> bestSimulation;
+        std::vector<boost::uuids::uuid> toRemove;
+        for (unsigned int i=0; i<_simulations.size(); ++i)
+        {
+            if ((_simulations[i]->isRunning()) && !(_simulations[i]->isInvalid())) continue;
+            
+            if (!_simulations[i]->isInvalid())
+            {
+                if (_simulations[i]->getGoal()->getSatisfaction() > bestScore)
                 {
-                    _simulations[i]->setInvalid(true);
+                    bestScore = _simulations[i]->getGoal()->getSatisfaction();
+                    bestSimulation = _simulations[i];
                 }
             }
             
-            _mutex.unlock();
+            toRemove.push_back(_simulations[i]->getId());
+            
+            //remove from private list, they are not needed anymore
+            _simulations.erase(_simulations.begin()+i);
+            i--;
         }
+        
+        //apply policy on the best one
+        if (bestSimulation)
+        {
+            //apply policy to modify future action sequence
+            actionsChanged = _policy->apply(bestSimulation, _tag, _threadActions);
+        }
+        
+        //remove all in the list
+        for (std::size_t i=0; i<toRemove.size(); ++i)
+        {
+            //dispose of simulation
+            SimulationEngine::getInstance()->removeSimulationNow(toRemove[i]);
+        }
+        
+        if (actionsChanged)
+        {
+            for (unsigned int i=0; i<_simulations.size(); ++i)
+            {
+                _simulations[i]->setInvalid(true);
+            }
+        }
+        
+        _mutex.lock();
+            if (!_actionsSubmittedFromMainThread)
+            {
+                _actions.clear();
+                for (std::size_t i=0; i<_threadActions.size(); ++i)
+                {
+                    _actions.push_back(_threadActions[i].copy());
+                }
+            }
+            _actionsSubmittedFromMainThread = false;
+        _mutex.unlock();
+        
         
         boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
     }
