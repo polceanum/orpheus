@@ -20,12 +20,16 @@ public:
     ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy>);
 	virtual ~ActionSynthesizer();
 	
+    void setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions);
+    
 	void manageSimulation(boost::shared_ptr<Simulation>);
     
     std::vector<orpheus::value_specifications::ValueBag> getActionsToPerform();
+    std::size_t getNumberOfActionsToPerform();
     
     void clearOldActions(uint32_t now);
     void clearAllActions();
+    void clearAllSimulations();
     
     virtual void start();
 	virtual void stop();

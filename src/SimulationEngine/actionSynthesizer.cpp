@@ -20,6 +20,19 @@ ActionSynthesizer::~ActionSynthesizer()
     
 }
 
+void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions)
+{
+    clearAllSimulations();
+    clearAllActions();
+    _mutex.lock();
+        for (std::size_t i=0; i<actions.size(); ++i)
+        {
+            orpheus::value_specifications::ValueBag copy = actions[i].copy();
+            _actions.push_back(copy);
+        }
+    _mutex.unlock();
+}
+
 void ActionSynthesizer::manageSimulation(boost::shared_ptr<Simulation> sim)
 {
     _mutex.lock();
@@ -36,6 +49,15 @@ void ActionSynthesizer::manageSimulation(boost::shared_ptr<Simulation> sim)
     _mutex.lock();
         _simulations.push_back(sim);
     _mutex.unlock();
+}
+
+std::size_t ActionSynthesizer::getNumberOfActionsToPerform()
+{
+    std::size_t nr;
+    _mutex.lock();
+        nr = _actions.size();
+    _mutex.unlock();
+    return nr;
 }
 
 std::vector<orpheus::value_specifications::ValueBag> ActionSynthesizer::getActionsToPerform()
@@ -73,6 +95,22 @@ void ActionSynthesizer::clearAllActions()
 {
     _mutex.lock();
         _actions.clear();
+    _mutex.unlock();
+}
+
+void ActionSynthesizer::clearAllSimulations()
+{
+    _mutex.lock();
+        std::vector<boost::uuids::uuid> toRemove;
+        for (std::size_t i=0; i<_simulations.size(); ++i)
+        {
+            toRemove.push_back(_simulations[i]->getId());
+        }
+        _simulations.clear();
+        for (std::size_t i=0; i<toRemove.size(); ++i)
+        {
+            SimulationEngine::getInstance()->removeSimulationNow(toRemove[i]);
+        }
     _mutex.unlock();
 }
 
