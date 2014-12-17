@@ -22,8 +22,8 @@ ActionSynthesizer::~ActionSynthesizer()
 
 void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions)
 {
-    clearAllSimulations();
     _mutex.lock();
+        _clearSimulations = true;
         _actions.clear();
         for (std::size_t i=0; i<actions.size(); ++i)
         {
@@ -42,12 +42,10 @@ void ActionSynthesizer::manageSimulation(boost::shared_ptr<Simulation> sim)
         {
             controllers[i]->transferParameterHistory(_actions, sim->getZeroTime());
         }
-    _mutex.unlock();
-    
-    SimulationEngine::getInstance()->addSimulation(sim);
-    sim->start();
-    
-    _mutex.lock();
+        
+        SimulationEngine::getInstance()->addSimulation(sim);
+        sim->start();
+        
         _simulations.push_back(sim);
     _mutex.unlock();
 }
