@@ -5,13 +5,9 @@ namespace orpheus
 namespace model_training
 {
 
-TrainingSession::TrainingSession() : _sessionId(boost::uuids::random_generator()())
+TrainingSession::TrainingSession() : _sessionId(boost::uuids::random_generator()()), _working(false), _stepSize(0.1), _modelsInitalized(false)
 {
-    _working = false;
-    //_stepSize = 0.01;
-    _stepSize = 0.1;
     _currentError = std::numeric_limits<double>::max();
-    _modelsInitalized = false;
 }
 
 TrainingSession::~TrainingSession()
@@ -34,7 +30,7 @@ void TrainingSession::start()
     }
     else
     {
-        std::cerr << "Cannot start thread: already running" << std::endl;
+        std::cerr << "TrainingSession: Cannot start thread: already running" << std::endl;
     }
 }
 

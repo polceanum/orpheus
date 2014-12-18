@@ -10,7 +10,7 @@ namespace orpheus
 namespace simulation_engine
 {
 
-ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _tag(tag), _policy(policy), _clearSimulations(false), _actionsSubmittedFromMainThread(false)
+ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _working(false), _tag(tag), _policy(policy), _clearSimulations(false), _actionsSubmittedFromMainThread(false)
 {
     
 }
@@ -106,14 +106,19 @@ void ActionSynthesizer::clearAllSimulations()
 
 void ActionSynthesizer::start()
 {
-    if (!_working)
+    bool working = false;
+    _mutex.lock();
+        working = _working;
+    _mutex.unlock();
+        
+    if (!working)
     {
         _working = true;
         _thread = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&ActionSynthesizer::worker, shared_from_this())));
     }
     else
     {
-        std::cerr << "Cannot start thread: already running" << std::endl;
+        std::cerr << "ActionSynthesizer: Cannot start thread: already running" << std::endl;
     }
 }
 
@@ -173,7 +178,7 @@ void ActionSynthesizer::worker()
             
             if (!_simulations[i]->isInvalid())
             {
-                if (_simulations[i]->getGoal()->getSatisfaction() > bestScore)
+                if (_simulations[i]->getGoal() && (_simulations[i]->getGoal()->getSatisfaction() > bestScore))
                 {
                     bestScore = _simulations[i]->getGoal()->getSatisfaction();
                     bestSimulation = _simulations[i];

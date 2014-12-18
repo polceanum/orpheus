@@ -25,7 +25,7 @@ public:
     uint32_t getPassedMillis();
     uint32_t getCurrentVirtualTime() const;
     
-    void addObject(MentalEntity);
+    void addObject(const MentalEntity &);
     void removeObject(boost::uuids::uuid);
     
     MentalEntity& accessObject(std::size_t);

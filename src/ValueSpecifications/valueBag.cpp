@@ -74,8 +74,6 @@ ValueBag ValueBag::copy() const
     std::map<std::string, boost::shared_ptr<ValueSpecification> >::const_iterator it;
     for (it = _contents.begin(); it != _contents.end(); ++it)
     {
-        std::string vs = base64_encode(it->first)+":"+((it->second)->toString());
-        
         bag._contents[it->first] = (it->second)->copy();
     }
     

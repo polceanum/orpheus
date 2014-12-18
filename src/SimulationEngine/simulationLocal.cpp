@@ -41,7 +41,7 @@ void SimulationLocal::start()
     }
     else
     {
-        std::cerr << "Cannot start thread: already running" << std::endl;
+        std::cerr << "SimulationLocal: Cannot start thread: already running" << std::endl;
     }
 }
 

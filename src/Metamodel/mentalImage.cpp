@@ -47,11 +47,12 @@ uint32_t MentalImage::getCurrentVirtualTime() const
     return (_zeroTime+_passedMillis);
 }
 
-void MentalImage::addObject(MentalEntity po)
+void MentalImage::addObject(const MentalEntity &po)
 {
     //_objects.push_back(po);
     _objectVector.push_back(po.id);
-    _objectMap[po.id] = po;
+    //_objectMap[po.id] = po;
+    _objectMap.insert ( std::pair<boost::uuids::uuid, MentalEntity>(po.id, po) );
 }
 
 void MentalImage::removeObject(boost::uuids::uuid id)

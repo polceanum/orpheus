@@ -73,7 +73,6 @@ protected:
     boost::posix_time::ptime _lastSubscriptionFeed;
     boost::posix_time::ptime _simulationLocalStartTime;
     double _controllerTime;
-    double lastTimeRatios[5];
 	
 private:
 	
