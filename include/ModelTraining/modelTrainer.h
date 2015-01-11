@@ -29,7 +29,7 @@ public:
     boost::shared_ptr<TrainingSession> accessSession(boost::uuids::uuid);
 	std::size_t size();
     
-    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>);
+    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>, orpheus::value_specifications::ValueBag&);
     
     std::vector<boost::shared_ptr<orpheus::models::Model> > getBestTrainedModelSet();
     
@@ -48,6 +48,7 @@ private:
     boost::shared_ptr<boost::thread> _evidenceMan;
     boost::mutex _evidenceMutex;
     std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidence;
+    std::vector<orpheus::value_specifications::ValueBag> _evidenceParams;
     void _manageEvidence();
     
     //garbage collection

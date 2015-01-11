@@ -17,12 +17,12 @@ IntSpecification::~IntSpecification()
     
 }
 
-std::string IntSpecification::asString()
+std::string IntSpecification::asString() const
 {
     return boost::lexical_cast<std::string>(_value);
 }
 
-int IntSpecification::asInt()
+int IntSpecification::asInt() const
 {
     return _value;
 }

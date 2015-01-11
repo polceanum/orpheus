@@ -67,6 +67,18 @@ std::map<std::string, boost::shared_ptr<ValueSpecification> >& ValueBag::content
     return _contents;
 }
 
+bool ValueBag::contains(std::string key) const
+{
+    return (_contents.find(key) != _contents.end());
+}
+
+boost::shared_ptr<const ValueSpecification> ValueBag::get(std::string key) const
+{
+    if (contains(key)) return _contents.at(key);
+    
+    return boost::shared_ptr<ValueSpecification>();
+}
+
 ValueBag ValueBag::copy() const
 {
     ValueBag bag;
@@ -78,6 +90,15 @@ ValueBag ValueBag::copy() const
     }
     
     return bag;
+}
+
+void ValueBag::setValuesFrom(const ValueBag &bag)
+{
+    std::map<std::string, boost::shared_ptr<ValueSpecification> >::const_iterator it;
+    for (it = bag._contents.begin(); it != bag._contents.end(); ++it)
+    {
+        _contents[it->first] = (it->second)->copy();
+    }
 }
 
 }

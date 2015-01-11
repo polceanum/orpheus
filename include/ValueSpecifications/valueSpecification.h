@@ -15,12 +15,12 @@ public:
     ValueSpecification();
     virtual ~ValueSpecification();
     
-    virtual std::string asString()=0;
-    virtual bool asBool();
-    virtual int asInt();
-    virtual long long asLongLong();
-    virtual float asFloat();
-    virtual double asDouble();
+    virtual std::string asString() const = 0;
+    virtual bool asBool() const;
+    virtual int asInt() const;
+    virtual long long asLongLong() const;
+    virtual float asFloat() const;
+    virtual double asDouble() const;
     //etc...
     
     virtual boost::shared_ptr<ValueSpecification> copy() const = 0;
@@ -33,7 +33,7 @@ public:
     static boost::shared_ptr<ValueSpecification> String(std::string);
     
     //serialization purpose
-    std::string toString();
+    std::string toString() const;
     static boost::shared_ptr<ValueSpecification> fromString(const std::string &);
     
 protected:

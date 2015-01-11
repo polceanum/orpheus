@@ -17,8 +17,8 @@ public:
     LongLongSpecification(long long val=0ll);
     virtual ~LongLongSpecification();
     
-    virtual std::string asString();
-    virtual long long asLongLong(); //direct method
+    virtual std::string asString() const;
+    virtual long long asLongLong() const; //direct method
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

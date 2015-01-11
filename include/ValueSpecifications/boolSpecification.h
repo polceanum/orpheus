@@ -17,8 +17,8 @@ public:
     BoolSpecification(bool val=false);
     virtual ~BoolSpecification();
     
-    virtual std::string asString();
-    virtual bool asBool(); //direct method
+    virtual std::string asString() const;
+    virtual bool asBool() const; //direct method
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

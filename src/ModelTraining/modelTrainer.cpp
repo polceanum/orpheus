@@ -14,47 +14,7 @@ boost::shared_ptr<ModelTrainer> ModelTrainer::_instance;
 
 ModelTrainer::ModelTrainer() //private
 {
-    //testing
-    //boost::shared_ptr<TrainingSession> sess = boost::shared_ptr<TrainingSession>(new TrainingSession());
     
-    //boost::shared_ptr<orpheus::models::Model> physics = ModelFactory::getInstance()->createModel("BulletPhysics"); //boost::shared_ptr<orpheus::models::BulletSimulation>(new orpheus::models::BulletSimulation());
-    //sess->addModel(physics);
-    /*
-    boost::shared_ptr<orpheus::models::CLATemporal> claTemporalx = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
-    claTemporalx->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vx");
-    sess->addModel(claTemporalx);
-    
-    boost::shared_ptr<orpheus::models::CLATemporal> claTemporaly = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
-    claTemporaly->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vy");
-    sess->addModel(claTemporaly);
-    
-    boost::shared_ptr<orpheus::models::CLATemporal> claTemporalz = boost::shared_ptr<orpheus::models::CLATemporal>(new orpheus::models::CLATemporal());
-    claTemporalz->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vz");
-    sess->addModel(claTemporalz);
-    */
-    
-    /*
-    boost::shared_ptr<orpheus::models::Model> krlsX = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    krlsX->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vx");
-    sess->addModel(krlsX);
-    
-    boost::shared_ptr<orpheus::models::Model> krlsY = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    krlsY->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vy");
-    sess->addModel(krlsY);
-    
-    boost::shared_ptr<orpheus::models::Model> krlsZ = ModelFactory::getInstance()->createModel("KRLS"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    krlsZ->accessParameters().content()["resultField"] = orpheus::value_specifications::ValueSpecification::String("vz");
-    sess->addModel(krlsZ);
-    */
-    
-    //boost::shared_ptr<orpheus::models::Model> fann = ModelFactory::getInstance()->createModel("OFANN"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    //sess->addModel(fann);
-    
-    //boost::shared_ptr<orpheus::models::Model> otl = ModelFactory::getInstance()->createModel("OOTL"); //boost::shared_ptr<orpheus::models::KRLSController>(new orpheus::models::KRLSController());
-    //sess->addModel(otl);
-    
-    //sess->start();
-    //addSession(sess);
 }
 
 ModelTrainer::~ModelTrainer()
@@ -67,10 +27,11 @@ std::vector<boost::shared_ptr<orpheus::models::Model> > ModelTrainer::getBestTra
     return _sessions[0]->getModelSet(); // :)
 }
 
-void ModelTrainer::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
+void ModelTrainer::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img, value_specifications::ValueBag &params)
 {
     _evidenceMutex.lock();
-        _evidence.push_back(img);
+        _evidence.push_back(img->copy());
+        _evidenceParams.push_back(params.copy());
     _evidenceMutex.unlock();
 }
 
@@ -182,10 +143,11 @@ void ModelTrainer::_manageEvidence()
                 _sessionMutex.lock();
                 for (int i=0; i<_sessions.size(); ++i)
                 {
-                    _sessions[i]->addEvidence(_evidence[0]);
+                    _sessions[i]->addEvidence(_evidence[0], _evidenceParams[0]);
                 }
                 _sessionMutex.unlock();
                 _evidence.erase(_evidence.begin());
+                _evidenceParams.erase(_evidenceParams.begin());
             }
             _evidenceMutex.unlock();
         }

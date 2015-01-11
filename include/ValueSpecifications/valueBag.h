@@ -19,7 +19,12 @@ public:
     virtual ~ValueBag();
     
     std::map<std::string, boost::shared_ptr<ValueSpecification> >& content();
+    bool contains(std::string) const;
+    boost::shared_ptr<const ValueSpecification> get(std::string) const;
+    
     ValueBag copy() const;
+    
+    void setValuesFrom(const ValueBag&);
     
     //serialization purpose
     std::string toString();

@@ -17,12 +17,12 @@ BoolSpecification::~BoolSpecification()
     
 }
 
-std::string BoolSpecification::asString()
+std::string BoolSpecification::asString() const
 {
     return boost::lexical_cast<std::string>(_value);
 }
 
-bool BoolSpecification::asBool()
+bool BoolSpecification::asBool() const
 {
     return _value;
 }

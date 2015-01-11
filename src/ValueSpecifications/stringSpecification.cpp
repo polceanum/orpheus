@@ -17,7 +17,7 @@ StringSpecification::~StringSpecification()
     
 }
 
-std::string StringSpecification::asString()
+std::string StringSpecification::asString() const
 {
     return _value;
 }

@@ -17,12 +17,12 @@ FloatSpecification::~FloatSpecification()
     
 }
 
-std::string FloatSpecification::asString()
+std::string FloatSpecification::asString() const
 {
     return boost::lexical_cast<std::string>(_value);
 }
 
-float FloatSpecification::asFloat()
+float FloatSpecification::asFloat() const
 {
     return _value;
 }

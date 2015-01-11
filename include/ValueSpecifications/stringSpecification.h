@@ -17,7 +17,7 @@ public:
     StringSpecification(std::string val="");
     virtual ~StringSpecification();
     
-    virtual std::string asString();
+    virtual std::string asString() const;
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

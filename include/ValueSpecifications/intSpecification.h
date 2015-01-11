@@ -17,8 +17,8 @@ public:
     IntSpecification(int val=0);
     virtual ~IntSpecification();
     
-    virtual std::string asString();
-    virtual int asInt(); //direct method
+    virtual std::string asString() const;
+    virtual int asInt() const; //direct method
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

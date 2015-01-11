@@ -17,10 +17,10 @@ Model::~Model()
 	
 }
 
-void Model::learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>)
+void Model::learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&)
 {
     //dummy
-    std::cerr << "Model: called learn on a model which is not able to learn." << std::endl;
+    std::cerr << "Model: called learn() on a model which doesn't implement the learn method." << std::endl;
 }
 
 double Model::getPredictionError()

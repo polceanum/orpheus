@@ -90,10 +90,11 @@ std::vector<boost::shared_ptr<orpheus::models::Model> > TrainingSession::getMode
     return result;
 }
 
-void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
+void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img, const value_specifications::ValueBag& params)
 {
     _mutex.lock();
         _evidenceQueue.push_back(img->copy());
+        _evidenceParamsQueue.push_back(params.copy());
     _mutex.unlock();
 }
 
@@ -138,6 +139,7 @@ void TrainingSession::worker()
 		{
             boost::shared_ptr<orpheus::metamodel::MentalImage> imgBegin;
             boost::shared_ptr<orpheus::metamodel::MentalImage> imgEnd;
+            orpheus::value_specifications::ValueBag paramsBegin;
             
             _mutex.lock();
             
@@ -147,7 +149,9 @@ void TrainingSession::worker()
             {
                 imgBegin = _evidenceQueue[0];
                 imgEnd = _evidenceQueue[1];
+                paramsBegin = _evidenceParamsQueue[0];
                 _evidenceQueue.erase(_evidenceQueue.begin());
+                _evidenceParamsQueue.erase(_evidenceParamsQueue.begin());
             }
             _mutex.unlock();
             
@@ -175,7 +179,7 @@ void TrainingSession::worker()
                     _models[i]->accessPermissions().grantAll(modifiedImg); //testing for now
                     
                     //while (!_mutex.try_lock()); //removed for continuity, but it's not thread safe, so it should be fixed somehow
-                    _models[i]->learn(imgBegin, remainingImg);
+                    _models[i]->learn(imgBegin, remainingImg, paramsBegin);
                     //_models[i]->learn(imgBegin, imgEnd);
 
                     //evaluate

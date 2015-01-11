@@ -27,7 +27,7 @@ public:
 	Model();
 	virtual ~Model();
 	
-    virtual void learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>);
+    virtual void learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&);
     virtual double getPredictionError();
     
 	virtual void initialize()=0;

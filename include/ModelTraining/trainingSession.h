@@ -26,7 +26,7 @@ public:
     
     std::vector<boost::shared_ptr<orpheus::models::Model> > getModelSet();
     
-    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>);
+    void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&);
     
     virtual void setStepSize(double);
     
@@ -51,6 +51,7 @@ protected:
 	boost::mutex _mutex;
     double _stepSize;
     std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidenceQueue;
+    std::vector<orpheus::value_specifications::ValueBag> _evidenceParamsQueue;
     double _currentError;
 	
 	//thread-only variables

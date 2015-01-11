@@ -17,8 +17,8 @@ public:
     FloatSpecification(float val=0.0);
     virtual ~FloatSpecification();
     
-    virtual std::string asString();
-    virtual float asFloat(); //direct method
+    virtual std::string asString() const;
+    virtual float asFloat() const; //direct method
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

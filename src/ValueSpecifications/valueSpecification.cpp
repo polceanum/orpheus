@@ -27,27 +27,27 @@ ValueSpecification::~ValueSpecification()
     
 }
 
-bool ValueSpecification::asBool()
+bool ValueSpecification::asBool() const
 {
     return boost::lexical_cast<bool>(asString());
 }
 
-int ValueSpecification::asInt()
+int ValueSpecification::asInt() const
 {
     return boost::lexical_cast<int>(asString());
 }
 
-long long ValueSpecification::asLongLong()
+long long ValueSpecification::asLongLong() const
 {
     return boost::lexical_cast<long long>(asString());
 }
 
-float ValueSpecification::asFloat()
+float ValueSpecification::asFloat() const
 {
     return boost::lexical_cast<float>(asString());
 }
 
-double ValueSpecification::asDouble()
+double ValueSpecification::asDouble() const
 {
     return boost::lexical_cast<double>(asString());
 }
@@ -83,7 +83,7 @@ boost::shared_ptr<ValueSpecification> ValueSpecification::String(std::string val
 }
 
 //serialization purpose
-std::string ValueSpecification::toString()
+std::string ValueSpecification::toString() const
 {
     std::string str = "";
     str += _type+":";

@@ -17,12 +17,12 @@ DoubleSpecification::~DoubleSpecification()
     
 }
 
-std::string DoubleSpecification::asString()
+std::string DoubleSpecification::asString() const
 {
     return boost::lexical_cast<std::string>(_value);
 }
 
-double DoubleSpecification::asDouble()
+double DoubleSpecification::asDouble() const
 {
     return _value;
 }

@@ -17,8 +17,8 @@ public:
     DoubleSpecification(double val=0.0);
     virtual ~DoubleSpecification();
     
-    virtual std::string asString();
-    virtual double asDouble(); //direct method
+    virtual std::string asString() const;
+    virtual double asDouble() const; //direct method
     
     virtual boost::shared_ptr<ValueSpecification> copy() const;
     

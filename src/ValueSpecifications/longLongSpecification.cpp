@@ -17,12 +17,12 @@ LongLongSpecification::~LongLongSpecification()
     
 }
 
-std::string LongLongSpecification::asString()
+std::string LongLongSpecification::asString() const
 {
     return boost::lexical_cast<std::string>(_value);
 }
 
-long long LongLongSpecification::asLongLong()
+long long LongLongSpecification::asLongLong() const
 {
     return _value;
 }
