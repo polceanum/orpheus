@@ -43,6 +43,16 @@ void SimulationEngine::addSimulation(boost::shared_ptr<Simulation> sim)
 		}
 	}
 	
+    //add lazy subscribers, if any
+    for (size_t i=0; i<_lazySubscribers.size(); ++i)
+    {
+        if (!sim->hasSubscriber(_lazySubscribers[i]))
+        {
+            sim->addSubscriber(_lazySubscribers[i]);
+        }
+    }
+    _lazySubscribers.clear();
+    
 	_simulations.push_back(sim);
 }
 
@@ -124,6 +134,11 @@ boost::shared_ptr<Simulation> SimulationEngine::accessSimulation(boost::uuids::u
 std::size_t SimulationEngine::size()
 {
 	return _simulations.size();
+}
+
+void SimulationEngine::addLazySubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
+{
+    _lazySubscribers.push_back(client);
 }
 
 void SimulationEngine::_collectGarbage()

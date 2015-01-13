@@ -22,6 +22,20 @@ void Simulation::addSubscriber(boost::shared_ptr<orpheus::communication::tcp_cli
     _subscriptionMutex.unlock();
 }
 
+bool Simulation::hasSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
+{
+    bool has = false;
+    _subscriptionMutex.lock();
+        std::vector<boost::shared_ptr<orpheus::communication::tcp_client> >::iterator it;
+        it = std::find(_subscribers.begin(), _subscribers.end(), client);
+        if (it != _subscribers.end())
+        {
+            has = true;
+        }
+    _subscriptionMutex.unlock();
+    return has;
+}
+
 void Simulation::removeSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
 {
     _subscriptionMutex.lock();

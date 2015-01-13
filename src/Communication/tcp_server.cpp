@@ -104,9 +104,14 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
         {
             orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(simIndex)->addSubscriber(mgr->getClient(req->ip, req->port));
         }
+        else if (mgr)
+        {
+            orpheus::simulation_engine::SimulationEngine::getInstance()->addLazySubscriber(mgr->getClient(req->ip, req->port));
+            std::cerr << "-> no such simulation #" << simIndex << " :: adding subscriber to lazy list (first sim will be assigned)" << std::endl;
+        }
         else
         {
-            std::cerr << "-> subscription ignored, no such simulation #" << simIndex << std::endl;
+            std::cerr << "-> subscription ignored, problem with the manager" << simIndex << std::endl; //should not happen
         }
     }
     else if (msgCmd == "SimulationStateUnsubscribe")

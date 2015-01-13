@@ -58,6 +58,7 @@ public:
     
     //visualization
     void addSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
+    bool hasSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
     void removeSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
     void transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim);
     

@@ -29,6 +29,8 @@ public:
 	std::size_t size();
     
 	static boost::shared_ptr<SimulationEngine> getInstance();
+    
+    void addLazySubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
 	
 protected:
 	
@@ -37,6 +39,8 @@ private:
 	static boost::shared_ptr<SimulationEngine> _instance;
 	
 	std::vector<boost::shared_ptr<Simulation> > _simulations;
+    
+    std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _lazySubscribers;
     
     //garbage collection
     boost::shared_ptr<boost::thread> _garbageMan;

@@ -179,7 +179,9 @@ void TrainingSession::worker()
                     _models[i]->accessPermissions().grantAll(modifiedImg); //testing for now
                     
                     //while (!_mutex.try_lock()); //removed for continuity, but it's not thread safe, so it should be fixed somehow
-                    _models[i]->learn(imgBegin, remainingImg, paramsBegin);
+                    _mutex.lock();
+                        _models[i]->learn(imgBegin, remainingImg, paramsBegin);
+                    _mutex.unlock();
                     //_models[i]->learn(imgBegin, imgEnd);
 
                     //evaluate
