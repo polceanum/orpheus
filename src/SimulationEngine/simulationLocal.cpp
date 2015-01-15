@@ -294,12 +294,10 @@ void SimulationLocal::worker()
     boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationLocalStartTime);
     _totalProcessingTime = diff.total_milliseconds()/1000.0;
     
-    /*
-    boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
-    boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
-    std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << diff.total_milliseconds()/1000.0 << "s" << std::endl;
+    
+    //std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << _totalProcessingTime << "s" << std::endl;
     //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << std::endl;
-    */
+    
 }
 
 bool SimulationLocal::_actionsAllowed()
