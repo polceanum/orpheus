@@ -21,7 +21,8 @@ public:
 	static boost::shared_ptr<CommunicationManager> getInstance(std::string aid);
 	
 	boost::shared_ptr<tcp_server> getServer();
-	boost::shared_ptr<tcp_client> getClient(std::string host, std::string port);
+	boost::shared_ptr<tcp_client> getClient(std::string host, std::string port, bool autoConnect=true);
+    void destroyClient(boost::shared_ptr<tcp_client>);
 	
 private:
 	CommunicationManager();

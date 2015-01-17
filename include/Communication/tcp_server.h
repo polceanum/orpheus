@@ -27,6 +27,8 @@ public:
 	virtual ~tcp_server(void);
 	
 	void postMessage(std::string); //synchronized, receives message which also contains expeditor
+    
+    void disconnectAllClients();
 	
 	std::string getLastMessage(); //TODO change this
 	

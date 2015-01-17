@@ -30,6 +30,9 @@ public:
     virtual void learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&);
     virtual double getPredictionError();
     
+    virtual void saveInternalData(); //save model state
+    virtual void loadInternalData(); //load model state
+    
 	virtual void initialize()=0;
 	virtual void erase()=0;
     

@@ -37,7 +37,7 @@ boost::shared_ptr<tcp_server> CommunicationManager::getServer()
 	return _server;
 }
 
-boost::shared_ptr<tcp_client> CommunicationManager::getClient(std::string host, std::string port)
+boost::shared_ptr<tcp_client> CommunicationManager::getClient(std::string host, std::string port, bool autoConnect)
 {
 	std::map<std::string, boost::shared_ptr<tcp_client> >::iterator c = _clients.find(host+":"+port);
 	
@@ -50,11 +50,30 @@ boost::shared_ptr<tcp_client> CommunicationManager::getClient(std::string host, 
 		return c->second;
 	}
 	
-	boost::shared_ptr<tcp_client> client = boost::shared_ptr<tcp_client>(new tcp_client(_io_service));
-	client->connect(host, port);
-	_clients[host+":"+port] = client;
-	
-	return client;
+    if (autoConnect)
+    {
+        boost::shared_ptr<tcp_client> client = boost::shared_ptr<tcp_client>(new tcp_client(_io_service));
+        client->connect(host, port);
+        _clients[host+":"+port] = client;
+        
+        return client;
+    }
+    
+    return boost::shared_ptr<tcp_client>();
+}
+
+void CommunicationManager::destroyClient(boost::shared_ptr<tcp_client> client)
+{
+    std::map<std::string, boost::shared_ptr<tcp_client> >::iterator c = _clients.find(client->getHost()+":"+client->getPort());
+    
+    if (c != _clients.end())
+	{
+        if ((c->second)->is_connected())
+        {
+            (c->second)->disconnect();
+        }
+		_clients.erase(c);
+	}
 }
 
 }

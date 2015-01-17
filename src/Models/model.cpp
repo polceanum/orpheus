@@ -31,6 +31,18 @@ double Model::getPredictionError()
     return 0.0;
 }
 
+void Model::saveInternalData()
+{
+    //dummy
+    std::cerr << "Model: called saveInternalData on a model which does not provide this." << std::endl;
+}
+
+void Model::loadInternalData()
+{
+    //dummy
+    std::cerr << "Model: called loadInternalData on a model which does not provide this." << std::endl;
+}
+
 void Model::reset()
 {
     erase();

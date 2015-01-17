@@ -166,8 +166,8 @@ void DisplayEngine::updateFromImage(boost::shared_ptr<const orpheus::metamodel::
         //btVector3 axis(-pobj.rot.getAxis().x(), pobj.rot.getAxis().z(), pobj.rot.getAxis().y());
         //float angle = pobj.rot.getAngle();
         btQuaternion eigenQuat(pobj.rot.x(), pobj.rot.y(), pobj.rot.z(), pobj.rot.w());
-        btVector3 axis(-eigenQuat.getAxis().x(), eigenQuat.getAxis().z(), eigenQuat.getAxis().y());
-        float angle = eigenQuat.getAngle();
+        btVector3 axis(eigenQuat.getAxis().x(), eigenQuat.getAxis().z(), eigenQuat.getAxis().y());
+        float angle = -eigenQuat.getAngle();
         btQuaternion newQ;
         newQ.setRotation(axis, angle);
         btt.setRotation(newQ);

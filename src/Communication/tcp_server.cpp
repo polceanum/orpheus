@@ -217,6 +217,19 @@ std::string tcp_server::getLastMessage()
 
 //----------------------------------------------------------------------------//
 
+void tcp_server::disconnectAllClients()
+{
+    for (size_t i=0; i<_connections.size(); ++i)
+    {
+        boost::shared_ptr<tcp_connection> conn = _connections[i].lock();
+        if (conn)
+        {
+            conn->close();
+        }
+    }
+    _connections.clear();
+}
+
 void tcp_server::start_accept()
 {
     boost::shared_ptr<tcp_connection> new_connection = tcp_connection::create(_acceptor.get_io_service());
