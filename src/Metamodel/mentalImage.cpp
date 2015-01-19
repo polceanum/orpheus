@@ -47,7 +47,7 @@ uint32_t MentalImage::getCurrentVirtualTime() const
     return (_zeroTime+_passedMillis);
 }
 
-void MentalImage::addObject(const MentalEntity &po)
+void MentalImage::addObject(const MentalEntity &po) //This is not meant to handle adding the same object many times. Should probably say something if you do. You have been warned !
 {
     //_objects.push_back(po);
     _objectVector.push_back(po.id);
