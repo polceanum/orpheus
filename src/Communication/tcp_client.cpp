@@ -8,6 +8,7 @@
 //                         Simulation                                      //
 //                                                                         //
 // Copyright (C) 2013-2015 Mihai Polceanu <polceanu@enib.fr>               //
+// Copyright (C) 2013-2015 CERV: European Center for Virtual Reality, FR   //
 //                                                                         //
 // ORPHEUS is free software; you can redistribute it and/or                //
 // modify it under the terms of the GNU Lesser General Public              //
