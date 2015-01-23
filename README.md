@@ -22,16 +22,25 @@ Basic info on how to get it to work.
 ### 1. Getting the code ###
 
 * Create a folder where you wish to place the files, then clone the repository.
-     $ mkdir ORPHEUS
-     $ cd ORPHEUS
-     $ git clone https://bitbucket.org/polceanum/orpheus.git .
+
+```
+#!bash
+mkdir ORPHEUS
+cd ORPHEUS
+git clone https://bitbucket.org/polceanum/orpheus.git .
+```
+
+
 
 ### 2. Building the library ###
 
 * Create a build directory and call cmake. Example:
-     $ cd ORPHEUS
-     $ mkdir build
-     $ cmake ..
+```
+#!bash
+cd ORPHEUS
+mkdir build
+cmake ..
+```
 
 * This will build a dynamic library: libORPHEUS.so
 
