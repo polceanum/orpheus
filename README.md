@@ -1,5 +1,3 @@
-![Active-Imagination.jpg](https://bitbucket.org/repo/rA6Mgz/images/2512543162-Active-Imagination.jpg)
-
      O.R.P.H.E.U.S.:
      Reasoning and
      Prediction with
