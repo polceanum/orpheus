@@ -24,6 +24,10 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
+//------------------------------------------------------------------------------------------------//
+// Special thanks to Fabrice Harrouet [http://www.enib.fr/~harrouet/] for help on dynamic loading //
+//------------------------------------------------------------------------------------------------//
+
 #include "ModelTraining/modelFactory.h"
 
 #include <dlfcn.h>
