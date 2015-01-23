@@ -1,10 +1,12 @@
-     O.R.P.H.E.U.S.:
-     Reasoning and
-     Prediction with
-     Heterogeneous
-    rEpresentations
-     Using
-     Simulation
+```
+ O.R.P.H.E.U.S.:
+ Reasoning and
+ Prediction with
+ Heterogeneous
+rEpresentations
+ Using
+ Simulation
+```
 
 # README #
 
@@ -15,7 +17,9 @@ Basic info on how to get it to work.
 * Having my code nice and tidy !
 * Being useful to projects implementing agents with prediction capabilities.
 
+* * *
 # Setting it up #
+* * *
 
 ### 1. Getting the code ###
 
@@ -28,9 +32,13 @@ cd ORPHEUS
 git clone https://bitbucket.org/polceanum/orpheus.git .
 ```
 
-
+* * *
 
 ### 2. Building the library ###
+
+* ORPHEUS requires the following libraries to build:
+    * [Eigen](http://eigen.tuxfamily.org/) (tested with v3.0.5)
+    * [Boost](http://www.boost.org/) (tested with v1.54.0) :: links with **boost_system**, **boost_thread**
 
 * Create a build directory and call cmake. Example:
 ```
@@ -40,15 +48,19 @@ mkdir build
 cmake ..
 ```
 
-* This will build a dynamic library: libORPHEUS.so
+* This will build a dynamic library: **libORPHEUS.so**
 
 * You can link this library into your own project to use its functionality.
+
+* * *
 
 ### 3. Trying it out ###
 
 * Demos are set up separately from the main library.
 
 * A link will appear here as soon as they are nicely put into a repository of their own.
+
+* * *
 
 # Open Source License #
 
