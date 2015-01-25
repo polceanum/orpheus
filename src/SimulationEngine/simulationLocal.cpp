@@ -93,7 +93,7 @@ void SimulationLocal::destroy()
     
     //std::cerr << "Destroying simulation. Total run time = " << getTotalRunTime() << std::endl;
     
-    _totalRunTime = 0.0;
+    //_totalRunTime = 0.0;
 }
 
 void SimulationLocal::setMaxRunTime(double seconds)
