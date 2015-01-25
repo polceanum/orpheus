@@ -56,7 +56,7 @@ public:
     
 	static boost::shared_ptr<SimulationEngine> getInstance();
     
-    void addLazySubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client);
+    void addSubscriber(std::size_t simIndex, boost::shared_ptr<orpheus::communication::tcp_client> client);
 	
 protected:
 	
@@ -64,13 +64,15 @@ private:
 	SimulationEngine();
 	static boost::shared_ptr<SimulationEngine> _instance;
 	
+    boost::mutex _simMutex;
 	std::vector<boost::shared_ptr<Simulation> > _simulations;
     
-    std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _lazySubscribers;
+    //std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > _lazySubscribers;
+    std::map<std::size_t, std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > > _subscriberLists; //a list for each simulation index
     
     //garbage collection
     boost::shared_ptr<boost::thread> _garbageMan;
-    boost::mutex _mutex;
+    boost::mutex _garbageMutex;
     std::vector<boost::shared_ptr<Simulation> > _garbage;
     void _collectGarbage();
 };

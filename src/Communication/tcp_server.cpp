@@ -129,11 +129,12 @@ void tcp_server::handle_request(boost::shared_ptr<request> req)
         if (mgr && (orpheus::simulation_engine::SimulationEngine::getInstance()->size() > simIndex))
         {
             orpheus::simulation_engine::SimulationEngine::getInstance()->accessSimulation(simIndex)->addSubscriber(mgr->getClient(req->ip, req->port));
+            orpheus::simulation_engine::SimulationEngine::getInstance()->addSubscriber(simIndex, mgr->getClient(req->ip, req->port)); //just add to list
         }
         else if (mgr)
         {
-            orpheus::simulation_engine::SimulationEngine::getInstance()->addLazySubscriber(mgr->getClient(req->ip, req->port));
-            std::cerr << "-> no such simulation #" << simIndex << " :: adding subscriber to lazy list (first sim will be assigned)" << std::endl;
+            orpheus::simulation_engine::SimulationEngine::getInstance()->addSubscriber(simIndex, mgr->getClient(req->ip, req->port));
+            std::cerr << "-> no such simulation #" << simIndex << " :: adding subscriber to list and will assign simulation as soon as available" << std::endl;
         }
         else
         {
