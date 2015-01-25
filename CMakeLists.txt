@@ -65,6 +65,8 @@ IF (WIN32)
         ./src/SimulationEngine/simulationRemote.cpp
         ./src/SimulationEngine/simulationLocalStrange.cpp
         ./src/SimulationEngine/simulationController.cpp
+        ./src/SimulationEngine/simulationControllerSingle.cpp
+        ./src/SimulationEngine/simulationControllerMulti.cpp
         
         #Tools
         ./src/Tools/base64.cpp
@@ -158,6 +160,10 @@ ELSE()
         ./src/SimulationEngine/simulationLocalStrange.cpp
         ./include/SimulationEngine/simulationController.h
         ./src/SimulationEngine/simulationController.cpp
+        ./include/SimulationEngine/simulationControllerSingle.h
+        ./src/SimulationEngine/simulationControllerSingle.cpp
+        ./include/SimulationEngine/simulationControllerMulti.h
+        ./src/SimulationEngine/simulationControllerMulti.cpp
         ./include/SimulationEngine/actionSynthesizer.h
         ./src/SimulationEngine/actionSynthesizer.cpp
         ./include/SimulationEngine/synthesizerPolicy.h

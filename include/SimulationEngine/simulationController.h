@@ -41,12 +41,12 @@ namespace simulation_engine
 class SimulationController
 {
 public:
-	SimulationController(std::string tag, boost::shared_ptr<orpheus::models::Model> target);
+	SimulationController(std::string tag);
 	virtual ~SimulationController();
     
     std::string getTag() const;
     
-    void mutateModelParameters(boost::shared_ptr<const orpheus::metamodel::MentalImage>, bool actionsAllowed);
+    virtual void mutateModelParameters(boost::shared_ptr<const orpheus::metamodel::MentalImage>, bool actionsAllowed) = 0;
     
     std::vector<orpheus::value_specifications::ValueBag> getParameterHistory();
     
@@ -59,9 +59,6 @@ public:
     //------------------------------------------------------------------------------//
     
 protected:
-    boost::shared_ptr<orpheus::models::Model> _targetModel;
-    
-private:
     std::string _tag;
     std::vector<orpheus::value_specifications::ValueBag> _parameterHistory;
     std::vector<orpheus::value_specifications::ValueBag> _transferredParameterHistory; //actions transferred from previous simulation which are still happening
