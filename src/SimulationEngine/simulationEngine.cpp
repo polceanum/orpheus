@@ -160,7 +160,6 @@ void SimulationEngine::removeSimulationNow(boost::uuids::uuid id)
         {
             simToRemove = _simulations[i];
             _simulations.erase(_simulations.begin()+i);
-            std::cerr << "_simulations.size() = " << _simulations.size() << std::endl;
             break;
         }
     }
