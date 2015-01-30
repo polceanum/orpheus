@@ -56,9 +56,9 @@ cmake ..
 
 ### 3. Trying it out ###
 
-* Demos are set up separately from the main library.
+* Demos are set up separately from the main library. They can be accessed here:
 
-* A link will appear here as soon as they are nicely put into a repository of their own.
+    https://bitbucket.org/polceanum/orpheus.demos
 
 * * *
 
