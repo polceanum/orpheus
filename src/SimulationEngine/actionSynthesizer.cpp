@@ -31,6 +31,8 @@
 
 #include <boost/uuid/uuid_io.hpp>
 
+#include <boost/chrono.hpp>
+
 namespace orpheus
 {
 namespace simulation_engine
@@ -63,6 +65,7 @@ void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specificati
 void ActionSynthesizer::manageSimulation(boost::shared_ptr<Simulation> sim)
 {
     _mutex.lock();
+        
         std::vector<boost::shared_ptr<SimulationController> > controllers = sim->getSimulationControllers();
         for (std::size_t i=0; i<controllers.size(); ++i)
         {

@@ -66,8 +66,6 @@ public:
     boost::shared_ptr<MentalImage> plus(boost::shared_ptr<const MentalImage>) const;
     boost::shared_ptr<MentalImage> minus(boost::shared_ptr<const MentalImage>) const;
     
-    //void print();
-    
     //test difference
     void printDiffTo(boost::shared_ptr<const MentalImage>) const;
     void printCorrespondenceTo(boost::shared_ptr<const MentalImage>) const;
@@ -86,8 +84,6 @@ public:
 protected:
 	
 private:
-    
-    //std::vector<btTransform> _objects;
     std::vector<boost::uuids::uuid> _objectVector;
     std::map<boost::uuids::uuid, MentalEntity> _objectMap;
     uint32_t _zeroTime; //real time to which the first state of the image corresponds

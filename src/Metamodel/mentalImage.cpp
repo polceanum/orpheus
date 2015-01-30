@@ -402,30 +402,9 @@ bool MentalImage::hasDuplicates()
     return false;
 }
 
-/*
-//test
-void MentalImage::printObjIDs()
-{
-    for (int i=0; i<size(); ++i)
-    {
-        std::cerr << getObject(i).id << std::endl;
-    }
-}
-*/
-
 boost::shared_ptr<MentalImage> MentalImage::copy() const //TODO: unnecessary copies are made when the object is returned. fix this later
 {
     boost::shared_ptr<MentalImage> pim = boost::shared_ptr<MentalImage>(new MentalImage());
-    
-    /*
-    for (int i=0; i<this->_objectVector.size(); ++i)
-    {
-        MentalEntity newPo = this->_objectVector[i].copy();
-        pim->_objectVector.push_back(newPo);
-        pim->_objectMap[newPo.id] = newPo;
-    }
-    */
-    
     pim->_zeroTime = _zeroTime;
     pim->_passedMillis = _passedMillis;
     
