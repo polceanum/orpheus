@@ -45,6 +45,9 @@ SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalIma
     _subscriberFeedInterval = 20.0; //20ms default
     _simulationImage = img->copy();
     _modelsInitalized = false;
+    
+    //debug
+    _debugProcessingTimeOutput = false;
 }
 
 SimulationLocal::~SimulationLocal()
@@ -320,10 +323,11 @@ void SimulationLocal::worker()
     boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationLocalStartTime);
     _totalProcessingTime = diff.total_milliseconds()/1000.0;
     
-    
-    //std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << _totalProcessingTime << "s" << std::endl;
-    //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << std::endl;
-    
+    if (_debugProcessingTimeOutput)
+    {
+        std::cerr << "Finished simulation: " << _totalRunTime << "s/" << _maxRunTime << "s in real: " << _totalProcessingTime << "s" << std::endl;
+        //std::cerr << "Estimated simulation time ratio: " << (diff.total_milliseconds()/1000.0)/(_totalRunTime) << std::endl;
+    }
 }
 
 bool SimulationLocal::_actionsAllowed()
@@ -351,6 +355,11 @@ double SimulationLocal::_getTimeBeforeActions()
     //std::cerr << "Estimated total runtime: " << estimatedTotalRuntime << " at " << _simulationImage->getPassedMillis()/1000.0 << std::endl;
     
     return estimatedTotalRuntime;
+}
+
+void SimulationLocal::setDebugProcessingTimeOutput(bool dbg)
+{
+    _debugProcessingTimeOutput = dbg;
 }
 
 }

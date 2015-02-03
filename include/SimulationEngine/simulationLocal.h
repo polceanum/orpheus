@@ -70,6 +70,8 @@ public:
     boost::shared_ptr<orpheus::models::Model> getModelsFor(boost::uuids::uuid);
     //------------------------------------------------------------------//
     
+    void setDebugProcessingTimeOutput(bool);
+    
     void addModel(boost::shared_ptr<orpheus::models::Model>);
     
     virtual void setSubscriberFeedInterval(long long ms); //number of milliseconds between each frame sent to subscribers
@@ -99,6 +101,9 @@ protected:
     boost::posix_time::ptime _lastSubscriptionFeed;
     boost::posix_time::ptime _simulationLocalStartTime;
     double _controllerTime;
+    
+    //debug
+    bool _debugProcessingTimeOutput;
 	
 private:
 	
