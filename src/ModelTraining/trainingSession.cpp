@@ -116,6 +116,15 @@ std::vector<boost::shared_ptr<orpheus::models::Model> > TrainingSession::getMode
     return result;
 }
 
+boost::shared_ptr<orpheus::models::Model> TrainingSession::getModel(std::size_t i)
+{
+    boost::shared_ptr<orpheus::models::Model> model;
+    _mutex.lock();
+    model = _models[i]->copy();
+    _mutex.unlock();
+    return model;
+}
+
 void TrainingSession::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage> img, const value_specifications::ValueBag& params)
 {
     _mutex.lock();

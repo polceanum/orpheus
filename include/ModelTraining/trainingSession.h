@@ -52,6 +52,8 @@ public:
     
     std::vector<boost::shared_ptr<orpheus::models::Model> > getModelSet();
     
+    boost::shared_ptr<orpheus::models::Model> getModel(std::size_t);
+    
     void addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&);
     
     virtual void setStepSize(double);
