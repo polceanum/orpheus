@@ -34,7 +34,8 @@ namespace model_training
 
 boost::shared_ptr<ModelCaching> ModelCaching::_instance;
 
-ModelCaching::ModelCaching() //private
+ModelCaching::ModelCaching(): //private
+    _working(false)
 {
     
 }
