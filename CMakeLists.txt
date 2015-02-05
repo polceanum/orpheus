@@ -53,6 +53,7 @@ IF (WIN32)
         ./src/ModelTraining/modelTrainer.cpp
         ./src/ModelTraining/trainingSession.cpp
         ./src/ModelTraining/modelFactory.cpp
+        ./src/ModelTraining/modelCaching.cpp
 
         #Metamodel package
         ./src/Metamodel/perceptualImage.cpp
@@ -140,6 +141,8 @@ ELSE()
         ./src/ModelTraining/trainingSession.cpp
         ./include/ModelTraining/modelFactory.h
         ./src/ModelTraining/modelFactory.cpp
+        ./include/ModelTraining/modelCaching.h
+        ./src/ModelTraining/modelCaching.cpp
 
         #Metamodel package
         ./include/Metamodel/mentalImage.h
