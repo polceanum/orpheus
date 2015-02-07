@@ -48,17 +48,17 @@ ActionSynthesizer::~ActionSynthesizer()
     
 }
 
-void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions)
+void ActionSynthesizer::setActionSequence(std::vector<orpheus::value_specifications::ValueBag> actions, bool abortOthers)
 {
     _mutex.lock();
-        _clearSimulations = true;
+        if (abortOthers) _clearSimulations = true;
         _actions.clear();
         for (std::size_t i=0; i<actions.size(); ++i)
         {
             orpheus::value_specifications::ValueBag copy = actions[i].copy();
             _actions.push_back(copy);
         }
-        _actionsSubmittedFromMainThread = true;
+        if (abortOthers) _actionsSubmittedFromMainThread = true;
     _mutex.unlock();
 }
 
