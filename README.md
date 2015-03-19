@@ -40,12 +40,14 @@ git clone https://bitbucket.org/polceanum/orpheus.git .
     * [Eigen](http://eigen.tuxfamily.org/) (tested with v3.0.5)
     * [Boost](http://www.boost.org/) (tested with v1.54.0) :: links with **boost_system**, **boost_thread**
 
-* Create a build directory and call cmake. Example:
+* Create a build directory and call cmake and then make. Example:
 ```
 #!bash
 cd ORPHEUS
 mkdir build
+cd build
 cmake ..
+make
 ```
 
 * This will build a dynamic library: **libORPHEUS.so**
