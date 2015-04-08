@@ -85,7 +85,7 @@ protected:
 	
 private:
     std::vector<boost::uuids::uuid> _objectVector;
-    std::map<boost::uuids::uuid, MentalEntity> _objectMap;
+    std::map<boost::uuids::uuid, MentalEntity, std::less<boost::uuids::uuid>, Eigen::aligned_allocator<std::pair<boost::uuids::uuid, MentalEntity> > > _objectMap;
     uint32_t _zeroTime; //real time to which the first state of the image corresponds
     uint32_t _passedMillis; //number of virtual milliseconds that have passed for this image to arrive in its current state
 };
