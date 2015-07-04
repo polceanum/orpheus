@@ -74,7 +74,9 @@ private:
     boost::shared_ptr<boost::thread> _evidenceMan;
     boost::mutex _evidenceMutex;
     std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidence;
+    std::vector<boost::shared_ptr<orpheus::metamodel::MentalImage> > _evidenceBuffer;
     std::vector<orpheus::value_specifications::ValueBag> _evidenceParams;
+    std::vector<orpheus::value_specifications::ValueBag> _evidenceParamsBuffer;
     void _manageEvidence();
     
     //garbage collection

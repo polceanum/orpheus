@@ -166,17 +166,26 @@ void ModelTrainer::_manageEvidence()
         {
             if (_evidence.size() > 0)
             {
-                _sessionMutex.lock();
-                for (int i=0; i<_sessions.size(); ++i)
-                {
-                    _sessions[i]->addEvidence(_evidence[0], _evidenceParams[0]);
-                }
-                _sessionMutex.unlock();
+                _evidenceBuffer.push_back(_evidence[0]);
+                _evidenceParamsBuffer.push_back(_evidenceParams[0]);
                 _evidence.erase(_evidence.begin());
                 _evidenceParams.erase(_evidenceParams.begin());
             }
             _evidenceMutex.unlock();
         }
+        
+        _sessionMutex.lock();
+        if (_evidence.size() > 0)
+        {
+            for (int i=0; i<_sessions.size(); ++i)
+            {
+                _sessions[i]->addEvidence(_evidenceBuffer[0], _evidenceParamsBuffer[0]);
+            }
+            _evidenceBuffer.erase(_evidenceBuffer.begin());
+            _evidenceParamsBuffer.erase(_evidenceParamsBuffer.begin());
+        }
+        _sessionMutex.unlock();
+        
         //boost::this_thread::sleep(boost::posix_time::milliseconds(10));
         boost::this_thread::sleep_for(boost::chrono::milliseconds(10));
     }
