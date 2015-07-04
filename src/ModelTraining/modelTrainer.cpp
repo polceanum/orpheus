@@ -175,7 +175,7 @@ void ModelTrainer::_manageEvidence()
         }
         
         _sessionMutex.lock();
-        if (_evidence.size() > 0)
+        if (_evidenceBuffer.size() > 0)
         {
             for (int i=0; i<_sessions.size(); ++i)
             {

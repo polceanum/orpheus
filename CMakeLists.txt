@@ -26,6 +26,7 @@ LINK_DIRECTORIES(
 	#wheee nothing ! :P
 	
     ${BOOST_LIB}
+    ${NAO_LIB}
 )
 
 LINK_LIBRARIES(
