@@ -5,10 +5,40 @@ cmake_minimum_required(VERSION 2.8)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3")
-set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
 
 # You shouldn't have to modify anything below this line 
 ########################################################
+
+IF (BUILD_FOR_ROBOT) # Aldebaran Nao
+
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -m32")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m32")
+
+INCLUDE_DIRECTORIES(
+	./include
+    
+    #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
+    ${BOOST_INC}
+    ${EIGEN_INC}
+)
+
+LINK_DIRECTORIES(
+	#wheee nothing ! :P
+	
+    ${BOOST_LIB}
+)
+
+LINK_LIBRARIES(
+    #-- BOOST --#
+    boost_system
+    boost_thread
+    
+    #-- dynamic linking --#
+    dl
+)
+ELSE()
+
+set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
 
 INCLUDE_DIRECTORIES(
 	./include
@@ -28,6 +58,7 @@ LINK_LIBRARIES(
     #-- dynamic linking --#
     dl
 )
+ENDIF()
 
 IF (WIN32)
 	ADD_LIBRARY(ORPHEUS SHARED
