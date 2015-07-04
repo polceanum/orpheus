@@ -73,7 +73,8 @@ boost::shared_ptr<orpheus::models::Model> ModelFactory::createModel(std::string 
         //try to load dynamic library with this name
         std::string libName = "./lib" + type + ".so";
         
-        void *handle=dlopen(libName.c_str(),RTLD_NOW);
+        //void *handle=dlopen(libName.c_str(),RTLD_NOW);
+        void *handle=dlopen(libName.c_str(),RTLD_LAZY);
         if(handle)
         {
             _handleMap[type] = handle;
