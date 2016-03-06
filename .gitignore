@@ -1,2 +1,6 @@
 # Ignore QtCreator local data
 *.user
+# Ignore build folder
+build/
+# Ignore self
+.gitignore
