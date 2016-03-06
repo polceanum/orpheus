@@ -55,7 +55,11 @@ private:
 	
     boost::mutex _sessionMutex;
     
-    std::map<std::string, void*> _handleMap;
+    #ifdef __linux__
+        std::map<std::string, void*> _handleMap;
+    #elif _WIN32
+        
+    #endif
 };
 
 }

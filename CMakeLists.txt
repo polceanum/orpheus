@@ -67,77 +67,95 @@ IF (WIN32)
 	ADD_LIBRARY(ORPHEUS SHARED
         
         #Communication package
+        ./include/Communication/communicationManager.h
         ./src/Communication/communicationManager.cpp
+        ./include/Communication/tcp_connection.h
         ./src/Communication/tcp_connection.cpp
+        ./include/Communication/tcp_server.h
         ./src/Communication/tcp_server.cpp
+        ./include/Communication/tcp_client.h
         ./src/Communication/tcp_client.cpp
+        ./include/Communication/request.h
         ./src/Communication/request.cpp
         
         #GoalSystem package
+        ./include/GoalSystem/goal.h
         ./src/GoalSystem/goal.cpp
         
         #Models package
+        ./include/Models/model.h
         ./src/Models/model.cpp
+        ./include/Models/modelPermissions.h
         ./src/Models/modelPermissions.cpp
         
         #ModelAssignment package
+        ./include/ModelAssignment/modelAssignment.h
         ./src/ModelAssignment/modelAssignment.cpp
         
         #ModelTraining package
+        ./include/ModelTraining/modelTrainer.h
         ./src/ModelTraining/modelTrainer.cpp
+        ./include/ModelTraining/trainingSession.h
         ./src/ModelTraining/trainingSession.cpp
+        ./include/ModelTraining/modelFactory.h
         ./src/ModelTraining/modelFactory.cpp
+        ./include/ModelTraining/modelCaching.h
         ./src/ModelTraining/modelCaching.cpp
 
         #Metamodel package
-        ./src/Metamodel/perceptualImage.cpp
-        ./src/Metamodel/perceptualObject.cpp
+        ./include/Metamodel/mentalImage.h
+        ./src/Metamodel/mentalImage.cpp
+        ./include/Metamodel/mentalEntity.h
+        ./src/Metamodel/mentalEntity.cpp
 
         #SimulationEngine package
+        ./include/SimulationEngine/simulationEngine.h
         ./src/SimulationEngine/simulationEngine.cpp
+        ./include/SimulationEngine/simulation.h
         ./src/SimulationEngine/simulation.cpp
+        ./include/SimulationEngine/simulationLocal.h
         ./src/SimulationEngine/simulationLocal.cpp
+        ./include/SimulationEngine/simulationRemote.h
         ./src/SimulationEngine/simulationRemote.cpp
+        ./include/SimulationEngine/simulationLocalStrange.h
         ./src/SimulationEngine/simulationLocalStrange.cpp
+        ./include/SimulationEngine/simulationController.h
         ./src/SimulationEngine/simulationController.cpp
+        ./include/SimulationEngine/simulationControllerSingle.h
         ./src/SimulationEngine/simulationControllerSingle.cpp
+        ./include/SimulationEngine/simulationControllerMulti.h
         ./src/SimulationEngine/simulationControllerMulti.cpp
+        ./include/SimulationEngine/actionSynthesizer.h
+        ./src/SimulationEngine/actionSynthesizer.cpp
+        ./include/SimulationEngine/synthesizerPolicy.h
+        ./src/SimulationEngine/synthesizerPolicy.cpp
+        ./include/SimulationEngine/synthesizerPolicyDefault.h
+        ./src/SimulationEngine/synthesizerPolicyDefault.cpp
         
         #Tools
+        ./include/Tools/base64.h
         ./src/Tools/base64.cpp
 
         #ValueSpecifications package
+        ./include/ValueSpecifications/valueSpecification.h
         ./src/ValueSpecifications/valueSpecification.cpp
+        ./include/ValueSpecifications/boolSpecification.h
         ./src/ValueSpecifications/boolSpecification.cpp
+        ./include/ValueSpecifications/intSpecification.h
         ./src/ValueSpecifications/intSpecification.cpp
+        ./include/ValueSpecifications/longLongSpecification.h
         ./src/ValueSpecifications/longLongSpecification.cpp
+        ./include/ValueSpecifications/floatSpecification.h
         ./src/ValueSpecifications/floatSpecification.cpp
+        ./include/ValueSpecifications/doubleSpecification.h
         ./src/ValueSpecifications/doubleSpecification.cpp
+        ./include/ValueSpecifications/stringSpecification.h
         ./src/ValueSpecifications/stringSpecification.cpp
+        ./include/ValueSpecifications/valueBag.h
         ./src/ValueSpecifications/valueBag.cpp
         
         ./src/main.cpp
-        
-        ${BULLET_PHYSICS_SOURCE_DIR}/build/bullet.rc
 	)
-	
-	IF (WIN32)
-		IF (NOT INTERNAL_CREATE_DISTRIBUTABLE_MSVC_PROJECTFILES)
-			IF (CMAKE_CL_64)
-				ADD_CUSTOM_COMMAND(
-					TARGET AppForkLiftDemo
-					POST_BUILD
-					COMMAND ${CMAKE_COMMAND} ARGS -E copy_if_different ${BULLET_PHYSICS_SOURCE_DIR}/glut64.dll ${CMAKE_CURRENT_BINARY_DIR}
-				)
-			ELSE(CMAKE_CL_64)
-				ADD_CUSTOM_COMMAND(
-					TARGET AppForkLiftDemo
-					POST_BUILD
-					COMMAND ${CMAKE_COMMAND} ARGS -E copy_if_different ${BULLET_PHYSICS_SOURCE_DIR}/GLUT32.DLL ${CMAKE_CURRENT_BINARY_DIR}
-				)
-			ENDIF(CMAKE_CL_64)
-		ENDIF (NOT INTERNAL_CREATE_DISTRIBUTABLE_MSVC_PROJECTFILES)
-	ENDIF(WIN32)
 	
 ELSE()
 	ADD_LIBRARY(ORPHEUS SHARED

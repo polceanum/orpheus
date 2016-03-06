@@ -33,7 +33,8 @@ int main(int argc,char** argv)
     
 	while (true)
 	{
-		sleep(1);
+		//sleep(1);
+		boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
 	}
 }
 

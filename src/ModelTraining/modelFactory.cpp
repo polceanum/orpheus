@@ -30,7 +30,11 @@
 
 #include "ModelTraining/modelFactory.h"
 
-#include <dlfcn.h>
+#ifdef __linux__
+    #include <dlfcn.h>
+#elif _WIN32
+    #include <Windows.h>
+#endif
 
 namespace orpheus
 {
@@ -47,12 +51,16 @@ ModelFactory::ModelFactory() //private
 ModelFactory::~ModelFactory()
 {
     //close plugins
-    std::map<std::string, void*>::iterator iter;
-    for (iter = _handleMap.begin(); iter != _handleMap.end(); ++iter)
-    {
-       dlclose(iter->second);
-    }
-    _handleMap.clear();
+    #ifdef __linux__
+        std::map<std::string, void*>::iterator iter;
+        for (iter = _handleMap.begin(); iter != _handleMap.end(); ++iter)
+        {
+           dlclose(iter->second);
+        }
+        _handleMap.clear();
+    #elif _WIN32
+
+    #endif
 }
 
 boost::shared_ptr<ModelFactory> ModelFactory::getInstance()
@@ -67,40 +75,44 @@ boost::shared_ptr<ModelFactory> ModelFactory::getInstance()
 
 boost::shared_ptr<orpheus::models::Model> ModelFactory::createModel(std::string type)
 {
-    //check if we have a dynamic library with this name -- no ? then try to load it
-    if (_handleMap.find(type) == _handleMap.end())
-    {
-        //try to load dynamic library with this name
-        std::string libName = "./lib" + type + ".so";
+    #ifdef __linux__
+        //check if we have a dynamic library with this name -- no ? then try to load it
+        if (_handleMap.find(type) == _handleMap.end())
+        {
+            //try to load dynamic library with this name
+            std::string libName = "./lib" + type + ".so";
         
-        //void *handle=dlopen(libName.c_str(),RTLD_NOW);
-        void *handle=dlopen(libName.c_str(),RTLD_LAZY);
-        if(handle)
-        {
-            _handleMap[type] = handle;
+            //void *handle=dlopen(libName.c_str(),RTLD_NOW);
+            void *handle=dlopen(libName.c_str(),RTLD_LAZY);
+            if(handle)
+            {
+                _handleMap[type] = handle;
+            }
+            else
+            {
+                std::cerr << "Failed to load lib" << type << ".so ! Reason: " << dlerror() << std::endl;
+            }
         }
-        else
-        {
-            std::cerr << "Failed to load lib" << type << ".so ! Reason: " << dlerror() << std::endl;
-        }
-    }
     
-    //check if we have a dynamic library with this name -- yes ? use it !
-    if (_handleMap.find(type) != _handleMap.end())
-    {
-        //found handle ! time to create and deliver the object
-        void *sym=dlsym(_handleMap[type],"createObject");
-        if(sym)
+        //check if we have a dynamic library with this name -- yes ? use it !
+        if (_handleMap.find(type) != _handleMap.end())
         {
-            orpheus::models::Model *(*fnct)();
-            fnct=reinterpret_cast<orpheus::models::Model *(*)()>(sym);
-            return boost::shared_ptr<orpheus::models::Model>(fnct());
+            //found handle ! time to create and deliver the object
+            void *sym=dlsym(_handleMap[type],"createObject");
+            if(sym)
+            {
+                orpheus::models::Model *(*fnct)();
+                fnct=reinterpret_cast<orpheus::models::Model *(*)()>(sym);
+                return boost::shared_ptr<orpheus::models::Model>(fnct());
+            }
+            else
+            {
+                std::cerr << "Failed to create instance of " << type << " ! Reason: " << dlerror() << std::endl;
+            }
         }
-        else
-        {
-            std::cerr << "Failed to create instance of " << type << " ! Reason: " << dlerror() << std::endl;
-        }
-    }
+    #elif _WIN32
+
+    #endif
     
     return boost::shared_ptr<orpheus::models::Model>(); //null
 }

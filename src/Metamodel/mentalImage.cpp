@@ -249,14 +249,17 @@ void MentalImage::printDiffTo(boost::shared_ptr<const MentalImage> img) const
 
 void MentalImage::printCorrespondenceTo(boost::shared_ptr<const MentalImage> img) const
 {
-    double cMatrix[size()][img->size()];
-    int match[size()];
-    double matchDist[size()];
+    size_t mySize = size();
+    size_t imgSize = img->size();
+    double **cMatrix = (double**)malloc(mySize*sizeof(double*));
+    for (size_t i = 0; i < mySize; ++i) cMatrix[i] = (double*)malloc(imgSize*sizeof(double));
+    int *match = (int*)malloc(mySize*sizeof(int));
+    double *matchDist = (double*)malloc(mySize*sizeof(double));
     
-    for (int i=0; i<size(); ++i)
+    for (int i=0; i<mySize; ++i)
     {
         double minDist = -1;
-        for (int j=0; j<img->size(); ++j)
+        for (int j=0; j<imgSize; ++j)
         {
             cMatrix[i][j] = this->getObject(i).differenceTo(img->getObject(j));
             if ((minDist < 0) || (cMatrix[i][j] < minDist))
@@ -285,6 +288,11 @@ void MentalImage::printCorrespondenceTo(boost::shared_ptr<const MentalImage> img
         std::cerr << " (" << matchDist[i] << ")" << std::endl;
     }
     std::cerr << std::endl;
+
+    for (size_t i = 0; i < mySize; ++i) free(cMatrix[i]);
+    free(cMatrix);
+    free(match);
+    free(matchDist);
 }
 
 std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::shared_ptr<const MentalImage> img)
@@ -303,14 +311,17 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     
     if (goodIndexes.size() == 0) return std::vector<boost::uuids::uuid>();
     
-    double cMatrix[size()][goodIndexes.size()];
-    int match[size()];
-    double matchDist[size()];
-    
-    for (size_t i=0; i<size(); ++i)
+    size_t mySize = size();
+    size_t indexSize = goodIndexes.size();
+    double **cMatrix = (double**)malloc(mySize*sizeof(double*));
+    for (size_t i = 0; i < mySize; ++i) cMatrix[i] = (double*)malloc(indexSize*sizeof(double));
+    int *match = (int*)malloc(mySize*sizeof(int));
+    double *matchDist = (double*)malloc(mySize*sizeof(double));
+
+    for (size_t i=0; i<mySize; ++i)
     {
         double minDist = -1;
-        for (int j=0; j<goodIndexes.size(); ++j)
+        for (int j=0; j<indexSize; ++j)
         {
             cMatrix[i][j] = this->getObject(i).differenceTo(img->getObject(goodIndexes[j]));
             if ((minDist < 0) || (cMatrix[i][j] < minDist))
@@ -324,7 +335,7 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     
     //mean
     double mean = 0.0;
-    for (size_t i=0; i<size(); ++i)
+    for (size_t i=0; i<mySize; ++i)
     {
         mean += matchDist[i];
     }
@@ -332,21 +343,21 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     
     //variance
     double variance = 0.0;
-    for (size_t i=0; i<size(); ++i)
+    for (size_t i=0; i<mySize; ++i)
     {
         double dif = matchDist[i]-mean;
         variance += dif*dif;
     }
     variance /= size();
     
-    bool duplicate[size()];
+    bool *duplicate = (bool*)malloc(mySize*sizeof(bool));
     for (size_t i=0; i<size(); ++i)
     {
         duplicate[i] = false;
     }
-    for (size_t i=0; i<size()-1; ++i)
+    for (size_t i=0; i<mySize-1; ++i)
     {
-        for (size_t j=i+1; j<size(); ++j)
+        for (size_t j=i+1; j<mySize; ++j)
         {
             if (match[i] == match[j])
             {
@@ -362,7 +373,7 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
     //double threshold = mean+2*sigma;
     double threshold = mean+sigma;
     
-    for (size_t i=0; i<size(); ++i)
+    for (size_t i=0; i<mySize; ++i)
     {
         if (!duplicate[i] && (matchDist[i] < threshold))
         {
@@ -371,6 +382,12 @@ std::vector<boost::uuids::uuid> MentalImage::adjustToCorrespondWith(boost::share
             transferred.push_back(replacement);
         }
     }
+
+    free(duplicate);
+    for (size_t i = 0; i < mySize; ++i) free(cMatrix[i]);
+    free(cMatrix);
+    free(match);
+    free(matchDist);
     
     return transferred;
 }
