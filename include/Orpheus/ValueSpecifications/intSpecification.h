@@ -1,0 +1,59 @@
+//-------------------------------------------------------------------------//
+// This file is a part of  ORPHEUS:                                        //
+//                         Reasoning and                                   //
+//                         Prediction with                                 //
+//                         Heterogeneous                                   //
+//                        rEpresentations                                  //
+//                         Using                                           //
+//                         Simulation                                      //
+//                                                                         //
+// Copyright (C) 2013-2015 Mihai Polceanu <polceanu@enib.fr>               //
+// Copyright (C) 2013-2015 CERV: European Center for Virtual Reality, FR   //
+//                                                                         //
+// ORPHEUS is free software; you can redistribute it and/or                //
+// modify it under the terms of the GNU Lesser General Public              //
+// License as published by the Free Software Foundation; either            //
+// version 2.1 of the License, or (at your option) any later version.      //
+//                                                                         //
+// ORPHEUS is distributed in the hope that it will be useful,              //
+// but WITHOUT ANY WARRANTY; without even the implied warranty of          //
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU        //
+// Lesser General Public License for more details.                         //
+//                                                                         //
+// You should have received a copy of the GNU Lesser General Public        //
+// License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
+//-------------------------------------------------------------------------//
+
+#ifndef INT_SPECIFICATION_H
+#define INT_SPECIFICATION_H
+
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
+
+#include <boost/shared_ptr.hpp>
+
+#include <string>
+
+namespace orpheus {
+namespace value_specifications {
+
+class IntSpecification : public ValueSpecification
+{
+public:
+    IntSpecification(int val=0);
+    virtual ~IntSpecification();
+    
+    virtual std::string asString() const;
+    virtual int asInt() const; //direct method
+    
+    virtual boost::shared_ptr<ValueSpecification> copy() const;
+    
+protected:
+    
+private:
+    int _value;
+    
+};
+
+} } // end of namespace
+
+#endif
