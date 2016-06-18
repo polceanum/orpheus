@@ -24,19 +24,17 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/actionSynthesizer.h"
+#include "Orpheus/SimulationEngine/actionSynthesizer.h"
 
-#include "SimulationEngine/simulationEngine.h"
-#include "ValueSpecifications/valueSpecification.h"
+#include "Orpheus/SimulationEngine/simulationEngine.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/uuid/uuid_io.hpp>
 
 #include <boost/chrono.hpp>
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 ActionSynthesizer::ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy> policy) : _working(false), _tag(tag), _policy(policy), _clearSimulations(false), _actionsSubmittedFromMainThread(false)
 {
@@ -153,11 +151,11 @@ void ActionSynthesizer::start()
 
 void ActionSynthesizer::stop()
 {
-	_working = false;
-	if (_thread)
-	{
-		_thread->join();
-	}
+    _working = false;
+    if (_thread)
+    {
+        _thread->join();
+    }
 }
 
 void ActionSynthesizer::worker()
@@ -260,5 +258,4 @@ void ActionSynthesizer::worker()
     }
 }
 
-}
-}
+} } // end of namespace

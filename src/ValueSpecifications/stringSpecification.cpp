@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/stringSpecification.h"
+#include "Orpheus/ValueSpecifications/stringSpecification.h"
 
 #include <boost/lexical_cast.hpp>
 
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 StringSpecification::StringSpecification(std::string val) : ValueSpecification(), _value(val)
 {
@@ -54,5 +52,4 @@ boost::shared_ptr<ValueSpecification> StringSpecification::copy() const
     return c;
 }
 
-}
-}
+} } // end of namespace

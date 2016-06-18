@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/synthesizerPolicyDefault.h"
+#include "Orpheus/SimulationEngine/synthesizerPolicyDefault.h"
 
-#include "ValueSpecifications/valueSpecification.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SynthesizerPolicyDefault::SynthesizerPolicyDefault() : SynthesizerPolicy()
 {
@@ -108,5 +106,4 @@ bool SynthesizerPolicyDefault::apply(boost::shared_ptr<Simulation> source, std::
     return false;
 }
 
-}
-}
+} } // end of namespace

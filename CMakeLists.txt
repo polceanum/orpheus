@@ -57,197 +57,81 @@ LINK_LIBRARIES(
     #-- BOOST --#
     boost_system
     boost_thread
+    boost_serialization
     
     #-- dynamic linking --#
     dl
 )
 ENDIF()
 
-IF (WIN32)
-	ADD_LIBRARY(ORPHEUS SHARED
-        
-        #Communication package
-        ./include/Communication/communicationManager.h
-        ./src/Communication/communicationManager.cpp
-        ./include/Communication/tcp_connection.h
-        ./src/Communication/tcp_connection.cpp
-        ./include/Communication/tcp_server.h
-        ./src/Communication/tcp_server.cpp
-        ./include/Communication/tcp_client.h
-        ./src/Communication/tcp_client.cpp
-        ./include/Communication/request.h
-        ./src/Communication/request.cpp
-        
-        #GoalSystem package
-        ./include/GoalSystem/goal.h
-        ./src/GoalSystem/goal.cpp
-        
-        #Models package
-        ./include/Models/model.h
-        ./src/Models/model.cpp
-        ./include/Models/modelPermissions.h
-        ./src/Models/modelPermissions.cpp
-        
-        #ModelAssignment package
-        ./include/ModelAssignment/modelAssignment.h
-        ./src/ModelAssignment/modelAssignment.cpp
-        
-        #ModelTraining package
-        ./include/ModelTraining/modelTrainer.h
-        ./src/ModelTraining/modelTrainer.cpp
-        ./include/ModelTraining/trainingSession.h
-        ./src/ModelTraining/trainingSession.cpp
-        ./include/ModelTraining/modelFactory.h
-        ./src/ModelTraining/modelFactory.cpp
-        ./include/ModelTraining/modelCaching.h
-        ./src/ModelTraining/modelCaching.cpp
 
-        #Metamodel package
-        ./include/Metamodel/mentalImage.h
-        ./src/Metamodel/mentalImage.cpp
-        ./include/Metamodel/mentalEntity.h
-        ./src/Metamodel/mentalEntity.cpp
+ADD_LIBRARY(ORPHEUS SHARED
+    
+    # Communication package
+    ./src/Communication/communicationManager.cpp
+    ./src/Communication/tcp_server.cpp
+    ./src/Communication/tcp_client.cpp
+    ./src/Communication/tcp_connection.cpp
+    ./src/Communication/request.cpp
+    ./src/Communication/subscriptionManager.cpp
+    
+    # GoalSystem package
+    ./src/GoalSystem/goal.cpp
+    
+    # Models package
+    ./src/Models/model.cpp
+    ./src/Models/modelPermissions.cpp
+    
+    # ModelAssignment package
+    ./src/ModelAssignment/modelAssignment.cpp
+    
+    # ModelTraining package
+    ./src/ModelTraining/modelTrainer.cpp
+    ./src/ModelTraining/trainingSession.cpp
+    ./src/ModelTraining/modelFactory.cpp
+    ./src/ModelTraining/modelCaching.cpp
 
-        #SimulationEngine package
-        ./include/SimulationEngine/simulationEngine.h
-        ./src/SimulationEngine/simulationEngine.cpp
-        ./include/SimulationEngine/simulation.h
-        ./src/SimulationEngine/simulation.cpp
-        ./include/SimulationEngine/simulationLocal.h
-        ./src/SimulationEngine/simulationLocal.cpp
-        ./include/SimulationEngine/simulationRemote.h
-        ./src/SimulationEngine/simulationRemote.cpp
-        ./include/SimulationEngine/simulationLocalStrange.h
-        ./src/SimulationEngine/simulationLocalStrange.cpp
-        ./include/SimulationEngine/simulationController.h
-        ./src/SimulationEngine/simulationController.cpp
-        ./include/SimulationEngine/simulationControllerSingle.h
-        ./src/SimulationEngine/simulationControllerSingle.cpp
-        ./include/SimulationEngine/simulationControllerMulti.h
-        ./src/SimulationEngine/simulationControllerMulti.cpp
-        ./include/SimulationEngine/actionSynthesizer.h
-        ./src/SimulationEngine/actionSynthesizer.cpp
-        ./include/SimulationEngine/synthesizerPolicy.h
-        ./src/SimulationEngine/synthesizerPolicy.cpp
-        ./include/SimulationEngine/synthesizerPolicyDefault.h
-        ./src/SimulationEngine/synthesizerPolicyDefault.cpp
-        
-        #Tools
-        ./include/Tools/base64.h
-        ./src/Tools/base64.cpp
+    # Metamodel package
+    ./src/Metamodel/mentalImage.cpp
+    ./src/Metamodel/mentalEntity.cpp
 
-        #ValueSpecifications package
-        ./include/ValueSpecifications/valueSpecification.h
-        ./src/ValueSpecifications/valueSpecification.cpp
-        ./include/ValueSpecifications/boolSpecification.h
-        ./src/ValueSpecifications/boolSpecification.cpp
-        ./include/ValueSpecifications/intSpecification.h
-        ./src/ValueSpecifications/intSpecification.cpp
-        ./include/ValueSpecifications/longLongSpecification.h
-        ./src/ValueSpecifications/longLongSpecification.cpp
-        ./include/ValueSpecifications/floatSpecification.h
-        ./src/ValueSpecifications/floatSpecification.cpp
-        ./include/ValueSpecifications/doubleSpecification.h
-        ./src/ValueSpecifications/doubleSpecification.cpp
-        ./include/ValueSpecifications/stringSpecification.h
-        ./src/ValueSpecifications/stringSpecification.cpp
-        ./include/ValueSpecifications/valueBag.h
-        ./src/ValueSpecifications/valueBag.cpp
-        
-        ./src/main.cpp
-	)
-	
-ELSE()
-	ADD_LIBRARY(ORPHEUS SHARED
-	
-        #Communication package
-        ./include/Communication/communicationManager.h
-        ./src/Communication/communicationManager.cpp
-        ./include/Communication/tcp_connection.h
-        ./src/Communication/tcp_connection.cpp
-        ./include/Communication/tcp_server.h
-        ./src/Communication/tcp_server.cpp
-        ./include/Communication/tcp_client.h
-        ./src/Communication/tcp_client.cpp
-        ./include/Communication/request.h
-        ./src/Communication/request.cpp
-        
-        #GoalSystem package
-        ./include/GoalSystem/goal.h
-        ./src/GoalSystem/goal.cpp
-        
-        #Models package
-        ./include/Models/model.h
-        ./src/Models/model.cpp
-        ./include/Models/modelPermissions.h
-        ./src/Models/modelPermissions.cpp
-        
-        #ModelAssignment package
-        ./include/ModelAssignment/modelAssignment.h
-        ./src/ModelAssignment/modelAssignment.cpp
-        
-        #ModelTraining package
-        ./include/ModelTraining/modelTrainer.h
-        ./src/ModelTraining/modelTrainer.cpp
-        ./include/ModelTraining/trainingSession.h
-        ./src/ModelTraining/trainingSession.cpp
-        ./include/ModelTraining/modelFactory.h
-        ./src/ModelTraining/modelFactory.cpp
-        ./include/ModelTraining/modelCaching.h
-        ./src/ModelTraining/modelCaching.cpp
+    # SimulationEngine package
+    ./src/SimulationEngine/simulationEngine.cpp
+    ./src/SimulationEngine/simulation.cpp
+    ./src/SimulationEngine/simulationLocal.cpp
+    ./src/SimulationEngine/simulationRemote.cpp
+    ./src/SimulationEngine/simulationLocalStrange.cpp
+    ./src/SimulationEngine/simulationController.cpp
+    ./src/SimulationEngine/simulationControllerSingle.cpp
+    ./src/SimulationEngine/simulationControllerMulti.cpp
+    ./src/SimulationEngine/actionSynthesizer.cpp
+    ./src/SimulationEngine/synthesizerPolicy.cpp
+    ./src/SimulationEngine/synthesizerPolicyDefault.cpp
+    
+    # ValueSpecifications package1
+    ./src/ValueSpecifications/valueSpecification.cpp
+    ./src/ValueSpecifications/boolSpecification.cpp
+    ./src/ValueSpecifications/intSpecification.cpp
+    ./src/ValueSpecifications/longLongSpecification.cpp
+    ./src/ValueSpecifications/floatSpecification.cpp
+    ./src/ValueSpecifications/doubleSpecification.cpp
+    ./src/ValueSpecifications/stringSpecification.cpp
+    ./src/ValueSpecifications/valueBag.cpp
+    
+    ./src/main.cpp
+)
 
-        #Metamodel package
-        ./include/Metamodel/mentalImage.h
-        ./src/Metamodel/mentalImage.cpp
-        ./include/Metamodel/mentalEntity.h
-        ./src/Metamodel/mentalEntity.cpp
+#--------------------------------------------------#
 
-        #SimulationEngine package
-        ./include/SimulationEngine/simulationEngine.h
-        ./src/SimulationEngine/simulationEngine.cpp
-        ./include/SimulationEngine/simulation.h
-        ./src/SimulationEngine/simulation.cpp
-        ./include/SimulationEngine/simulationLocal.h
-        ./src/SimulationEngine/simulationLocal.cpp
-        ./include/SimulationEngine/simulationRemote.h
-        ./src/SimulationEngine/simulationRemote.cpp
-        ./include/SimulationEngine/simulationLocalStrange.h
-        ./src/SimulationEngine/simulationLocalStrange.cpp
-        ./include/SimulationEngine/simulationController.h
-        ./src/SimulationEngine/simulationController.cpp
-        ./include/SimulationEngine/simulationControllerSingle.h
-        ./src/SimulationEngine/simulationControllerSingle.cpp
-        ./include/SimulationEngine/simulationControllerMulti.h
-        ./src/SimulationEngine/simulationControllerMulti.cpp
-        ./include/SimulationEngine/actionSynthesizer.h
-        ./src/SimulationEngine/actionSynthesizer.cpp
-        ./include/SimulationEngine/synthesizerPolicy.h
-        ./src/SimulationEngine/synthesizerPolicy.cpp
-        ./include/SimulationEngine/synthesizerPolicyDefault.h
-        ./src/SimulationEngine/synthesizerPolicyDefault.cpp
-        
-        #Tools
-        ./include/Tools/base64.h
-        ./src/Tools/base64.cpp
+LINK_LIBRARIES(
+    #-- BOOST --#
+    boost_system
+    boost_thread
+    boost_serialization
+    
+    ORPHEUS
+)
 
-        #ValueSpecifications package
-        ./include/ValueSpecifications/valueSpecification.h
-        ./src/ValueSpecifications/valueSpecification.cpp
-        ./include/ValueSpecifications/boolSpecification.h
-        ./src/ValueSpecifications/boolSpecification.cpp
-        ./include/ValueSpecifications/intSpecification.h
-        ./src/ValueSpecifications/intSpecification.cpp
-        ./include/ValueSpecifications/longLongSpecification.h
-        ./src/ValueSpecifications/longLongSpecification.cpp
-        ./include/ValueSpecifications/floatSpecification.h
-        ./src/ValueSpecifications/floatSpecification.cpp
-        ./include/ValueSpecifications/doubleSpecification.h
-        ./src/ValueSpecifications/doubleSpecification.cpp
-        ./include/ValueSpecifications/stringSpecification.h
-        ./src/ValueSpecifications/stringSpecification.cpp
-        ./include/ValueSpecifications/valueBag.h
-        ./src/ValueSpecifications/valueBag.cpp
-        
-        ./src/main.cpp
-	)
-ENDIF()
+ADD_EXECUTABLE(testCommunication
+    ./tests/testCommunication.cpp
+)

@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulation.h"
+#include "Orpheus/SimulationEngine/simulation.h"
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
-Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0), _invalid(false)
+Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0), _invalid(false), _subscriptionManager()
 {
     
 }
@@ -41,77 +39,9 @@ Simulation::~Simulation()
 
 }
 
-void Simulation::addSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
-{
-    _subscriptionMutex.lock();
-        _subscribers.push_back(client);
-    _subscriptionMutex.unlock();
-}
-
-bool Simulation::hasSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
-{
-    bool has = false;
-    _subscriptionMutex.lock();
-        std::vector<boost::shared_ptr<orpheus::communication::tcp_client> >::iterator it;
-        it = std::find(_subscribers.begin(), _subscribers.end(), client);
-        if (it != _subscribers.end())
-        {
-            has = true;
-        }
-    _subscriptionMutex.unlock();
-    return has;
-}
-
-void Simulation::removeSubscriber(boost::shared_ptr<orpheus::communication::tcp_client> client)
-{
-    _subscriptionMutex.lock();
-        std::vector<boost::shared_ptr<orpheus::communication::tcp_client> >::iterator it;
-        it = std::find(_subscribers.begin(), _subscribers.end(), client);
-        if (it != _subscribers.end())
-        {
-            _subscribers.erase(it);
-        }
-    _subscriptionMutex.unlock();
-}
-
-void Simulation::transferSubscriptionsFrom(boost::shared_ptr<Simulation> sim)
-{
-    _subscriptionMutex.lock();
-    sim->_subscriptionMutex.lock();
-            _subscribers = sim->_subscribers;
-    sim->_subscriptionMutex.unlock();
-    _subscriptionMutex.unlock();
-    
-    //std::cerr << "transferred " << _subscribers.size() << " clients" << std::endl;
-}
-
 double Simulation::getTotalProcessingTime() const //how much time did it really take to simulate ?
 {
     return _totalProcessingTime;
-}
-
-void Simulation::_feedImageToSubscribers(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
-{
-    _subscriptionMutex.lock();
-    if (_subscribers.size() > 0)
-    {
-        std::string imgStr = img->toString()+"\n";
-        if (imgStr != "\n")
-        {
-            for (int i=0; i<_subscribers.size(); ++i)
-            {
-                if (!_subscribers[i]->is_connected())
-                {
-                    std::cerr << "Lost connection to " << _subscribers[i]->getHost() << ":" << _subscribers[i]->getPort() << " ... unsubscribing." << std::endl;
-                    _subscribers.erase(_subscribers.begin()+i);
-                    i--;
-                    continue;
-                }
-                _subscribers[i]->send(imgStr);
-            }
-        }
-    }
-    _subscriptionMutex.unlock();
 }
 
 void Simulation::setInvalid(bool i)
@@ -154,5 +84,4 @@ boost::shared_ptr<const orpheus::goal_system::Goal> Simulation::getGoal() const
     return _goal;
 }
 
-}
-}
+} } // end of namespace

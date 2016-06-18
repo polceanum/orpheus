@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationEngine.h"
+#include "Orpheus/SimulationEngine/simulationEngine.h"
 
 #include <boost/uuid/uuid_io.hpp>
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 boost::shared_ptr<SimulationEngine> SimulationEngine::_instance;
 
@@ -47,51 +45,36 @@ SimulationEngine::~SimulationEngine()
 
 boost::shared_ptr<SimulationEngine> SimulationEngine::getInstance()
 {
-	if (!_instance)
-	{
-		_instance = boost::shared_ptr<SimulationEngine>(new SimulationEngine());
+    if (!_instance)
+    {
+        _instance = boost::shared_ptr<SimulationEngine>(new SimulationEngine());
         
         //start garbage collector
         _instance->_garbageMan = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&SimulationEngine::_collectGarbage, _instance)));
-	}
-	
-	return _instance;
+    }
+    
+    return _instance;
 }
 
 void SimulationEngine::addSimulation(boost::shared_ptr<Simulation> sim)
 {
-	for (int i=0; i<_simulations.size(); ++i)
-	{
-		if (_simulations[i] == sim)
-		{
-			std::cerr << "Trying to add already existing simulation, skipping." << std::endl;
-			return;
-		}
-	}
-	
+    for (int i=0; i<_simulations.size(); ++i)
+    {
+        if (_simulations[i] == sim)
+        {
+            std::cerr << "Trying to add already existing simulation, skipping." << std::endl;
+            return;
+        }
+    }
+    
     _simMutex.lock();
-	_simulations.push_back(sim);
+    _simulations.push_back(sim);
     _simMutex.unlock();
     
     //add subscribers
-    if (_subscriberLists.find(_simulations.size()-1) != _subscriberLists.end())
+    if (_subscribtionList.find(_simulations.size()-1) != _subscribtionList.end())
     {
-        std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > &subs = _subscriberLists.at(_simulations.size()-1);
-        for (std::size_t i=0; i<subs.size(); ++i)
-        {
-            if (!subs[i]->is_connected())
-            {
-                std::cerr << "Lost connection to " << subs[i]->getHost() << ":" << subs[i]->getPort() << " ... removing from subscribers list." << std::endl;
-                subs.erase(subs.begin()+i);
-                i--;
-                continue;
-            }
-            
-            if (!sim->hasSubscriber(subs[i]))
-            {
-                sim->addSubscriber(subs[i]);
-            }
-        }
+        sim->getSubscriptionManager()->transferSubscriptionsFrom(_subscribtionList.at(_simulations.size()-1));
     }
 }
 
@@ -103,7 +86,7 @@ void SimulationEngine::removeSimulation(std::size_t index)
         _garbage.push_back(_simulations[index]);
     _garbageMutex.unlock();
     
-	_simulations.erase(_simulations.begin()+index);
+    _simulations.erase(_simulations.begin()+index);
 }
 
 void SimulationEngine::removeSimulation(boost::shared_ptr<Simulation> sim)
@@ -188,27 +171,17 @@ boost::shared_ptr<Simulation> SimulationEngine::accessSimulation(boost::uuids::u
 
 std::size_t SimulationEngine::size()
 {
-	return _simulations.size();
+    return _simulations.size();
 }
 
 void SimulationEngine::addSubscriber(std::size_t simIndex, boost::shared_ptr<orpheus::communication::tcp_client> client)
 {
-    if (_subscriberLists.find(simIndex) == _subscriberLists.end())
+    if (_subscribtionList.find(simIndex) == _subscribtionList.end())
     {
-        _subscriberLists.insert ( std::pair<std::size_t, std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > >(simIndex, std::vector<boost::shared_ptr<orpheus::communication::tcp_client> >()) );
+        _subscribtionList.insert ( std::pair<std::size_t, boost::shared_ptr<orpheus::communication::SubscriptionManager> >(simIndex, boost::shared_ptr<orpheus::communication::SubscriptionManager>(new orpheus::communication::SubscriptionManager()) ));
     }
     
-    std::vector<boost::shared_ptr<orpheus::communication::tcp_client> > &subs = _subscriberLists.at(simIndex);
-    for (std::size_t i=0; i<subs.size(); ++i)
-    {
-        if (subs[i] == client)
-        {
-            std::cerr << "SimulationEngine::addSubscriber() : Subscriber already in list. Ignoring request." << std::endl;
-            return;
-        }
-    }
-    
-    subs.push_back(client);
+    _subscribtionList.at(simIndex)->addSubscriber(client);
 }
 
 void SimulationEngine::_collectGarbage()
@@ -229,5 +202,4 @@ void SimulationEngine::_collectGarbage()
     }
 }
 
-}
-}
+} } // end of namespace

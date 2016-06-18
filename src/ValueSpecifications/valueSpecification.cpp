@@ -24,24 +24,21 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/valueSpecification.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
+
+#include "Orpheus/ValueSpecifications/boolSpecification.h"
+#include "Orpheus/ValueSpecifications/intSpecification.h"
+#include "Orpheus/ValueSpecifications/longLongSpecification.h"
+#include "Orpheus/ValueSpecifications/floatSpecification.h"
+#include "Orpheus/ValueSpecifications/doubleSpecification.h"
+#include "Orpheus/ValueSpecifications/stringSpecification.h"
+
+#include <boost/lexical_cast.hpp>
 
 #include <iostream>
 
-#include <boost/lexical_cast.hpp>
-#include "Tools/base64.h"
-
-#include "ValueSpecifications/boolSpecification.h"
-#include "ValueSpecifications/intSpecification.h"
-#include "ValueSpecifications/longLongSpecification.h"
-#include "ValueSpecifications/floatSpecification.h"
-#include "ValueSpecifications/doubleSpecification.h"
-#include "ValueSpecifications/stringSpecification.h"
-
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 ValueSpecification::ValueSpecification()
 {
@@ -108,6 +105,10 @@ boost::shared_ptr<ValueSpecification> ValueSpecification::String(std::string val
     return boost::shared_ptr<StringSpecification>(new StringSpecification(value));
 }
 
+//dummy
+std::string ValueSpecification::toString() const { return ""; }
+boost::shared_ptr<ValueSpecification> ValueSpecification::fromString(const std::string &str) { return boost::shared_ptr<ValueSpecification>(); }
+/*
 //serialization purpose
 std::string ValueSpecification::toString() const
 {
@@ -169,6 +170,6 @@ boost::shared_ptr<ValueSpecification> ValueSpecification::fromString(const std::
     
     return val;
 }
+*/
 
-}
-}
+} } // end of namespace

@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/boolSpecification.h"
+#include "Orpheus/ValueSpecifications/boolSpecification.h"
 
 #include <boost/lexical_cast.hpp>
 
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 BoolSpecification::BoolSpecification(bool val) : ValueSpecification(), _value(val)
 {
@@ -59,5 +57,4 @@ boost::shared_ptr<ValueSpecification> BoolSpecification::copy() const
     return c;
 }
 
-}
-}
+} } // end of namespace

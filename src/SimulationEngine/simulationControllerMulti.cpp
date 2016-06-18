@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationControllerMulti.h"
+#include "Orpheus/SimulationEngine/simulationControllerMulti.h"
 
-#include "ValueSpecifications/valueSpecification.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SimulationControllerMulti::SimulationControllerMulti(std::string tag, std::vector<boost::shared_ptr<orpheus::models::Model> > targets) : SimulationController(tag), _targetModels(targets)
 {
@@ -74,5 +72,4 @@ void SimulationControllerMulti::mutateModelParameters(boost::shared_ptr<const or
     }
 }
 
-}
-}
+} } // end of namespace

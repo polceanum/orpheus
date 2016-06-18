@@ -24,17 +24,14 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/valueBag.h"
+#include "Orpheus/ValueSpecifications/valueBag.h"
 
-#include "Tools/base64.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
+
 #include <boost/tokenizer.hpp>
 
-#include "ValueSpecifications/valueSpecification.h"
-
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 ValueBag::ValueBag()
 {
@@ -46,6 +43,10 @@ ValueBag::~ValueBag()
     
 }
 
+//dummy
+std::string ValueBag::toString() { return ""; }
+ValueBag ValueBag::fromString(std::string str) { ValueBag bag; return bag; }
+/*
 //serialization purpose
 std::string ValueBag::toString()
 {
@@ -87,6 +88,7 @@ ValueBag ValueBag::fromString(std::string str)
     
     return bag;
 }
+*/
 
 std::map<std::string, boost::shared_ptr<ValueSpecification> >& ValueBag::content()
 {
@@ -127,5 +129,4 @@ void ValueBag::setValuesFrom(const ValueBag &bag)
     }
 }
 
-}
-}
+} } // end of namespace

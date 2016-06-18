@@ -28,7 +28,7 @@
 // Special thanks to Fabrice Harrouet [http://www.enib.fr/~harrouet/] for help on dynamic loading //
 //------------------------------------------------------------------------------------------------//
 
-#include "ModelTraining/modelFactory.h"
+#include "Orpheus/ModelTraining/modelFactory.h"
 
 #ifdef __linux__
     #include <dlfcn.h>
@@ -36,10 +36,8 @@
     #include <Windows.h>
 #endif
 
-namespace orpheus
-{
-namespace model_training
-{
+namespace orpheus {
+namespace model_training {
 
 boost::shared_ptr<ModelFactory> ModelFactory::_instance;
 
@@ -65,12 +63,12 @@ ModelFactory::~ModelFactory()
 
 boost::shared_ptr<ModelFactory> ModelFactory::getInstance()
 {
-	if (!_instance)
-	{
-		_instance = boost::shared_ptr<ModelFactory>(new ModelFactory());
-	}
-	
-	return _instance;
+    if (!_instance)
+    {
+        _instance = boost::shared_ptr<ModelFactory>(new ModelFactory());
+    }
+    
+    return _instance;
 }
 
 boost::shared_ptr<orpheus::models::Model> ModelFactory::createModel(std::string type)
@@ -117,5 +115,4 @@ boost::shared_ptr<orpheus::models::Model> ModelFactory::createModel(std::string 
     return boost::shared_ptr<orpheus::models::Model>(); //null
 }
 
-}
-}
+} } // end of namespace

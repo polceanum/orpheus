@@ -24,12 +24,10 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ModelTraining/trainingSession.h"
+#include "Orpheus/ModelTraining/trainingSession.h"
 
-namespace orpheus
-{
-namespace model_training
-{
+namespace orpheus {
+namespace model_training {
 
 TrainingSession::TrainingSession() : _sessionId(boost::uuids::random_generator()()), _working(false), _stepSize(0.1), _modelsInitalized(false)
 {
@@ -45,7 +43,7 @@ TrainingSession::~TrainingSession()
 void TrainingSession::start()
 {
     bool working = false;
-	_mutex.lock();
+    _mutex.lock();
         working = _working;
     _mutex.unlock();
     
@@ -62,22 +60,22 @@ void TrainingSession::start()
 
 void TrainingSession::stop()
 {
-	_mutex.lock();
-		_working = false;
-	_mutex.unlock();
-	if (_thread)
-	{
-		_thread->join();
-	}
+    _mutex.lock();
+        _working = false;
+    _mutex.unlock();
+    if (_thread)
+    {
+        _thread->join();
+    }
 }
 
 void TrainingSession::destroy()
 {
-	stop();
-	for (int i=0; i<_models.size(); ++i)
-	{
-		_models[i]->erase();
-	}
+    stop();
+    for (int i=0; i<_models.size(); ++i)
+    {
+        _models[i]->erase();
+    }
 }
 
 void TrainingSession::setStepSize(double s)
@@ -163,15 +161,15 @@ void TrainingSession::worker()
         _modelsInitalized = true;
     }
     
-	while (true)
-	{
+    while (true)
+    {
         bool working = true;
         _mutex.lock();
             working = _working;
         _mutex.unlock();
         
-		if(working)
-		{
+        if(working)
+        {
             boost::shared_ptr<orpheus::metamodel::MentalImage> imgBegin;
             boost::shared_ptr<orpheus::metamodel::MentalImage> imgEnd;
             orpheus::value_specifications::ValueBag paramsBegin;
@@ -234,16 +232,15 @@ void TrainingSession::worker()
                 //std::cerr << "Session error: " << cError << std::endl;
             }
             //-----------------------------------------------------------------------------------------------------------------------------//
-		}
-		else
-		{
-			break; //stops thread
-		}
+        }
+        else
+        {
+            break; //stops thread
+        }
         
         //boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
         boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
-	}
+    }
 }
 
-}
-}
+} } // end of namespace

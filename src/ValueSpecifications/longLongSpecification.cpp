@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/longLongSpecification.h"
+#include "Orpheus/ValueSpecifications/longLongSpecification.h"
 
 #include <boost/lexical_cast.hpp>
 
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 LongLongSpecification::LongLongSpecification(long long val) : ValueSpecification(), _value(val)
 {
@@ -59,5 +57,4 @@ boost::shared_ptr<ValueSpecification> LongLongSpecification::copy() const
     return c;
 }
 
-}
-}
+} } // end of namespace

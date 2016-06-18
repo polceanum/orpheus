@@ -24,21 +24,19 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "GoalSystem/goal.h"
+#include "Orpheus/GoalSystem/goal.h"
 
-namespace orpheus
-{
-namespace goal_system
-{
+namespace orpheus {
+namespace goal_system {
 
 Goal::Goal() : _satisfaction(0.0), _satisfactionThreshold(0.99), _abortSimulation(false)
 {
-	
+    
 }
 
 Goal::~Goal()
 {
-	
+    
 }
 
 bool Goal::isSatisfied() const
@@ -66,5 +64,4 @@ bool Goal::requestsAbortSimulation() const
     return _abortSimulation;
 }
 
-}
-}
+} } // end of namespace

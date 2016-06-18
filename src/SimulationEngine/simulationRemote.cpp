@@ -24,23 +24,19 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationRemote.h"
+#include "Orpheus/SimulationEngine/simulationRemote.h"
 
-#include "Communication/communicationManager.h"
-
-#include "Tools/base64.h"
+#include "Orpheus/Communication/communicationManager.h"
 
 #include <boost/uuid/uuid_io.hpp>
 #include <boost/tokenizer.hpp>
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SimulationRemote::SimulationRemote(boost::shared_ptr<orpheus::metamodel::MentalImage> img, std::string ip, std::string port) : Simulation(), _host(ip), _port(port)
 {
-    _slaveClient = orpheus::communication::CommunicationManager::getInstance(_host+":"+_port)->getClient(ip, port);
+    //_slaveClient = orpheus::communication::CommunicationManager::getInstance(_host+":"+_port)->getClient(ip, port);
     _simulationImage = img->copy();
     _goalAchieved = false;
     _working = false;
@@ -53,7 +49,7 @@ SimulationRemote::~SimulationRemote()
 
 void SimulationRemote::start()
 {
-	//boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
+    //boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
     //_simulationImage->setZeroTime(now);
     
     /*
@@ -69,17 +65,17 @@ void SimulationRemote::start()
     
     _working = true;
     
-    _slaveClient->send(requestString+":"+orpheus::communication::CommunicationManager::getInstance(_host+":"+_port)->getServer()->getPort()+"\n");
+    //_slaveClient->send(requestString+":"+orpheus::communication::CommunicationManager::getInstance(_host+":"+_port)->getServer()->getPort()+"\n");
 }
 
 void SimulationRemote::stop()
 {
-	
+    
 }
 
 void SimulationRemote::destroy()
 {
-	
+    
 }
 
 void SimulationRemote::setMaxRunTime(double seconds)
@@ -166,7 +162,7 @@ void SimulationRemote::deserializeSimulationControllerHistory(std::string &str)
 {
     std::vector<orpheus::value_specifications::ValueBag> params;
     
-    const std::string &decodedString = base64_decode(str);
+    const std::string &decodedString = ""; //base64_decode(str);
     boost::char_separator<char> sep(":");
     boost::tokenizer<boost::char_separator<char> > tokens(decodedString, sep);
     for (boost::tokenizer<boost::char_separator<char> >::iterator tok_iter = tokens.begin(); tok_iter!=tokens.end(); ++tok_iter)
@@ -179,5 +175,4 @@ void SimulationRemote::deserializeSimulationControllerHistory(std::string &str)
     _parameterHistory = params;
 }
 
-}
-}
+} } // end of namespace

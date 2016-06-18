@@ -24,17 +24,14 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Metamodel/mentalEntity.h"
+#include "Orpheus/Metamodel/mentalEntity.h"
 
 #include <boost/lexical_cast.hpp>
 #include <boost/uuid/uuid_io.hpp>
 #include <boost/tokenizer.hpp>
-#include "Tools/base64.h"
 
-namespace orpheus
-{
-namespace metamodel
-{
+namespace orpheus {
+namespace metamodel {
 
 MentalEntity::MentalEntity() : id(boost::uuids::random_generator()())
 {
@@ -54,6 +51,11 @@ MentalEntity::~MentalEntity()
     
 }
 
+//dummy
+std::string MentalEntity::toString() { return ""; }
+void MentalEntity::fromString(const std::string &str) {}
+
+/*
 std::string MentalEntity::toString()
 {
     std::string serialObj = "";
@@ -113,6 +115,7 @@ void MentalEntity::fromString(const std::string &str)
         slot++;
     }
 }
+*/
 
 double MentalEntity::differenceTo(const MentalEntity & po) const
 {
@@ -138,17 +141,4 @@ double MentalEntity::differenceTo(const MentalEntity & po) const
     return diff;
 }
 
-/*
-MentalEntity MentalEntity::copy()
-{
-    MentalEntity po;
-    po.id = this->id;
-    po.pos = this->pos;
-    po.rot = this->rot;
-    po.lvel = this->lvel;
-    po.avel = this->avel;
-    return po;
-}
-*/
-}
-}
+} } // end of namespace

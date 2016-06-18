@@ -24,23 +24,21 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Models/modelPermissions.h"
+#include "Orpheus/Models/modelPermissions.h"
 
-#include "Metamodel/mentalImage.h"
+#include "Orpheus/Metamodel/mentalImage.h"
 
-namespace orpheus
-{
-namespace models
-{
+namespace orpheus {
+namespace models {
 
 ModelPermissions::ModelPermissions()
 {
-	
+    
 }
 
 ModelPermissions::~ModelPermissions()
 {
-	
+    
 }
 
 void ModelPermissions::grantAll(boost::shared_ptr<orpheus::metamodel::MentalImage> img)
@@ -90,5 +88,4 @@ std::vector<boost::uuids::uuid> ModelPermissions::getPermissionList()
     return ret;
 }
 
-}
-}
+} } // end of namespace

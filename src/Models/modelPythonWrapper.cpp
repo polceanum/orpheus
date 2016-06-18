@@ -24,23 +24,21 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Models/modelPythonWrapper.h"
+#include "Orpheus/Models/modelPythonWrapper.h"
 
 #include <boost/date_time/posix_time/posix_time.hpp>
 
-namespace orpheus
-{
-namespace models
-{
+namespace orpheus {
+namespace models {
 
 ModelPythonWrapper::ModelPythonWrapper()
 {
-	
+    
 }
 
 ModelPythonWrapper::~ModelPythonWrapper()
 {
-	
+    
 }
 
 
@@ -162,43 +160,4 @@ void ModelPythonWrapper::py_call(std::string func)
     }
 }
 
-/*
-void ModelPythonWrapper::py_call(std::string func, std::map<std::string, float> args)
-{
-    PyExternalUser::Use use(*_pyUser);
-    try
-    {
-        try
-        {
-            boost::python::object f = boost::python::extract<boost::python::object>(_context[func.c_str()]);
-            if(f)
-            {
-                boost::python::dict dictData;
-                std::map<std::string, float>::iterator iter;
-                for (iter = args.begin(); iter != args.end(); ++iter)
-                {
-                    dictData[iter->first] = iter->second;
-                }
-                
-                f(dictData); //call the function !
-            }
-            else
-            {
-                std::cerr << "Script did not have a " << func << " function!\n";
-            }
-        }
-        catch(const boost::python::error_already_set &e)
-        {
-            std::cerr << "Exception in script: ";
-            ModelPythonWrapper::PythonContextManager::getInstance()->print_py_error();
-        }
-    }
-    catch(const std::exception &e)
-    {
-        std::cerr << "Exception in script: " << e.what() << "\n";
-    }
-}
-*/
-
-}
-}
+} } // end of namespace

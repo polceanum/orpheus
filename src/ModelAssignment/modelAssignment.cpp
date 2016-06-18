@@ -24,14 +24,10 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ModelAssignment/modelAssignment.h"
+#include "Orpheus/ModelAssignment/modelAssignment.h"
 
-//#include "Models/Physics/bulletSimulation.h"
-
-namespace orpheus
-{
-namespace model_assignment
-{
+namespace orpheus {
+namespace model_assignment {
 
 boost::shared_ptr<ModelAssignment> ModelAssignment::_instance;
 
@@ -43,11 +39,11 @@ ModelAssignment::~ModelAssignment()
 boost::shared_ptr<ModelAssignment> ModelAssignment::getInstance()
 {
     if (!_instance)
-	{
-		_instance = boost::shared_ptr<ModelAssignment>(new ModelAssignment());
-	}
-	
-	return _instance;
+    {
+        _instance = boost::shared_ptr<ModelAssignment>(new ModelAssignment());
+    }
+    
+    return _instance;
 }
 
 void ModelAssignment::learnObjectModelAssociations(std::vector<boost::uuids::uuid> transferred, boost::shared_ptr<orpheus::simulation_engine::Simulation> sim)
@@ -163,8 +159,7 @@ std::vector<boost::uuids::uuid> ModelAssignment::adjustToCorrespondWith(boost::s
 
 ModelAssignment::ModelAssignment() : _generator(time(0))
 {
-	
+    
 }
 
-}
-}
+} } // end of namespace

@@ -24,23 +24,21 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Models/model.h"
+#include "Orpheus/Models/model.h"
 
-#include "Metamodel/mentalImage.h"
+#include "Orpheus/Metamodel/mentalImage.h"
 
-namespace orpheus
-{
-namespace models
-{
+namespace orpheus {
+namespace models {
 
 Model::Model()
 {
-	
+    
 }
 
 Model::~Model()
 {
-	
+    
 }
 
 void Model::learn(boost::shared_ptr<const orpheus::metamodel::MentalImage>, boost::shared_ptr<const orpheus::metamodel::MentalImage>, const orpheus::value_specifications::ValueBag&)
@@ -72,7 +70,7 @@ void Model::loadInternalData()
 void Model::reset()
 {
     erase();
-	initialize();
+    initialize();
 }
 
 void Model::step(double dt, boost::shared_ptr<const orpheus::metamodel::MentalImage> input, boost::shared_ptr<orpheus::metamodel::MentalImage> result)
@@ -121,5 +119,4 @@ bool Model::hasParameter(std::string param)
     return (_parameters.content().find(param) != _parameters.content().end());
 }
 
-}
-}
+} } // end of namespace

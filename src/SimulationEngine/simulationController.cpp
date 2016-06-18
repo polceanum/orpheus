@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationController.h"
+#include "Orpheus/SimulationEngine/simulationController.h"
 
-#include "ValueSpecifications/valueSpecification.h"
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SimulationController::SimulationController(std::string tag) : _tag(tag)
 {
@@ -65,5 +63,4 @@ void SimulationController::transferParameterHistory(std::vector<orpheus::value_s
     }
 }
 
-}
-}
+} } // end of namespace

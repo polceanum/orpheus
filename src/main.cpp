@@ -24,17 +24,17 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Communication/communicationManager.h"
+#include "Orpheus/Communication/communicationManager.h"
 
 int main(int argc,char** argv)
 {
-	std::string id = "me";
-	orpheus::communication::CommunicationManager::getInstance(id); //start server
+    std::string id = "me";
+    orpheus::communication::CommunicationManager::getInstance(id); //start server
     
-	while (true)
-	{
-		//sleep(1);
-		boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
-	}
+    while (true)
+    {
+        //sleep(1);
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
+    }
 }
 

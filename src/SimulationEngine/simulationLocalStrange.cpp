@@ -24,30 +24,23 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationLocalStrange.h"
+#include "Orpheus/SimulationEngine/simulationLocalStrange.h"
 
-#include "SimulationEngine/simulationEngine.h"
-
-#include "Communication/communicationManager.h"
-
-#include "Tools/base64.h"
+#include "Orpheus/SimulationEngine/simulationEngine.h"
+#include "Orpheus/Communication/communicationManager.h"
+#include "Orpheus/ModelAssignment/modelAssignment.h"
 
 #include <boost/uuid/uuid_io.hpp>
 
-#include <iomanip>      // std::setprecision
+#include <iomanip> // std::setprecision
 
-
-#include "ModelAssignment/modelAssignment.h"
-
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SimulationLocalStrange::SimulationLocalStrange(boost::uuids::uuid id, boost::shared_ptr<orpheus::metamodel::MentalImage> img, boost::shared_ptr<orpheus::communication::tcp_client> master)
     : SimulationLocal(img), _masterClient(master), _requestTransferTime(0ll)
 {
-	_simulationId = id;
+    _simulationId = id;
 }
 
 SimulationLocalStrange::~SimulationLocalStrange()
@@ -94,7 +87,7 @@ void SimulationLocalStrange::start()
 
 void SimulationLocalStrange::worker()
 {
-	SimulationLocal::worker();
+    SimulationLocal::worker();
     
     //inform master client that the simulation is over
     std::string requestString = "Request:UpdateRemoteSimulation";
@@ -119,7 +112,7 @@ void SimulationLocalStrange::worker()
         historyStr += history[i].toString();
     }
     */
-    requestString += "."+base64_encode(historyStr);
+    requestString += ".";//+base64_encode(historyStr);
     
     //devel stuff
     /*
@@ -129,7 +122,7 @@ void SimulationLocalStrange::worker()
     std::cerr << "Sending back simulation result at time: " << nowMillis << " -- " << getId() << std::endl;
     */
     
-    _masterClient->send(requestString+":"+orpheus::communication::CommunicationManager::getInstance("me")->getServer()->getPort()+"\n");
+    //_masterClient->send(requestString+":"+orpheus::communication::CommunicationManager::getInstance("me")->getServer()->getPort()+"\n");
     
     orpheus::simulation_engine::SimulationEngine::getInstance()->removeSimulation(_simulationId);
 }
@@ -145,5 +138,4 @@ double SimulationLocalStrange::_getTimeBeforeActions()
     return timeBeforeActions;
 }
 
-}
-}
+} } // end of namespace

@@ -24,17 +24,15 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ModelTraining/modelTrainer.h"
+#include "Orpheus/ModelTraining/modelTrainer.h"
+
+#include "Orpheus/ValueSpecifications/valueSpecification.h"
+#include "Orpheus/ModelTraining/modelFactory.h"
 
 #include <boost/uuid/uuid_io.hpp>
 
-#include "ValueSpecifications/valueSpecification.h"
-#include "ModelTraining/modelFactory.h"
-
-namespace orpheus
-{
-namespace model_training
-{
+namespace orpheus {
+namespace model_training {
 
 boost::shared_ptr<ModelTrainer> ModelTrainer::_instance;
 
@@ -63,31 +61,31 @@ void ModelTrainer::addEvidence(boost::shared_ptr<orpheus::metamodel::MentalImage
 
 boost::shared_ptr<ModelTrainer> ModelTrainer::getInstance()
 {
-	if (!_instance)
-	{
-		_instance = boost::shared_ptr<ModelTrainer>(new ModelTrainer());
+    if (!_instance)
+    {
+        _instance = boost::shared_ptr<ModelTrainer>(new ModelTrainer());
         
         //start garbage collector
         _instance->_garbageMan = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&ModelTrainer::_collectGarbage, _instance)));
         _instance->_evidenceMan = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&ModelTrainer::_manageEvidence, _instance)));
-	}
-	
-	return _instance;
+    }
+    
+    return _instance;
 }
 
 void ModelTrainer::addSession(boost::shared_ptr<TrainingSession> sess)
 {
     _sessionMutex.lock();
     
-	for (int i=0; i<_sessions.size(); ++i)
-	{
-		if (_sessions[i] == sess)
-		{
-			std::cerr << "Trying to add already existing session, skipping." << std::endl;
-			return;
-		}
-	}
-	
+    for (int i=0; i<_sessions.size(); ++i)
+    {
+        if (_sessions[i] == sess)
+        {
+            std::cerr << "Trying to add already existing session, skipping." << std::endl;
+            return;
+        }
+    }
+    
     _sessions.push_back(sess);
     
     _sessionMutex.unlock();
@@ -100,7 +98,7 @@ void ModelTrainer::removeSession(std::size_t index)
         _garbage.push_back(_sessions[index]);
     _garbageMutex.unlock();
     
-	_sessions.erase(_sessions.begin()+index);
+    _sessions.erase(_sessions.begin()+index);
 }
 
 void ModelTrainer::removeSession(boost::shared_ptr<TrainingSession> sess)
@@ -155,7 +153,7 @@ boost::shared_ptr<TrainingSession> ModelTrainer::accessSession(boost::uuids::uui
 
 std::size_t ModelTrainer::size()
 {
-	return _sessions.size();
+    return _sessions.size();
 }
 
 void ModelTrainer::_manageEvidence()
@@ -209,5 +207,4 @@ void ModelTrainer::_collectGarbage()
     }
 }
 
-}
-}
+} } // end of namespace

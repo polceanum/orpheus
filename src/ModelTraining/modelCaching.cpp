@@ -24,13 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ModelTraining/modelCaching.h"
-#include "ModelTraining/modelTrainer.h"
+#include "Orpheus/ModelTraining/modelCaching.h"
 
-namespace orpheus
-{
-namespace model_training
-{
+#include "Orpheus/ModelTraining/modelTrainer.h"
+
+namespace orpheus {
+namespace model_training {
 
 boost::shared_ptr<ModelCaching> ModelCaching::_instance;
 
@@ -47,18 +46,18 @@ ModelCaching::~ModelCaching()
 
 boost::shared_ptr<ModelCaching> ModelCaching::getInstance()
 {
-	if (!_instance)
-	{
-		_instance = boost::shared_ptr<ModelCaching>(new ModelCaching());
-	}
-	
-	return _instance;
+    if (!_instance)
+    {
+        _instance = boost::shared_ptr<ModelCaching>(new ModelCaching());
+    }
+    
+    return _instance;
 }
 
 void ModelCaching::start()
 {
     bool working = false;
-	_mutex.lock();
+    _mutex.lock();
         working = _working;
     _mutex.unlock();
     
@@ -75,13 +74,13 @@ void ModelCaching::start()
 
 void ModelCaching::stop()
 {
-	_mutex.lock();
-		_working = false;
-	_mutex.unlock();
-	if (_thread)
-	{
-		_thread->join();
-	}
+    _mutex.lock();
+        _working = false;
+    _mutex.unlock();
+    if (_thread)
+    {
+        _thread->join();
+    }
 }
 
 void ModelCaching::startCachingModel(std::size_t sessionId, std::size_t modelId, std::size_t nrOfCopies)
@@ -155,14 +154,14 @@ boost::shared_ptr<orpheus::models::Model> ModelCaching::getCachedModel(std::size
 void ModelCaching::worker()
 {
     while (true)
-	{
+    {
         bool working = true;
         _mutex.lock();
             working = _working;
         _mutex.unlock();
         
-		if(working)
-		{
+        if(working)
+        {
             for (std::size_t i=0; ; ++i)
             {
                 std::size_t sessionId;
@@ -204,15 +203,14 @@ void ModelCaching::worker()
                 
                 boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
             }
-		}
-		else
-		{
-			break; //stops thread
-		}
+        }
+        else
+        {
+            break; //stops thread
+        }
         
         boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
-	}
+    }
 }
 
-}
-}
+} } // end of namespace

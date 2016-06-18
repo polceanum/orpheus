@@ -24,20 +24,18 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/simulationLocal.h"
+#include "Orpheus/SimulationEngine/simulationLocal.h"
 
 #include <boost/uuid/uuid_io.hpp>
 
-#include <iomanip>      // std::setprecision
+#include <iomanip> // std::setprecision
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalImage> img) : Simulation()
 {
-	_working = false;
+    _working = false;
     //_stepSize = 0.01;
     _stepSize = 0.1;
     _totalRunTime = 0.0;
@@ -52,13 +50,13 @@ SimulationLocal::SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalIma
 
 SimulationLocal::~SimulationLocal()
 {
-	destroy();
+    destroy();
 }
 
 void SimulationLocal::start()
 {
     bool working = false;
-	_mutex.lock();
+    _mutex.lock();
         working = _working;
     _mutex.unlock();
     
@@ -76,23 +74,23 @@ void SimulationLocal::start()
 
 void SimulationLocal::stop()
 {
-	_mutex.lock();
-		_working = false;
-	_mutex.unlock();
-	if (_thread)
-	{
-		_thread->join();
-	}
+    _mutex.lock();
+        _working = false;
+    _mutex.unlock();
+    if (_thread)
+    {
+        _thread->join();
+    }
 }
 
 void SimulationLocal::destroy()
 {
-	stop();
-	for (int i=0; i<_models.size(); ++i)
-	{
-		_models[i]->erase();
-	}
-	//_models.clear();
+    stop();
+    for (int i=0; i<_models.size(); ++i)
+    {
+        _models[i]->erase();
+    }
+    //_models.clear();
     
     //std::cerr << "Destroying simulation. Total run time = " << getTotalRunTime() << std::endl;
     
@@ -243,14 +241,14 @@ void SimulationLocal::worker()
         _modelsInitalized = true;
     }
     
-	while (true)
-	{
-		_mutex.lock();
+    while (true)
+    {
+        _mutex.lock();
         
         //std::cerr << std::setprecision(10) << "Timediff: " << _maxRunTime-_totalRunTime << "/" << FLT_EPSILON*10 << std::endl;
         
         if(_working && ((_maxRunTime == 0.0) || (_maxRunTime-_totalRunTime > 0.00001)))
-		{
+        {
             boost::shared_ptr<orpheus::metamodel::MentalImage> backupSim = _simulationImage->copy();
             
             double correctStepSize = _stepSize;
@@ -260,11 +258,11 @@ void SimulationLocal::worker()
                 correctStepSize = _maxRunTime-_totalRunTime;
             }
             
-			for (int i=0; i<_models.size(); ++i)
-			{
+            for (int i=0; i<_models.size(); ++i)
+            {
                 _models[i]->step(correctStepSize, backupSim, _simulationImage);
-				//std::cerr << "stepping model " << i << std::endl;
-			}
+                //std::cerr << "stepping model " << i << std::endl;
+            }
             
             _simulationImage->advanceVirtualTime((uint32_t)(correctStepSize*1000)); //advance image virtual time
             _totalRunTime += correctStepSize;
@@ -273,7 +271,7 @@ void SimulationLocal::worker()
             boost::posix_time::time_duration diff = (now-_lastSubscriptionFeed);
             if ((diff.total_milliseconds() > _subscriberFeedInterval) || (correctStepSize != _stepSize))
             {
-                _feedImageToSubscribers(_simulationImage);
+                _subscriptionManager->feedImageToSubscribers(_simulationImage);
                 _lastSubscriptionFeed = now;
             }
             
@@ -301,13 +299,13 @@ void SimulationLocal::worker()
                     break; //stops thread
                 }
             }
-		}
-		else
-		{
+        }
+        else
+        {
             _working = false;
-			_mutex.unlock(); //don't forget to leave the door open !
-			break; //stops thread
-		}
+            _mutex.unlock(); //don't forget to leave the door open !
+            break; //stops thread
+        }
         /*
         boost::posix_time::ptime now = boost::posix_time::microsec_clock::local_time();
         boost::posix_time::time_duration diff = (now-_simulationImage->getZeroTime());
@@ -317,8 +315,8 @@ void SimulationLocal::worker()
         //boost::this_thread::sleep(boost::posix_time::milliseconds(5)); //a lot of time to spend... fix later
         boost::this_thread::sleep_for(boost::chrono::milliseconds(5));
         
-		_mutex.unlock();
-	}
+        _mutex.unlock();
+    }
     
     boost::posix_time::time_duration diff = (boost::posix_time::microsec_clock::local_time()-_simulationLocalStartTime);
     _totalProcessingTime = diff.total_milliseconds()/1000.0;
@@ -362,5 +360,4 @@ void SimulationLocal::setDebugProcessingTimeOutput(bool dbg)
     _debugProcessingTimeOutput = dbg;
 }
 
-}
-}
+} } // end of namespace

@@ -24,12 +24,10 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "SimulationEngine/synthesizerPolicy.h"
+#include "Orpheus/SimulationEngine/synthesizerPolicy.h"
 
-namespace orpheus
-{
-namespace simulation_engine
-{
+namespace orpheus {
+namespace simulation_engine {
 
 SynthesizerPolicy::SynthesizerPolicy()
 {
@@ -41,5 +39,4 @@ SynthesizerPolicy::~SynthesizerPolicy()
     
 }
 
-}
-}
+} } // end of namespace

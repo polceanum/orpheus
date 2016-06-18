@@ -24,20 +24,17 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "Metamodel/mentalImage.h"
+#include "Orpheus/Metamodel/mentalImage.h"
 
-#include "Tools/base64.h"
 #include <boost/tokenizer.hpp>
 #include <boost/uuid/uuid_io.hpp>         // streaming operators etc.
 
-namespace orpheus
-{
-namespace metamodel
-{
+namespace orpheus {
+namespace metamodel {
 
 MentalImage::MentalImage()
 {
-	_zeroTime = 0; //default
+    _zeroTime = 0; //default
     _passedMillis = 0;
 }
 
@@ -174,6 +171,10 @@ boost::shared_ptr<MentalImage> MentalImage::minus(boost::shared_ptr<const Mental
     return result;
 }
 
+//dummy
+std::string MentalImage::toString() { return ""; }
+boost::shared_ptr<MentalImage> MentalImage::fromString(std::string str) { return boost::shared_ptr<MentalImage>(); }
+/*
 std::string MentalImage::toString()
 {
     std::string serialImg = "MentalImage";
@@ -215,6 +216,7 @@ boost::shared_ptr<MentalImage> MentalImage::fromString(std::string str)
     
     return pim;
 }
+*/
 
 /*
 void print()
@@ -431,5 +433,4 @@ boost::shared_ptr<MentalImage> MentalImage::copy() const //TODO: unnecessary cop
     return pim;
 }
 
-}
-}
+} } // end of namespace

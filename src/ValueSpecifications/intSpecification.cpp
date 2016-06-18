@@ -24,14 +24,12 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#include "ValueSpecifications/intSpecification.h"
+#include "Orpheus/ValueSpecifications/intSpecification.h"
 
 #include <boost/lexical_cast.hpp>
 
-namespace orpheus
-{
-namespace value_specifications
-{
+namespace orpheus {
+namespace value_specifications {
 
 IntSpecification::IntSpecification(int val) : ValueSpecification(), _value(val)
 {
@@ -59,5 +57,4 @@ boost::shared_ptr<ValueSpecification> IntSpecification::copy() const
     return c;
 }
 
-}
-}
+} } // end of namespace
