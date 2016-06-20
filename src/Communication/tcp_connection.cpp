@@ -41,7 +41,7 @@ void tcp_connection::handle_read(const boost::system::error_code& e)
         boost::shared_ptr<tcp_server> serv = _server.lock();
         if (serv)
         {
-            serv->receive(_requestData);
+            serv->receive(_requestData, _socket.remote_endpoint().address().to_string());
         }
         else
         {

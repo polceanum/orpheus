@@ -24,8 +24,8 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#ifndef ORPHEUS_COMMUNICATION_MENTALIMAGESUBSCRIBER
-#define ORPHEUS_COMMUNICATION_MENTALIMAGESUBSCRIBER
+#ifndef ORPHEUS_COMMUNICATION_SUBSCRIPTIONMANAGER
+#define ORPHEUS_COMMUNICATION_SUBSCRIPTIONMANAGER
 
 #include "Orpheus/Metamodel/mentalImage.h"
 

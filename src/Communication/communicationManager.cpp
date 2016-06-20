@@ -51,7 +51,7 @@ boost::shared_ptr<CommunicationManager> CommunicationManager::getInstance(std::s
     }
     
     boost::shared_ptr<CommunicationManager> cmgr = boost::shared_ptr<CommunicationManager>(new CommunicationManager());
-    //cmgr->getServer()->setManager(cmgr);
+    cmgr->getServer()->setManager(cmgr);
     _instances[aid] = cmgr;
     return cmgr;
 }

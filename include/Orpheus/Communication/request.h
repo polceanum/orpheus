@@ -24,8 +24,8 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#ifndef ORPHEUS_REQUEST_H
-#define ORPHEUS_REQUEST_H
+#ifndef ORPHEUS_COMMUNICATION_REQUEST_H
+#define ORPHEUS_COMMUNICATION_REQUEST_H
 
 #include <boost/serialization/export.hpp>
 #include <boost/serialization/shared_ptr.hpp>
@@ -35,13 +35,15 @@
 namespace orpheus {
 namespace communication {
 
+class CommunicationManager;
+
 class request
 {
 public:
     request();
     virtual ~request(void);
 
-    virtual void execute() = 0; //pure virtual
+    virtual void execute(boost::weak_ptr<CommunicationManager>, std::string remoteIp) = 0; //pure virtual
 };
 
 } } // end of namespace

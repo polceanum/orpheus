@@ -32,6 +32,11 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/date_time/posix_time/posix_time.hpp>
 #include <boost/serialization/serialization.hpp>
+#include <boost/uuid/uuid_serialize.hpp> //necessary for uuid serialization !
+#include <boost/uuid/uuid_io.hpp> //also necessary for uuid serialization !
+#include <boost/serialization/vector.hpp>
+#include <boost/serialization/map.hpp>
+#include <boost/serialization/shared_ptr.hpp>
 
 #include <vector>
 #include <map>
@@ -84,7 +89,9 @@ public:
 protected:
     
 private:
-    template<class Archive> friend void boost::serialization::serialize(Archive&, MentalImage&, const unsigned); //serialization access
+    friend class boost::serialization::access;
+    template<class Archive>
+    friend void serialize(Archive &, MentalImage &, const unsigned int file_version);
 
     std::vector<boost::uuids::uuid> _objectVector;
     std::map<boost::uuids::uuid, MentalEntity, std::less<boost::uuids::uuid>, Eigen::aligned_allocator<std::pair<boost::uuids::uuid, MentalEntity> > > _objectMap;
@@ -92,13 +99,7 @@ private:
     uint32_t _passedMillis; //number of virtual milliseconds that have passed for this image to arrive in its current state
 };
 
-} } // end of namespace
-
-// Serialization
-namespace boost {
-namespace serialization {
-
-// serialization for class MentalImage
+// intrusive serialization for class MentalImage -- intrusion due to private members
 template<class Archive>
 inline void serialize(Archive & ar, orpheus::metamodel::MentalImage & obj, const unsigned int file_version)
 {
@@ -109,5 +110,7 @@ inline void serialize(Archive & ar, orpheus::metamodel::MentalImage & obj, const
 }
 
 } } // end of namespace
+
+BOOST_SERIALIZATION_SHARED_PTR(orpheus::metamodel::MentalImage)
 
 #endif

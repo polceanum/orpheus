@@ -30,6 +30,9 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
+#include <boost/serialization/serialization.hpp>
+#include <boost/uuid/uuid_serialize.hpp> //necessary for uuid serialization !
+#include <boost/uuid/uuid_io.hpp> //also necessary for uuid serialization !
 
 #include <eigen3/Eigen/Geometry>
 

@@ -25,6 +25,9 @@
 //-------------------------------------------------------------------------//
 
 #include "Orpheus/Communication/requests/request_test.h"
+BOOST_CLASS_EXPORT(orpheus::communication::request_test)
+
+#include "Orpheus/Communication/communicationManager.h"
 
 #include <iostream>
 
@@ -41,9 +44,9 @@ request_test::~request_test(void)
 
 }
 
-void request_test::execute()
+void request_test::execute(boost::weak_ptr<CommunicationManager> mgr, std::string remoteIp)
 {
-    std::cerr << "request_test::execute(): " << msg << std::endl;
+    std::cerr << "request_test::execute(): " << msg << " from " << remoteIp << std::endl;
 }
 
 } } // end of namespace

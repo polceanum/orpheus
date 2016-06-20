@@ -64,7 +64,7 @@ public:
     void handle_read(const boost::system::error_code& e);
 
     // Receive a polymorphic request from client
-    void receive(boost::shared_ptr<request>);
+    void receive(boost::shared_ptr<request>, std::string remoteIp);
 
 private:
     // weak pointer to parent (communication manager)

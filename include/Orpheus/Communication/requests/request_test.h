@@ -24,8 +24,8 @@
 // License along with ORPHEUS; if not, see <http://www.gnu.org/licenses/>. //
 //-------------------------------------------------------------------------//
 
-#ifndef ORPHEUS_REQUEST_TEST_H
-#define ORPHEUS_REQUEST_TEST_H
+#ifndef ORPHEUS_COMMUNICATION_REQUEST_TEST_H
+#define ORPHEUS_COMMUNICATION_REQUEST_TEST_H
 
 #include "Orpheus/Communication/request.h"
 
@@ -44,7 +44,7 @@ public:
     request_test();
     virtual ~request_test(void);
 
-    virtual void execute();
+    virtual void execute(boost::weak_ptr<CommunicationManager>, std::string remoteIp);
 
     std::string msg;
 };
@@ -64,7 +64,5 @@ inline void serialize(Archive & ar, orpheus::communication::request_test & obj, 
 }
 
 } } // end of namespace
-
-BOOST_CLASS_EXPORT(orpheus::communication::request_test)
 
 #endif

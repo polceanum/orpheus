@@ -1,5 +1,7 @@
 #include "Orpheus/Communication/subscriptionManager.h"
 
+#include "Orpheus/Communication/requests/request_sendMentalImage.h"
+
 namespace orpheus {
 namespace communication {
 
@@ -83,7 +85,10 @@ void SubscriptionManager::feedImageToSubscribers(boost::shared_ptr<orpheus::meta
                     i--;
                     continue;
                 }
-                //_subscribers[i]->send(imgStr);
+
+                boost::shared_ptr<orpheus::communication::request_sendMentalImage> req = boost::shared_ptr<orpheus::communication::request_sendMentalImage>(new orpheus::communication::request_sendMentalImage());
+                req->img = img;
+                _subscribers[i]->sendRequest(req);
             }
         }
     }

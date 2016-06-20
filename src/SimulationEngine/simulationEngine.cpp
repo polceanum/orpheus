@@ -67,14 +67,17 @@ void SimulationEngine::addSimulation(boost::shared_ptr<Simulation> sim)
         }
     }
     
+    size_t newIndex = 0;
+
     _simMutex.lock();
-    _simulations.push_back(sim);
+        _simulations.push_back(sim);
+        newIndex = _simulations.size()-1;
     _simMutex.unlock();
-    
+
     //add subscribers
-    if (_subscribtionList.find(_simulations.size()-1) != _subscribtionList.end())
+    if (_subscribtionList.find(newIndex) != _subscribtionList.end())
     {
-        sim->getSubscriptionManager()->transferSubscriptionsFrom(_subscribtionList.at(_simulations.size()-1));
+        sim->getSubscriptionManager()->transferSubscriptionsFrom(_subscribtionList.at(newIndex));
     }
 }
 
@@ -181,6 +184,7 @@ void SimulationEngine::addSubscriber(std::size_t simIndex, boost::shared_ptr<orp
         _subscribtionList.insert ( std::pair<std::size_t, boost::shared_ptr<orpheus::communication::SubscriptionManager> >(simIndex, boost::shared_ptr<orpheus::communication::SubscriptionManager>(new orpheus::communication::SubscriptionManager()) ));
     }
     
+    std::cerr << "SimulationEngine : Subscribing " << client->getHost() << ":" << client->getPort() << " to simulation " << simIndex << std::endl;
     _subscribtionList.at(simIndex)->addSubscriber(client);
 }
 

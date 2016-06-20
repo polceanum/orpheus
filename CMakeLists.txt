@@ -75,6 +75,8 @@ ADD_LIBRARY(ORPHEUS SHARED
     ./src/Communication/subscriptionManager.cpp
     ./src/Communication/request.cpp
     ./src/Communication/requests/request_test.cpp
+    ./src/Communication/requests/request_subscribeToSimulation.cpp
+    ./src/Communication/requests/request_sendMentalImage.cpp
     
     # GoalSystem package
     ./src/GoalSystem/goal.cpp
@@ -135,4 +137,8 @@ LINK_LIBRARIES(
 
 ADD_EXECUTABLE(testCommunication
     ./tests/testCommunication.cpp
+)
+
+ADD_EXECUTABLE(testSubscribeToSimulation
+    ./tests/testSubscribeToSimulation.cpp
 )

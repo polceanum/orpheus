@@ -29,7 +29,7 @@
 namespace orpheus {
 namespace simulation_engine {
 
-Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0), _invalid(false), _subscriptionManager()
+Simulation::Simulation() : _simulationId(boost::uuids::random_generator()()), _totalProcessingTime(0.0), _invalid(false), _subscriptionManager(new orpheus::communication::SubscriptionManager())
 {
     
 }

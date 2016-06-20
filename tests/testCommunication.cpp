@@ -46,6 +46,7 @@ int main(int argc,char** argv)
         nr++;
     }
     
+    boost::this_thread::sleep_for(boost::chrono::milliseconds(1000));
 
     return 0;
 }
