@@ -38,7 +38,7 @@ git clone https://bitbucket.org/polceanum/orpheus.git .
 
 * ORPHEUS requires the following libraries to build:
     * [Eigen](http://eigen.tuxfamily.org/) (tested with v3.0.5)
-    * [Boost](http://www.boost.org/) (tested with v1.54.0) :: links with **boost_system**, **boost_thread**
+    * [Boost](http://www.boost.org/) (tested with v1.54.0) :: links with **boost_system**, **boost_thread**, **boost_serialization**
 
 * Create a build directory and call cmake and then make. Example:
 ```
