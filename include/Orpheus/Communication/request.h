@@ -28,6 +28,7 @@
 #define ORPHEUS_REQUEST_H
 
 #include <boost/serialization/export.hpp>
+#include <boost/serialization/shared_ptr.hpp>
 
 #include <string>
 
@@ -40,9 +41,7 @@ public:
     request();
     virtual ~request(void);
 
-    void print();
-    
-    std::string msg;
+    virtual void execute() = 0; //pure virtual
 };
 
 } } // end of namespace
@@ -55,9 +54,11 @@ namespace serialization {
 template<class Archive>
 inline void serialize(Archive & ar, orpheus::communication::request & obj, const unsigned int file_version)
 {
-    ar & obj.msg;
+    //
 }
 
 } } // end of namespace
+
+BOOST_SERIALIZATION_SHARED_PTR(orpheus::communication::request)
 
 #endif

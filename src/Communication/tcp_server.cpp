@@ -114,11 +114,11 @@ void tcp_server::handle_accept(const boost::system::error_code& e, boost::shared
     start_accept();
 }
 
-void tcp_server::receive(request r)
+void tcp_server::receive(boost::shared_ptr<request> r)
 {
     std::cerr << "received something !" << std::endl;
 
-    r.print();
+    r->execute();
 }
 
 } } // end of namespace

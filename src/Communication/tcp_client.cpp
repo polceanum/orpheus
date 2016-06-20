@@ -71,7 +71,7 @@ void tcp_client::disconnect()
     _connection->socket().close();
 }
 
-void tcp_client::sendRequest(const request& req)
+void tcp_client::sendRequest(boost::shared_ptr<const request> req)
 {
     if (is_connected())
     {

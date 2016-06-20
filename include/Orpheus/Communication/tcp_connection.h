@@ -204,8 +204,8 @@ private:
     // Holds the inbound data.
     std::vector<char> _inbound_data;
 
-    //received data
-    request _requestData;
+    // Polymorphic request data
+    boost::shared_ptr<request> _requestData;
 
     //server to which this is connected
     boost::weak_ptr<tcp_server> _server;

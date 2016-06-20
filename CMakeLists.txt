@@ -72,8 +72,9 @@ ADD_LIBRARY(ORPHEUS SHARED
     ./src/Communication/tcp_server.cpp
     ./src/Communication/tcp_client.cpp
     ./src/Communication/tcp_connection.cpp
-    ./src/Communication/request.cpp
     ./src/Communication/subscriptionManager.cpp
+    ./src/Communication/request.cpp
+    ./src/Communication/requests/request_test.cpp
     
     # GoalSystem package
     ./src/GoalSystem/goal.cpp

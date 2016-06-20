@@ -41,9 +41,4 @@ request::~request(void)
 
 }
 
-void request::print()
-{
-    std::cerr << msg << std::endl;
-}
-
 } } // end of namespace

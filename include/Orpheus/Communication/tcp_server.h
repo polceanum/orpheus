@@ -63,7 +63,8 @@ public:
     // Handle completion of a read operation.
     void handle_read(const boost::system::error_code& e);
 
-    void receive(request);
+    // Receive a polymorphic request from client
+    void receive(boost::shared_ptr<request>);
 
 private:
     // weak pointer to parent (communication manager)

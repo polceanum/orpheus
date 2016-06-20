@@ -51,7 +51,8 @@ public:
     void reconnect();
     void disconnect();
 
-    void sendRequest(const request& req);
+    // Send polymorphic request
+    void sendRequest(boost::shared_ptr<const request> req);
 
     inline std::string getHost() { return _host; }
     inline std::string getPort() { return _port; }

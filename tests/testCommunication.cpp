@@ -25,20 +25,21 @@
 //-------------------------------------------------------------------------//
 
 #include <Orpheus/Communication/communicationManager.h>
-#include <Orpheus/Communication/request.h>
+#include <Orpheus/Communication/requests/request_test.h>
 
 int main(int argc,char** argv)
 {
     boost::shared_ptr<orpheus::communication::CommunicationManager> bob = orpheus::communication::CommunicationManager::getInstance("Bob"); //start server Bob
     boost::shared_ptr<orpheus::communication::CommunicationManager> alice = orpheus::communication::CommunicationManager::getInstance("Alice"); //start server Alice
     
-    orpheus::communication::request req;
+    //orpheus::communication::request req;
+    boost::shared_ptr<orpheus::communication::request_test> req = boost::shared_ptr<orpheus::communication::request_test>(new orpheus::communication::request_test());
     int nr = 0;
     
     for (int i=0; i<43; ++i)
     {
-        req.msg = "hello world "+boost::lexical_cast<std::string>(nr);
-        std::cerr << "msg = " << req.msg << std::endl;
+        req->msg = "hello world "+boost::lexical_cast<std::string>(nr);
+        std::cerr << "msg = " << req->msg << std::endl;
         bob->getClient("127.0.0.1", alice->getServer()->getPort())->sendRequest(req);
         boost::this_thread::sleep_for(boost::chrono::milliseconds(10));
         std::cerr << "---" << std::endl;
