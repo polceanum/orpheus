@@ -47,8 +47,6 @@ request_subscribeToSimulation::~request_subscribeToSimulation(void)
 
 void request_subscribeToSimulation::execute(boost::weak_ptr<CommunicationManager> mgr, std::string remoteIp)
 {
-    std::cerr << "request_subscribeToSimulation::execute(): " << remoteIp << ":" << port << " sim " << simIndex << std::endl;
-    
     boost::shared_ptr<CommunicationManager> manager = mgr.lock();
     if (manager)
     {

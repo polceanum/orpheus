@@ -32,9 +32,10 @@ namespace communication {
 std::map<std::string, boost::shared_ptr<CommunicationManager> > CommunicationManager::_instances;
 boost::asio::io_service CommunicationManager::_io_service;
 
-CommunicationManager::CommunicationManager()
+CommunicationManager::CommunicationManager(std::string name) : _mgrName(name)
 {
-    _server = boost::shared_ptr<tcp_server>(new tcp_server(_io_service, "8090"));
+    _mailbox = boost::shared_ptr<Mailbox>(new Mailbox());
+    _server = boost::shared_ptr<tcp_server>(new tcp_server(_mgrName, _io_service, "8090"));
 }
 
 CommunicationManager::~CommunicationManager()
@@ -50,7 +51,7 @@ boost::shared_ptr<CommunicationManager> CommunicationManager::getInstance(std::s
         return inst->second;
     }
     
-    boost::shared_ptr<CommunicationManager> cmgr = boost::shared_ptr<CommunicationManager>(new CommunicationManager());
+    boost::shared_ptr<CommunicationManager> cmgr = boost::shared_ptr<CommunicationManager>(new CommunicationManager(aid));
     cmgr->getServer()->setManager(cmgr);
     _instances[aid] = cmgr;
     return cmgr;

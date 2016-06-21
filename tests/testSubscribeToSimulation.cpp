@@ -53,11 +53,20 @@ int main(int argc,char** argv)
     boost::shared_ptr<SimulationLocal> sim = boost::shared_ptr<SimulationLocal>(new SimulationLocal(img));
     sim->setMaxRunTime(1.0); //run for 1 virtual second
     sim->setStepSize(0.01); //step size of 10 milliseconds
-    sim->setDebugProcessingTimeOutput(true);
+    sim->setDebugProcessingTimeOutput(true); //output real computation time of simulation
+    sim->setSubscriberFeedInterval(0); //send as soon as image is produced
     sim->start();
     SimulationEngine::getInstance()->addSimulation(sim);
-    
-    boost::this_thread::sleep_for(boost::chrono::milliseconds(1000));
+
+    while (true)
+    {
+        boost::shared_ptr<MentalImage> img = bob->getMailbox()->readNextSubscriptionMentalImage();
+        if (img)
+        {
+            std::cerr << "Bob: received MentalImage with virtual time: " << img->getCurrentVirtualTime() << std::endl;
+        }
+        boost::this_thread::sleep_for(boost::chrono::milliseconds(1));
+    }
 
     return 0;
 }

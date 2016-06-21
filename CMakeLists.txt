@@ -73,6 +73,7 @@ ADD_LIBRARY(ORPHEUS SHARED
     ./src/Communication/tcp_client.cpp
     ./src/Communication/tcp_connection.cpp
     ./src/Communication/subscriptionManager.cpp
+    ./src/Communication/mailbox.cpp
     ./src/Communication/request.cpp
     ./src/Communication/requests/request_test.cpp
     ./src/Communication/requests/request_subscribeToSimulation.cpp

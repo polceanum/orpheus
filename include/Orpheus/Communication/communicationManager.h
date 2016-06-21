@@ -29,6 +29,7 @@
 
 #include "Orpheus/Communication/tcp_client.h"
 #include "Orpheus/Communication/tcp_server.h"
+#include "Orpheus/Communication/mailbox.h"
 
 #include <boost/shared_ptr.hpp>
 #include <boost/asio.hpp>
@@ -48,15 +49,21 @@ public:
     boost::shared_ptr<tcp_server> getServer();
     boost::shared_ptr<tcp_client> getClient(std::string host, std::string port, bool autoConnect=true);
     //void destroyClient(boost::shared_ptr<tcp_client>);
+
+    inline boost::shared_ptr<Mailbox> getMailbox() { return _mailbox; }
     
 private:
-    CommunicationManager();
+    CommunicationManager(std::string);
     
     static std::map<std::string, boost::shared_ptr<CommunicationManager> > _instances;
     static boost::asio::io_service _io_service;
     
     boost::shared_ptr<tcp_server> _server;
     std::map<std::string, boost::shared_ptr<tcp_client> > _clients;
+
+    boost::shared_ptr<Mailbox> _mailbox;
+
+    std::string _mgrName;
 };
 
 } } // end of namespace

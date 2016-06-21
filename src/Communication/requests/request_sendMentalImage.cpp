@@ -28,7 +28,6 @@
 BOOST_CLASS_EXPORT(orpheus::communication::request_sendMentalImage)
 
 #include "Orpheus/Communication/communicationManager.h"
-#include "Orpheus/SimulationEngine/simulationEngine.h"
 
 #include <iostream>
 
@@ -47,7 +46,11 @@ request_sendMentalImage::~request_sendMentalImage(void)
 
 void request_sendMentalImage::execute(boost::weak_ptr<CommunicationManager> mgr, std::string remoteIp)
 {
-    std::cerr << "request_sendMentalImage::execute(): " << remoteIp << std::endl;
+    boost::shared_ptr<CommunicationManager> manager = mgr.lock();
+    if (manager)
+    {
+        manager->getMailbox()->postSubscriptionMentalImage(img);
+    }
 }
 
 } } // end of namespace

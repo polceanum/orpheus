@@ -48,7 +48,7 @@ class CommunicationManager;
 class tcp_server : public boost::enable_shared_from_this<tcp_server>
 {
 public:
-    tcp_server(boost::asio::io_service& io_service, const std::string& port);
+    tcp_server(std::string name, boost::asio::io_service& io_service, const std::string& port);
     virtual ~tcp_server(void);
 
     inline std::string getPort() { return _port; }
@@ -80,6 +80,9 @@ private:
 
     // server thread
     boost::shared_ptr<boost::thread> _thread;
+
+    // server name
+    std::string _name;
 };
 
 } } // end of namespace

@@ -32,7 +32,7 @@
 namespace orpheus {
 namespace communication {
 
-tcp_server::tcp_server(boost::asio::io_service& io_service, const std::string& port) : _acceptor(io_service)
+tcp_server::tcp_server(std::string name, boost::asio::io_service& io_service, const std::string& port) : _name(name), _acceptor(io_service)
 {
     unsigned short originalPort = boost::lexical_cast<unsigned short>(port);
     unsigned short cPort = originalPort;
@@ -55,13 +55,16 @@ tcp_server::tcp_server(boost::asio::io_service& io_service, const std::string& p
         
             _thread = boost::shared_ptr<boost::thread>(new boost::thread(boost::bind(&boost::asio::io_service::run, &io_service)));
 
-            std::cerr << "------------------------------------------------" << std::endl;
-            std::cerr << "ORPHEUS communication server online on port " << cPort << std::endl;
-            std::cerr << "------------------------------------------------" << std::endl;
-            
             _port = boost::lexical_cast<std::string>(cPort);
-            
+
             success = true;
+
+            std::string onlineMsg = "ORPHEUS communication server '" + _name + "' online on port " + _port;
+
+            std::cerr << std::string(onlineMsg.size(), '-') << std::endl;
+            std::cerr << onlineMsg << std::endl;
+            std::cerr << std::string(onlineMsg.size(), '-') << std::endl;
+            
         }
         catch (std::exception& e)
         {
@@ -116,8 +119,6 @@ void tcp_server::handle_accept(const boost::system::error_code& e, boost::shared
 
 void tcp_server::receive(boost::shared_ptr<request> r, std::string remoteIp)
 {
-    std::cerr << "received something !" << std::endl;
-
     r->execute(_manager, remoteIp);
 }
 
