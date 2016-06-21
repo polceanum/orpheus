@@ -17,7 +17,7 @@ add_definitions(-DEIGEN_DONT_VECTORIZE)
 add_definitions(-DEIGEN_DISABLE_UNALIGNED_ARRAY_ASSERT)
 
 INCLUDE_DIRECTORIES(
-	./include
+    ./include
     
     #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
     ${BOOST_INC}
@@ -25,8 +25,8 @@ INCLUDE_DIRECTORIES(
 )
 
 LINK_DIRECTORIES(
-	#wheee nothing ! :P
-	
+    #wheee nothing ! :P
+    
     ${BOOST_LIB}
     ${NAO_LIB}
 )
@@ -44,13 +44,13 @@ ELSE()
 set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
 
 INCLUDE_DIRECTORIES(
-	./include
+    ./include
     
     #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
 )
 
 LINK_DIRECTORIES(
-	#wheee nothing ! :P
+    #wheee nothing ! :P
 )
 
 LINK_LIBRARIES(
