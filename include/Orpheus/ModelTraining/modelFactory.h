@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODELFACTORY
 #define ORPHEUS_MODELFACTORY
 
+#include "orpheus_export.h"
 #include "Orpheus/Models/model.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@ namespace orpheus {
 namespace model_training {
 
 //     <<Singleton>>
-class ModelFactory
+class ORPHEUS_EXPORT ModelFactory
 {
 public:
     virtual ~ModelFactory();

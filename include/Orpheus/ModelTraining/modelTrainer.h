@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODELTRAINER
 #define ORPHEUS_MODELTRAINER
 
+#include "orpheus_export.h"
 #include "Orpheus/Models/model.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 #include "Orpheus/ModelTraining/trainingSession.h"
@@ -41,7 +42,7 @@ namespace orpheus {
 namespace model_training {
 
 //     <<Singleton>>
-class ModelTrainer
+class ORPHEUS_EXPORT ModelTrainer
 {
 public:
     virtual ~ModelTrainer();

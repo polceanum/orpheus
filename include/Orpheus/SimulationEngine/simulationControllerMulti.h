@@ -27,12 +27,13 @@
 #ifndef ORPHEUS_SIMULATION_CONTROLLER_MULTI_H
 #define ORPHEUS_SIMULATION_CONTROLLER_MULTI_H
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulationController.h"
 
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationControllerMulti : public SimulationController
+class ORPHEUS_EXPORT SimulationControllerMulti : public SimulationController
 {
 public:
     SimulationControllerMulti(std::string tag, std::vector<boost::shared_ptr<orpheus::models::Model> > targets);

@@ -27,6 +27,7 @@
 #ifndef DOUBLE_SPECIFICATION_H
 #define DOUBLE_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -37,7 +38,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class DoubleSpecification : public ValueSpecification
+class ORPHEUS_EXPORT DoubleSpecification : public ValueSpecification
 {
 public:
     DoubleSpecification(double val=0.0);

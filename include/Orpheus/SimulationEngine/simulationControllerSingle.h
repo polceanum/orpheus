@@ -27,12 +27,13 @@
 #ifndef ORPHEUS_SIMULATION_CONTROLLER_SINGLE_H
 #define ORPHEUS_SIMULATION_CONTROLLER_SINGLE_H
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulationController.h"
 
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationControllerSingle : public SimulationController
+class ORPHEUS_EXPORT SimulationControllerSingle : public SimulationController
 {
 public:
     SimulationControllerSingle(std::string tag, boost::shared_ptr<orpheus::models::Model> target);

@@ -27,6 +27,8 @@
 #ifndef ORPHEUS_COMMUNICATION_MAILBOX
 #define ORPHEUS_COMMUNICATION_MAILBOX
 
+#include "orpheus_export.h"
+
 #include <boost/thread/thread.hpp>
 
 namespace orpheus {
@@ -37,7 +39,7 @@ namespace metamodel {
 
 namespace communication {
 
-class Mailbox
+class ORPHEUS_EXPORT Mailbox
 {
 public:
     Mailbox();

@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_METAMODEL_PERCEPTUALIMAGE
 #define ORPHEUS_METAMODEL_PERCEPTUALIMAGE
 
+#include "orpheus_export.h"
 #include "Orpheus/Metamodel/mentalEntity.h"
 
 #include <boost/shared_ptr.hpp>
@@ -44,7 +45,7 @@
 namespace orpheus {
 namespace metamodel {
 
-class MentalImage
+class ORPHEUS_EXPORT MentalImage
 {
 public:
     MentalImage();

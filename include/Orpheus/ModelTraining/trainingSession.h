@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_TRAINING_SESSION_H
 #define ORPHEUS_TRAINING_SESSION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 #include "Orpheus/Models/model.h"
 
@@ -38,7 +39,7 @@
 namespace orpheus {
 namespace model_training {
 
-class TrainingSession : public boost::enable_shared_from_this<TrainingSession>
+class ORPHEUS_EXPORT TrainingSession : public boost::enable_shared_from_this<TrainingSession>
 {
 public:
     TrainingSession();

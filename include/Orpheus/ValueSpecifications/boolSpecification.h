@@ -27,6 +27,7 @@
 #ifndef BOOL_SPECIFICATION_H
 #define BOOL_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class BoolSpecification : public ValueSpecification
+class ORPHEUS_EXPORT BoolSpecification : public ValueSpecification
 {
 public:
     BoolSpecification(bool val=false);

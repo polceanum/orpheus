@@ -27,6 +27,8 @@
 #ifndef ORPHEUS_MODEL_PERMISSIONS_H
 #define ORPHEUS_MODEL_PERMISSIONS_H
 
+#include "orpheus_export.h"
+
 #include <boost/uuid/uuid.hpp>
 #include <boost/shared_ptr.hpp>
 
@@ -43,7 +45,7 @@ namespace metamodel
 
 namespace models {
 
-class ModelPermissions
+class ORPHEUS_EXPORT ModelPermissions
 {
 public:
     ModelPermissions();

@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_SIMULATION_LOCAL_H
 #define ORPHEUS_SIMULATION_LOCAL_H
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulation.h"
 #include "Orpheus/Models/model.h"
 #include "Orpheus/Metamodel/mentalImage.h"
@@ -39,7 +40,7 @@
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationLocal : public boost::enable_shared_from_this<SimulationLocal>, public Simulation
+class ORPHEUS_EXPORT SimulationLocal : public boost::enable_shared_from_this<SimulationLocal>, public Simulation
 {
 public:
     SimulationLocal(boost::shared_ptr<orpheus::metamodel::MentalImage>); //create from perceptual image

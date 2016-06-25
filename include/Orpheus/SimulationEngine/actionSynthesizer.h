@@ -27,18 +27,20 @@
 #ifndef ORPHEUS_ACTION_SYNTHESIZER
 #define ORPHEUS_ACTION_SYNTHESIZER
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulation.h"
 #include "Orpheus/SimulationEngine/synthesizerPolicy.h"
 
 #include <boost/shared_ptr.hpp>
 #include <boost/thread/thread.hpp>
+#include <boost/enable_shared_from_this.hpp>
 
 #include <vector>
 
 namespace orpheus {
 namespace simulation_engine {
 
-class ActionSynthesizer : public boost::enable_shared_from_this<ActionSynthesizer>
+class ORPHEUS_EXPORT ActionSynthesizer : public boost::enable_shared_from_this<ActionSynthesizer>
 {
 public:
     ActionSynthesizer(std::string tag, boost::shared_ptr<SynthesizerPolicy>);

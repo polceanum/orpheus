@@ -27,6 +27,7 @@
 #ifndef INT_SPECIFICATION_H
 #define INT_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class IntSpecification : public ValueSpecification
+class ORPHEUS_EXPORT IntSpecification : public ValueSpecification
 {
 public:
     IntSpecification(int val=0);

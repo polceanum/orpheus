@@ -27,6 +27,7 @@
 #ifndef STRING_SPECIFICATION_H
 #define STRING_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class StringSpecification : public ValueSpecification
+class ORPHEUS_EXPORT StringSpecification : public ValueSpecification
 {
 public:
     StringSpecification(std::string val="");

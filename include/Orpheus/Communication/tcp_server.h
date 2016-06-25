@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_TCP_SERVER_H
 #define ORPHEUS_TCP_SERVER_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Communication/tcp_connection.h" // Must come before boost/serialization headers.
 #include "Orpheus/Communication/request.h"
 
@@ -45,7 +46,7 @@ namespace communication {
 
 class CommunicationManager;
 
-class tcp_server : public boost::enable_shared_from_this<tcp_server>
+class ORPHEUS_EXPORT tcp_server : public boost::enable_shared_from_this<tcp_server>
 {
 public:
     tcp_server(std::string name, boost::asio::io_service& io_service, const std::string& port);

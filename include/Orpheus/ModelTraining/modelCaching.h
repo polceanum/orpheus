@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODEL_CACHING_H
 #define ORPHEUS_MODEL_CACHING_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Models/model.h"
 
 #include <boost/thread.hpp>
@@ -36,7 +37,7 @@ namespace orpheus {
 namespace model_training {
 
 //     <<Singleton>>
-class ModelCaching : public boost::enable_shared_from_this<ModelCaching>
+class ORPHEUS_EXPORT ModelCaching : public boost::enable_shared_from_this<ModelCaching>
 {
 public:
     virtual ~ModelCaching();

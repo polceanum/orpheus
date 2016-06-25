@@ -27,6 +27,7 @@
 #ifndef FLOAT_SPECIFICATION_H
 #define FLOAT_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class FloatSpecification : public ValueSpecification
+class ORPHEUS_EXPORT FloatSpecification : public ValueSpecification
 {
 public:
     FloatSpecification(float val=0.0);

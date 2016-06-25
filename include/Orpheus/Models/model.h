@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODEL_H
 #define ORPHEUS_MODEL_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueBag.h"
 #include "Orpheus/Models/modelPermissions.h"
 
@@ -48,7 +49,7 @@ namespace value_specifications
 
 namespace models {
 
-class Model
+class ORPHEUS_EXPORT Model
 {
 public:
     Model();

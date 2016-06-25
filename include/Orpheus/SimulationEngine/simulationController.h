@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_SIMULATION_CONTROLLER_H
 #define ORPHEUS_SIMULATION_CONTROLLER_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Models/model.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 #include "Orpheus/ValueSpecifications/valueBag.h"
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationController
+class ORPHEUS_EXPORT SimulationController
 {
 public:
     SimulationController(std::string tag);

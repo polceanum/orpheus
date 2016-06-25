@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_COMMUNICATION_REQUEST_SUBSCRIBETOSIMULATION_H
 #define ORPHEUS_COMMUNICATION_REQUEST_SUBSCRIBETOSIMULATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Communication/request.h"
 
 #include <boost/serialization/export.hpp>
@@ -38,7 +39,7 @@
 namespace orpheus {
 namespace communication {
 
-class request_subscribeToSimulation : public request
+class ORPHEUS_EXPORT request_subscribeToSimulation : public request
 {
 public:
     request_subscribeToSimulation();

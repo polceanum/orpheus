@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_COMMUNICATION_SUBSCRIPTIONMANAGER
 #define ORPHEUS_COMMUNICATION_SUBSCRIPTIONMANAGER
 
+#include "orpheus_export.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 
 #include "Orpheus/Communication/tcp_client.h"
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace communication {
 
-class SubscriptionManager
+class ORPHEUS_EXPORT SubscriptionManager
 {
 public:
     SubscriptionManager();

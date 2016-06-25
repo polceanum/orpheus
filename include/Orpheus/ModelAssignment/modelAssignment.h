@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODELASSIGNMENT
 #define ORPHEUS_MODELASSIGNMENT
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulationLocal.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 
@@ -40,7 +41,7 @@ namespace orpheus {
 namespace model_assignment {
 
 //     <<Singleton>>
-class ModelAssignment
+class ORPHEUS_EXPORT ModelAssignment
 {
 public:
     virtual ~ModelAssignment();

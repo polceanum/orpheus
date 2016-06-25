@@ -27,6 +27,7 @@
 #ifndef LONGLONG_SPECIFICATION_H
 #define LONGLONG_SPECIFICATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/ValueSpecifications/valueSpecification.h"
 
 #include <boost/shared_ptr.hpp>
@@ -36,7 +37,7 @@
 namespace orpheus {
 namespace value_specifications {
 
-class LongLongSpecification : public ValueSpecification
+class ORPHEUS_EXPORT LongLongSpecification : public ValueSpecification
 {
 public:
     LongLongSpecification(long long val=0ll);

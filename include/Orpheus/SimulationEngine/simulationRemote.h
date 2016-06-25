@@ -27,12 +27,13 @@
 #ifndef ORPHEUS_SIMULATION_REMOTE_H
 #define ORPHEUS_SIMULATION_REMOTE_H
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulation.h"
 
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationRemote : public Simulation
+class ORPHEUS_EXPORT SimulationRemote : public Simulation
 {
 public:
     SimulationRemote(boost::shared_ptr<orpheus::metamodel::MentalImage>, std::string, std::string);

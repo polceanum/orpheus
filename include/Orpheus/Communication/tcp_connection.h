@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_TCP_CONNECTION_HPP
 #define ORPHEUS_TCP_CONNECTION_HPP
 
+#include "orpheus_export.h"
 #include "Orpheus/Communication/request.h"
 
 #include <boost/asio.hpp>
@@ -35,6 +36,7 @@
 #include <boost/bind.hpp>
 #include <boost/shared_ptr.hpp>
 #include <boost/tuple/tuple.hpp>
+#include <boost/weak_ptr.hpp>
 
 #include <iomanip>
 #include <string>
@@ -54,7 +56,7 @@ class tcp_server;
  * @li The serialized data.
  */
 
-class tcp_connection
+class ORPHEUS_EXPORT tcp_connection
 {
 public:
 

@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_SIMULATION_ENGINE
 #define ORPHEUS_SIMULATION_ENGINE
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulation.h"
 #include "Orpheus/Communication/subscriptionManager.h"
 
@@ -39,7 +40,7 @@ namespace orpheus {
 namespace simulation_engine {
 
 //     <<Singleton>>
-class SimulationEngine
+class ORPHEUS_EXPORT SimulationEngine
 {
 public:
     virtual ~SimulationEngine();

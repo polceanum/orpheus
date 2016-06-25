@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_SIMULATION_LOCAL_STRANGE_H
 #define ORPHEUS_SIMULATION_LOCAL_STRANGE_H
 
+#include "orpheus_export.h"
 #include "Orpheus/SimulationEngine/simulationLocal.h"
 #include "Orpheus/Models/model.h"
 #include "Orpheus/Metamodel/mentalImage.h"
@@ -39,7 +40,7 @@
 namespace orpheus {
 namespace simulation_engine {
 
-class SimulationLocalStrange : public SimulationLocal
+class ORPHEUS_EXPORT SimulationLocalStrange : public SimulationLocal
 {
 public:
     SimulationLocalStrange(boost::uuids::uuid, boost::shared_ptr<orpheus::metamodel::MentalImage>, boost::shared_ptr<orpheus::communication::tcp_client>); //create from perceptual image

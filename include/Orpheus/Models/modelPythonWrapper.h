@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_MODEL_PYTHON_WRAPPER_H
 #define ORPHEUS_MODEL_PYTHON_WRAPPER_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Models/model.h"
 
 #include <boost/python.hpp>
@@ -37,7 +38,7 @@
 namespace orpheus {
 namespace models {
 
-class ModelPythonWrapper : public Model
+class ORPHEUS_EXPORT ModelPythonWrapper : public Model
 {
 public:
     ModelPythonWrapper();

@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_GOAL_H
 #define ORPHEUS_GOAL_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 
 #include <string>
@@ -34,7 +35,7 @@
 namespace orpheus {
 namespace goal_system {
 
-class Goal
+class ORPHEUS_EXPORT Goal
 {
 public:
     Goal();

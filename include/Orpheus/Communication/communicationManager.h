@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_COMMUNICATION_MANAGER_H
 #define ORPHEUS_COMMUNICATION_MANAGER_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Communication/tcp_client.h"
 #include "Orpheus/Communication/tcp_server.h"
 #include "Orpheus/Communication/mailbox.h"
@@ -39,7 +40,7 @@
 namespace orpheus {
 namespace communication {
 
-class CommunicationManager //multiton
+class ORPHEUS_EXPORT CommunicationManager //multiton
 {
 public:
     virtual ~CommunicationManager(void);

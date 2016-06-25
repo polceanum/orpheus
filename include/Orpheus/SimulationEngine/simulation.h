@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_SIMULATION_H
 #define ORPHEUS_SIMULATION_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Metamodel/mentalImage.h"
 #include "Orpheus/SimulationEngine/simulationController.h"
 #include "Orpheus/Models/model.h"
@@ -39,7 +40,7 @@ namespace orpheus {
 namespace simulation_engine {
 
 // <<interface>>
-class Simulation
+class ORPHEUS_EXPORT Simulation
 {
 public:
     Simulation();

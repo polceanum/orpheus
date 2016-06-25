@@ -27,6 +27,8 @@
 #ifndef ORPHEUS_METAMODEL_OBJECT
 #define ORPHEUS_METAMODEL_OBJECT
 
+#include "orpheus_export.h"
+
 #include <boost/shared_ptr.hpp>
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
@@ -41,7 +43,7 @@
 namespace orpheus {
 namespace metamodel {
 
-class MentalEntity
+class ORPHEUS_EXPORT MentalEntity
 {
 public:
     MentalEntity();

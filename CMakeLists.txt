@@ -9,60 +9,60 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3")
 # You shouldn't have to modify anything below this line 
 ########################################################
 
-IF (BUILD_FOR_ROBOT) # Aldebaran Nao
+LINK_DIRECTORIES(
+    ${BOOST_LIB}
+)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -m32")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m32")
-add_definitions(-DEIGEN_DONT_VECTORIZE)
-add_definitions(-DEIGEN_DISABLE_UNALIGNED_ARRAY_ASSERT)
+IF (BUILD_FOR_ROBOT) # Aldebaran Nao
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -m32")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m32")
+    add_definitions(-DEIGEN_DONT_VECTORIZE)
+    add_definitions(-DEIGEN_DISABLE_UNALIGNED_ARRAY_ASSERT)
+    
+    LINK_DIRECTORIES(
+        ${BOOST_LIB}
+        ${NAO_LIB}
+    )
+    
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system
+        boost_thread
+        boost_serialization
+        
+        #-- dynamic linking --#
+        dl
+    )
+ELSEIF(WIN32)
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system-vc140-mt-1_59
+        boost_thread-vc140-mt-1_59
+        boost_serialization-vc140-mt-1_59
+    )
+    add_definitions(-DBOOST_ALL_DYN_LINK)
+    
+    add_definitions(-DBUILD_SHARED_LIBS=TRUE)
+ELSE() # Linux
+    set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
+    
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system
+        boost_thread
+        boost_serialization
+        
+        #-- dynamic linking --#
+        dl
+    )
+ENDIF()
 
 INCLUDE_DIRECTORIES(
     ./include
     
-    #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
     ${BOOST_INC}
     ${EIGEN_INC}
 )
-
-LINK_DIRECTORIES(
-    #wheee nothing ! :P
-    
-    ${BOOST_LIB}
-    ${NAO_LIB}
-)
-
-LINK_LIBRARIES(
-    #-- BOOST --#
-    boost_system
-    boost_thread
-    
-    #-- dynamic linking --#
-    dl
-)
-ELSE()
-
-set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
-
-INCLUDE_DIRECTORIES(
-    ./include
-    
-    #-- Eigen3 headers are required. Assuming we have them somewhere accessible like /usr/local/include --#
-)
-
-LINK_DIRECTORIES(
-    #wheee nothing ! :P
-)
-
-LINK_LIBRARIES(
-    #-- BOOST --#
-    boost_system
-    boost_thread
-    boost_serialization
-    
-    #-- dynamic linking --#
-    dl
-)
-ENDIF()
 
 
 ADD_LIBRARY(ORPHEUS SHARED
@@ -127,14 +127,41 @@ ADD_LIBRARY(ORPHEUS SHARED
 
 #--------------------------------------------------#
 
-LINK_LIBRARIES(
-    #-- BOOST --#
-    boost_system
-    boost_thread
-    boost_serialization
+IF (BUILD_FOR_ROBOT) # Aldebaran Nao
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system
+        boost_thread
+        boost_serialization
+        
+        ORPHEUS
+    )
+ELSEIF(WIN32)
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system-vc140-mt-1_59
+        boost_thread-vc140-mt-1_59
+        boost_serialization-vc140-mt-1_59
+        
+        ORPHEUS
+    )
     
-    ORPHEUS
-)
+    LINK_DIRECTORIES(
+        ${BOOST_LIB}
+        ${ORPHEUS_LIB}
+    )
+    
+    add_definitions(-DBOOST_ALL_DYN_LINK)
+ELSE() # Linux
+    LINK_LIBRARIES(
+        #-- BOOST --#
+        boost_system
+        boost_thread
+        boost_serialization
+        
+        ORPHEUS
+    )
+ENDIF()
 
 ADD_EXECUTABLE(testCommunication
     ./tests/testCommunication.cpp
@@ -143,3 +170,6 @@ ADD_EXECUTABLE(testCommunication
 ADD_EXECUTABLE(testSubscribeToSimulation
     ./tests/testSubscribeToSimulation.cpp
 )
+
+target_link_libraries(testCommunication ORPHEUS)
+target_link_libraries(testSubscribeToSimulation ORPHEUS)

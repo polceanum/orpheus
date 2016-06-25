@@ -27,6 +27,8 @@
 #ifndef VALUE_BAG_H
 #define VALUE_BAG_H
 
+#include "orpheus_export.h"
+
 #include <boost/shared_ptr.hpp>
 
 #include <string>
@@ -39,7 +41,7 @@ namespace value_specifications {
 
 class ValueSpecification;
 
-class ValueBag
+class ORPHEUS_EXPORT ValueBag
 {
 public:
     ValueBag();

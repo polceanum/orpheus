@@ -27,6 +27,8 @@
 #ifndef ORPHEUS_COMMUNICATION_REQUEST_H
 #define ORPHEUS_COMMUNICATION_REQUEST_H
 
+#include "orpheus_export.h"
+
 #include <boost/serialization/export.hpp>
 #include <boost/serialization/shared_ptr.hpp>
 
@@ -37,7 +39,7 @@ namespace communication {
 
 class CommunicationManager;
 
-class request
+class ORPHEUS_EXPORT request
 {
 public:
     request();

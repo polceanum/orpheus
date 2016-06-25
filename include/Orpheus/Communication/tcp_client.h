@@ -27,6 +27,7 @@
 #ifndef ORPHEUS_TCP_CLIENT_H
 #define ORPHEUS_TCP_CLIENT_H
 
+#include "orpheus_export.h"
 #include "Orpheus/Communication/tcp_connection.h" // Must come before boost/serialization headers.
 #include "Orpheus/Communication/request.h"
 
@@ -40,7 +41,7 @@
 namespace orpheus {
 namespace communication {
 
-class tcp_client
+class ORPHEUS_EXPORT tcp_client
 {
 public:
     tcp_client(boost::asio::io_service& io_service);
