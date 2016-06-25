@@ -48,7 +48,7 @@ public:
     
     boost::shared_ptr<tcp_server> getServer();
     boost::shared_ptr<tcp_client> getClient(std::string host, std::string port, bool autoConnect=true);
-    //void destroyClient(boost::shared_ptr<tcp_client>);
+    void destroyClient(boost::shared_ptr<tcp_client>);
 
     inline boost::shared_ptr<Mailbox> getMailbox() { return _mailbox; }
     

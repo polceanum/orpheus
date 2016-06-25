@@ -89,12 +89,6 @@ void tcp_client::handle_connect(const boost::system::error_code& e)
     if (!e)
     {
         // Successfully established connection.
-
-        //Send the list of stocks to the
-        // client. The connection::async_write() function will automatically
-        // serialize the data structure for us.
-        //conn->async_write(stocks_, boost::bind(&server::handle_write, this, boost::asio::placeholders::error, conn));
-        std::cerr << "connected !" << std::endl;
     }
     else
     {

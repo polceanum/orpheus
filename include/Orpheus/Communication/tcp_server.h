@@ -66,6 +66,9 @@ public:
     // Receive a polymorphic request from client
     void receive(boost::shared_ptr<request>, std::string remoteIp);
 
+    // Close all incoming connections
+    void disconnectAllClients();
+
 private:
     // weak pointer to parent (communication manager)
     boost::weak_ptr<CommunicationManager> _manager;

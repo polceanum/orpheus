@@ -122,4 +122,17 @@ void tcp_server::receive(boost::shared_ptr<request> r, std::string remoteIp)
     r->execute(_manager, remoteIp);
 }
 
+
+void tcp_server::disconnectAllClients()
+{
+    for (size_t i=0; i<_connections.size(); ++i)
+    {
+        boost::system::error_code error;
+        _connections[i]->socket().shutdown(boost::asio::ip::tcp::socket::shutdown_both, error);
+        _connections[i]->socket().close();
+    }
+    _connections.clear();
+}
+
+
 } } // end of namespace

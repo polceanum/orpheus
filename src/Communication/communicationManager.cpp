@@ -87,7 +87,6 @@ boost::shared_ptr<tcp_client> CommunicationManager::getClient(std::string host, 
     return boost::shared_ptr<tcp_client>();
 }
 
-/*
 void CommunicationManager::destroyClient(boost::shared_ptr<tcp_client> client)
 {
     std::map<std::string, boost::shared_ptr<tcp_client> >::iterator c = _clients.find(client->getHost()+":"+client->getPort());
@@ -101,6 +100,5 @@ void CommunicationManager::destroyClient(boost::shared_ptr<tcp_client> client)
         _clients.erase(c);
     }
 }
-*/
 
 } } // end of namespace
