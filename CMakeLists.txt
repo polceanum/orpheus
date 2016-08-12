@@ -44,7 +44,7 @@ ELSEIF(WIN32)
     
     add_definitions(-DBUILD_SHARED_LIBS=TRUE)
 ELSE() # Linux
-    set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lX11 -lXxf86vm -lpthread")
+    set (CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE} -lpthread")
     
     LINK_LIBRARIES(
         #-- BOOST --#
